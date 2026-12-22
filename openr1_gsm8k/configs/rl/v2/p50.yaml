@@ -1,0 +1,13 @@
+# v2 RL for p50: 50% of the SFT epoch = seed1 checkpoint-3128 (nearest to 0.50*6330=3165),
+# the LoRA adapter merged onto base Qwen3-4B into a standalone model by the p50 runner.
+# EXACT same GRPO config as the p00/p100 validation runs (cap 2048, thinking off, lr 1e-5,
+# 4 prompts/step x 4000 steps) so its eval_reward trajectory is directly comparable. This
+# is the midpoint of the SFT axis: p00 and p100 converged (0.546 vs 0.538); p50 tests
+# whether the intermediate path is monotone or dips between the endpoints.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/sweep/qwen3-seed1-p50
+
+output:
+  run_name: rl-v2-p50

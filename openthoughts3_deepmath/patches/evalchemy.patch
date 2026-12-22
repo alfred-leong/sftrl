@@ -1,0 +1,121 @@
+diff --git a/eval/chat_benchmarks/AIME24/eval_instruct.py b/eval/chat_benchmarks/AIME24/eval_instruct.py
+index 47ca530..e28b9cf 100644
+--- a/eval/chat_benchmarks/AIME24/eval_instruct.py
++++ b/eval/chat_benchmarks/AIME24/eval_instruct.py
+@@ -61,10 +61,8 @@ class AIME24Benchmark(BaseBenchmark):
+         """
+         examples = self.load_questions()
+         # Prepare instances for model
+-        all_outputs = []
+-
++        all_instances = []
+         for i in range(self.n_repeat):
+-            all_instances = []
+             seed = [s + i for s in self.seed]
+ 
+             for idx, example in enumerate(examples):
+@@ -99,10 +97,10 @@ class AIME24Benchmark(BaseBenchmark):
+ 
+                 all_instances.append(instance)
+ 
+-            # Generate model responses
+-            self.logger.info("Generating responses for AIME24...")
+-            outputs = self.compute(model, all_instances)
+-            all_outputs.append(outputs)
++        # Generate all repeats in one call (each request keeps its repeat's seed), then split by repeat
++        self.logger.info("Generating responses for AIME24...")
++        outputs = self.compute(model, all_instances)
++        all_outputs = [outputs[i * len(examples) : (i + 1) * len(examples)] for i in range(self.n_repeat)]
+         # Return None early for non-primary ranks
+         if model.rank != 0:
+             return None
+diff --git a/eval/chat_benchmarks/AIME25/eval_instruct.py b/eval/chat_benchmarks/AIME25/eval_instruct.py
+index 61cb9fa..26f935e 100644
+--- a/eval/chat_benchmarks/AIME25/eval_instruct.py
++++ b/eval/chat_benchmarks/AIME25/eval_instruct.py
+@@ -60,10 +60,8 @@ class AIME25Benchmark(BaseBenchmark):
+         """
+         examples = self.load_questions()
+         # Prepare instances for model
+-        all_outputs = []
+-
++        all_instances = []
+         for i in range(self.n_repeat):
+-            all_instances = []
+             seed = [s + i for s in self.seed]
+ 
+             for idx, example in enumerate(examples):
+@@ -98,10 +96,10 @@ class AIME25Benchmark(BaseBenchmark):
+ 
+                 all_instances.append(instance)
+ 
+-            # Generate model responses
+-            self.logger.info("Generating responses for AIME25...")
+-            outputs = self.compute(model, all_instances)
+-            all_outputs.append(outputs)
++        # Generate all repeats in one call (each request keeps its repeat's seed), then split by repeat
++        self.logger.info("Generating responses for AIME25...")
++        outputs = self.compute(model, all_instances)
++        all_outputs = [outputs[i * len(examples) : (i + 1) * len(examples)] for i in range(self.n_repeat)]
+         # Return None early for non-primary ranks
+         if model.rank != 0:
+             return None
+diff --git a/eval/chat_benchmarks/AMC23/eval_instruct.py b/eval/chat_benchmarks/AMC23/eval_instruct.py
+index a26fcda..d2eda17 100644
+--- a/eval/chat_benchmarks/AMC23/eval_instruct.py
++++ b/eval/chat_benchmarks/AMC23/eval_instruct.py
+@@ -72,10 +72,9 @@ class AMC23Benchmark(BaseBenchmark):
+         else:
+             model_name = model.model_args["model"]
+ 
+-        all_outputs = []
++        all_instances = []
+         for i in range(self.n_repeat):
+             seed = [s + i for s in self.seed]
+-            all_instances = []
+             for idx, example in enumerate(examples):
+                 messages = [
+                     {"role": "user", "content": PROMPT.format(problem=example["question"])},
+@@ -108,10 +107,10 @@ class AMC23Benchmark(BaseBenchmark):
+ 
+                 all_instances.append(instance)
+ 
+-            # Generate model responses
+-            self.logger.info("Generating responses for AMC23...")
+-            outputs = self.compute(model, all_instances)
+-            all_outputs.append(outputs)
++        # Generate all repeats in one call (each request keeps its repeat's seed), then split by repeat
++        self.logger.info("Generating responses for AMC23...")
++        outputs = self.compute(model, all_instances)
++        all_outputs = [outputs[i * len(examples) : (i + 1) * len(examples)] for i in range(self.n_repeat)]
+ 
+         # Return None early for non-primary ranks
+         if model.rank != 0:
+diff --git a/eval/chat_benchmarks/GPQADiamond/eval_instruct.py b/eval/chat_benchmarks/GPQADiamond/eval_instruct.py
+index e49cbd3..d891521 100644
+--- a/eval/chat_benchmarks/GPQADiamond/eval_instruct.py
++++ b/eval/chat_benchmarks/GPQADiamond/eval_instruct.py
+@@ -185,7 +185,9 @@ class GPQADiamondBenchmark(BaseBenchmark):
+             data["Incorrect Answer 2"],
+             data["Incorrect Answer 3"],
+         ]
+-        rnd = random.Random(42)
++        # Seed per question: a fresh Random(42) for every question gives every question the same
++        # permutation, which put the correct answer at D for all 198.
++        rnd = random.Random(f"42-{data['Record ID']}")
+         rnd.shuffle(answers)
+ 
+         options = ["A", "B", "C", "D"]
+diff --git a/pyproject.toml b/pyproject.toml
+index e39e404..9ad3601 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -39,7 +39,7 @@ dependencies = [
+     "pandas",
+     "scipy",
+     "scikit-learn",
+-    "faiss-cpu==1.7.4",
++    "faiss-cpu>=1.8",  # 1.7.4 is no longer on PyPI; faiss is not imported by eval/
+     
+     # ML Experiment Tracking & Visualization
+     "wandb",

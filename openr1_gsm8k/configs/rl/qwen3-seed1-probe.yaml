@@ -1,0 +1,16 @@
+# Bisection probe: scale-up target (32 completions/step, 512-tok) with more vLLM cache
+# and a tighter max_model_len, to find the largest colocate scale that stays fast.
+defaults: qwen3-seed1.yaml
+
+grpo:
+  max_completion_length: 512
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 1
+  num_generations: 8
+  vllm_gpu_memory_utilization: 0.7
+  vllm_max_model_len: 2048
+  max_steps: 3
+  eval_strategy: "no"
+
+output:
+  run_name: rl-qwen3-seed1-probe

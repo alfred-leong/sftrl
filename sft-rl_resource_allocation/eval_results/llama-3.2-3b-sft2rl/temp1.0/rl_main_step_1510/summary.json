@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/llama-3.2-3b/rl/main/global_step_1510/actor/huggingface",
+ "tag": "rl_main_step_1510",
+ "time": "2026-11-19T03:11:34+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 169.25709128379822,
+ "eval_gpu_hours": 0.3761268695195516,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.115,
+   "pass@8": 0.12,
+   "mean_response_tokens": 16.18125,
+   "truncated_frac": 0.0,
+   "no_answer_frac": 0.0
+  }
+ }
+}

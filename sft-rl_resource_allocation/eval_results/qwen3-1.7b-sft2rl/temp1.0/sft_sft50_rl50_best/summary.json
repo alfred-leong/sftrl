@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft50_rl50/best",
+ "tag": "sft_sft50_rl50_best",
+ "time": "2026-11-19T05:09:21+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 304.5576174259186,
+ "eval_gpu_hours": 0.6767947053909302,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.255,
+   "pass@8": 0.52,
+   "mean_response_tokens": 6632.9675,
+   "truncated_frac": 0.6025,
+   "no_answer_frac": 0.605
+  }
+ }
+}

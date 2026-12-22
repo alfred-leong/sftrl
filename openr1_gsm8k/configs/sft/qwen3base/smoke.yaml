@@ -1,0 +1,24 @@
+# Tiny smoke for the Qwen3-4B-Base paper-datasets SFT pipeline. Separate data + output
+# dirs so it never touches real runs. Build the smoke data with:
+#   python -m sft2rl.data.paper_datasets --config configs/sft/qwen3base/smoke.yaml --limit 400
+#   python -m sft2rl.data.tokenize        --config configs/sft/qwen3base/smoke.yaml
+defaults: base.yaml
+
+data:
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits-qwen3base-smoke
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-qwen3base-smoke
+  val_per_source: 50
+
+train:
+  seed: 1
+  max_steps: 20
+
+eval:
+  token_interval: 300000          # a couple of checkpoint/eval triggers within 20 steps
+  max_samples_per_source: 30
+
+tracking:
+  project: sft2rl-qwen3base-smoke
+
+output:
+  run_name: smoke

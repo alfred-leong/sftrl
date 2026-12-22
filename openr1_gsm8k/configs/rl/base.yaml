@@ -1,0 +1,82 @@
+# Shared GRPO hyperparameters. Per-seed configs set model.path + run_name + grpo.seed.
+model:
+  # set per-seed to the merged-SFT policy dir (merged/seed{N}-sft)
+  path: /external2/alfred/sft2rl-transition-signal/merged/seed1-sft
+  attn_implementation: sdpa      # flash-attn not installed; sdpa works for the hybrid arch
+  dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0                   # 0 dropout -> consistent logprobs between rollout & train forward
+  bias: none
+  # target_modules inherits the 12-projection default (all 32 layers)
+
+data:
+  rl_data_dir: /external2/alfred/sft2rl-transition-signal/rl_data
+  sources: [code, math_dapo, math_deepscaler, ifeval]
+  max_train_per_source: 20000
+  val_per_source: 200
+  max_prompt_tokens: 1024
+  deepcoder_configs: [primeintellect, taco, lcbv5]
+  code_stdin_only: true
+  split_seed: 42
+
+grpo:
+  seed: 1
+  # rollout / generation
+  num_generations: 8
+  num_generations_eval: 8
+  max_completion_length: 1024
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  # optimization
+  learning_rate: 1.0e-6
+  lr_scheduler_type: constant_with_warmup
+  warmup_ratio: 0.0
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  optim: adamw_torch_fused
+  per_device_train_batch_size: 8     # completions/device; *grad_accum*4gpus=128 -> 16 prompts/step
+  gradient_accumulation_steps: 4
+  per_device_eval_batch_size: 8
+  num_train_epochs: 1.0
+  max_steps: -1
+  # GRPO objective
+  beta: 0.0                          # no KL/ref model; flip >0 for KL toward merged-SFT
+  epsilon: 0.2
+  loss_type: dapo
+  scale_rewards: group
+  reward_weights: null               # [math, code, ifeval]; null -> all 1.0
+  mask_truncated_completions: false
+  # Generation backend. HF generate (robust, correct). vLLM colocate is BLOCKED for this
+  # model: vLLM init from the multimodal base works, but trl's weight-sync can't map the
+  # policy's param names to vLLM's: transformers Qwen3_5ForCausalLM uses model.language_model.*
+  # while vLLM's multimodal model uses language_model.model.* (swapped prefix) AND vLLM FUSES
+  # the linear-attn projections (in_proj_qkvz/in_proj_ba) vs transformers' split
+  # in_proj_qkv/_z/_a/_b. Bridging needs a custom sync remap+refusion (future work).
+  # To retry vLLM later: set use_vllm: true + vllm_init_model + patch the sync mapping.
+  use_vllm: false
+  vllm_init_model: /external2/alfred/models/Qwen3.5-4B
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.4
+  vllm_tensor_parallel_size: 1
+  vllm_max_model_len: 4096
+  # cadence
+  logging_steps: 1
+  eval_strategy: steps
+  eval_steps: 25
+  save_steps: 50
+  gradient_checkpointing: true
+  bf16: true
+  dataloader_num_workers: 4
+  log_diversity: true
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-qwen3.5-4b-rl
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs_rl

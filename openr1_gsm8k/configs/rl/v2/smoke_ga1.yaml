@@ -1,0 +1,19 @@
+# BISECT A: v2 in every respect EXCEPT gradient_accumulation_steps=1 (v1's value).
+# v1 stepped in 9.15s; v2 (ga=4) sat >14min on step 1. If this runs at ~10s/step then
+# ga=4 is the culprit; if it is still slow, the cause is cap 1024 or the template change.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  gradient_accumulation_steps: 1   # <-- the ONLY change vs qwen3-seed1-v2.yaml
+  max_steps: 2
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-ga1

@@ -1,0 +1,11 @@
+# Evaluation is identical for every model and NOT charged to the budget.
+sampling: {temperature: 0.6, top_p: 0.95, max_tokens: 8192, seed: 1234}
+max_model_len: 10752              # max_prompt_len 2560 + max_response_len 8192
+gpu_memory_utilization: 0.85
+num_gpus: 8                       # data-parallel vLLM workers (one per GPU)
+sets:                             # name -> samples per problem
+  val: 8                          # primary: mean@8, pass@8 on the 100 held-out prompts
+  math500: 4
+  aime24: 16
+  aime25: 16
+  amc23: 16

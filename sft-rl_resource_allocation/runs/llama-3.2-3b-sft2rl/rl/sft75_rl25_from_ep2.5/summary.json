@@ -1,0 +1,23 @@
+{
+ "arm": "rl",
+ "budget_usd": 500.0,
+ "prior_usd": 367.4887794305771,
+ "cum_trace_usd": 0.0,
+ "cum_gpu_usd": 131.36370982699924,
+ "cum_total_usd": 498.85248925757634,
+ "unspent_usd": 1.1475107424236626,
+ "train_gpu_hours": 32.84092745674981,
+ "paused_gpu_hours": {
+  "checkpoint": 0.867551703453064
+ },
+ "n_traces": 0,
+ "trace_tokens": 0,
+ "stop_reason": "budget",
+ "steps": 62,
+ "checkpoints": {
+  "12": 401.56881179404485,
+  "37": 451.0103762607332,
+  "62": 498.8524832430703
+ },
+ "checkpoint_dir": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/llama-3.2-3b-sft2rl/rl/sft75_rl25_from_ep2.5"
+}

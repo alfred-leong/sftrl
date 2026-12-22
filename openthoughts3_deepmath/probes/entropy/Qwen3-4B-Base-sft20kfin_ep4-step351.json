@@ -1,0 +1,79 @@
+{
+ "model": "checkpoints/sft_20kfin_ep4/sft/Qwen3-4B-Base/hf/global_step_351",
+ "val": {
+  "code": {
+   "nll": 1.34,
+   "entropy": 1.233,
+   "top1_prob": 0.6468,
+   "top1_correct": 0.6265,
+   "wrong_nll": 3.0262,
+   "tokens": 601490,
+   "rows": 42
+  },
+  "overall": {
+   "nll": 0.957,
+   "entropy": 0.8876,
+   "top1_prob": 0.7286,
+   "top1_correct": 0.7139,
+   "wrong_nll": 2.749,
+   "tokens": 2871831,
+   "rows": 200
+  },
+  "math": {
+   "nll": 0.8394,
+   "entropy": 0.7834,
+   "top1_prob": 0.753,
+   "top1_correct": 0.7404,
+   "wrong_nll": 2.6214,
+   "tokens": 2150296,
+   "rows": 141
+  },
+  "science": {
+   "nll": 1.145,
+   "entropy": 1.0228,
+   "top1_prob": 0.701,
+   "top1_correct": 0.6759,
+   "wrong_nll": 2.9781,
+   "tokens": 120045,
+   "rows": 17
+  }
+ },
+ "self": {
+  "math": {
+   "nll": 0.366,
+   "entropy": 0.513,
+   "top1_prob": 0.8269,
+   "top1_correct": 0.876,
+   "wrong_nll": 1.7756,
+   "tokens": 1105722,
+   "rows": 48
+  },
+  "overall": {
+   "nll": 0.3883,
+   "entropy": 0.5469,
+   "top1_prob": 0.8174,
+   "top1_correct": 0.8694,
+   "wrong_nll": 1.7958,
+   "tokens": 1311495,
+   "rows": 64
+  },
+  "code": {
+   "nll": 0.5331,
+   "entropy": 0.7659,
+   "top1_prob": 0.7552,
+   "top1_correct": 0.8262,
+   "wrong_nll": 1.8833,
+   "tokens": 135662,
+   "rows": 8
+  },
+  "science": {
+   "nll": 0.4593,
+   "entropy": 0.6587,
+   "top1_prob": 0.788,
+   "top1_correct": 0.8488,
+   "wrong_nll": 1.8626,
+   "tokens": 70111,
+   "rows": 8
+  }
+ }
+}

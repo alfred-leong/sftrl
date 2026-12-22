@@ -1,0 +1,18 @@
+{
+ "arm": "rl",
+ "budget_usd": 5.0,
+ "cum_trace_usd": 0.0,
+ "cum_gpu_usd": 6.28535890897115,
+ "cum_total_usd": 6.28535890897115,
+ "unspent_usd": -1.2853589089711503,
+ "train_gpu_hours": 1.5713397272427876,
+ "paused_gpu_hours": {
+  "checkpoint": 0.22228150526682536
+ },
+ "n_traces": 0,
+ "trace_tokens": 0,
+ "stop_reason": "budget",
+ "steps": 15,
+ "checkpoints": {},
+ "checkpoint_dir": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b/smoke/rl"
+}

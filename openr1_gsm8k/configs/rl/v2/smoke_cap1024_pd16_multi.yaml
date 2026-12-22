@@ -1,0 +1,23 @@
+# BISECT F: cap 1024 + pd16 = 64 comp x 2048 = 131k tokens/generation batch, run for 8
+# STEPS (not 2). This is the config previously called "healthy" off a SINGLE step --
+# exactly the evidence the 197k config also had before it died on step 2. The only
+# genuinely multi-step-proven point is v1: pd8 x cap768 = 32 x 1792 = 57k tokens (400
+# steps). 8 steps with varied batch draws is the minimum to trust 131k for a 10h+ run.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  max_completion_length: 1024
+  vllm_max_model_len: 2304
+  vllm_gpu_memory_utilization: 0.45
+  max_steps: 8
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-cap1024-pd16-multi

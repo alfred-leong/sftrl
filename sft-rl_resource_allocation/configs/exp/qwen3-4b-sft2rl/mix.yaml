@@ -1,0 +1,10 @@
+# Mixed allocation on Qwen3-4B-Base (user request 2026-12-03): same design as configs/exp/qwen3-1.7b-sft2rl/mix.yaml.
+# SFT on open_r1_class traces, then GRPO from the SFT min-val-loss checkpoint on the disjoint rest of the pool,
+# inside one cost.yaml budget. Every other setting is inherited unchanged from configs/*.yaml.
+scenario: open_r1_class@1.0
+variants:                 # run name: SFT fraction of the budget (run in this order)
+  sft25_rl75: 0.25
+  sft50_rl50: 0.50
+  sft75_rl25: 0.75
+base_exp: qwen3-4b          # pure RL / pure SFT / base evals reused from this study (same start model)
+model_name: Qwen3-4B-Base

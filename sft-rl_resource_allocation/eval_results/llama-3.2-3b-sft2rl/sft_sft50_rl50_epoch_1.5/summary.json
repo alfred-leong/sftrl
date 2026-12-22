@@ -1,0 +1,62 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft50_rl50/epoch_1.5",
+ "tag": "sft_sft50_rl50_epoch_1.5",
+ "time": "2026-11-18T08:17:36+00:00",
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 646.7983675003052,
+ "eval_gpu_hours": 1.4373297055562337,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.09625,
+   "pass@8": 0.27,
+   "mean_response_tokens": 6167.805,
+   "truncated_frac": 0.5075,
+   "no_answer_frac": 0.5075
+  },
+  "math500": {
+   "n_problems": 500,
+   "n_samples": 4,
+   "mean@4": 0.187,
+   "pass@4": 0.376,
+   "mean_response_tokens": 5551.8855,
+   "truncated_frac": 0.433,
+   "no_answer_frac": 0.4335
+  },
+  "aime24": {
+   "n_problems": 30,
+   "n_samples": 16,
+   "mean@16": 0.004166666666666667,
+   "pass@16": 0.06666666666666667,
+   "mean_response_tokens": 7233.0625,
+   "truncated_frac": 0.6833333333333333,
+   "no_answer_frac": 0.6833333333333333
+  },
+  "aime25": {
+   "n_problems": 30,
+   "n_samples": 16,
+   "mean@16": 0.0020833333333333333,
+   "pass@16": 0.03333333333333333,
+   "mean_response_tokens": 7204.577083333334,
+   "truncated_frac": 0.6520833333333333,
+   "no_answer_frac": 0.65
+  },
+  "amc23": {
+   "n_problems": 40,
+   "n_samples": 16,
+   "mean@16": 0.078125,
+   "pass@16": 0.5,
+   "mean_response_tokens": 6345.975,
+   "truncated_frac": 0.51875,
+   "no_answer_frac": 0.51875
+  }
+ }
+}

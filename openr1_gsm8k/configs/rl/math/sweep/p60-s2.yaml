@@ -1,0 +1,11 @@
+defaults: ../base.yaml
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/math-p60
+grpo:
+  seed: 2
+  max_steps: 2000
+  # 12 * 2 GPUs = 24 completions/step (group 8) --
+  # same global generation batch as the 3-GPU seed-1 arm.
+  per_device_train_batch_size: 12
+output:
+  run_name: rl-math-p60-s2

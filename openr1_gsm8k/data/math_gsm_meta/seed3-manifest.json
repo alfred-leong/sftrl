@@ -1,0 +1,105 @@
+{
+  "interval": 334192,
+  "checkpoints": [
+    {
+      "step": 11,
+      "tokens_seen": 350657,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-11"
+    },
+    {
+      "step": 22,
+      "tokens_seen": 684594,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-22"
+    },
+    {
+      "step": 33,
+      "tokens_seen": 1009101,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-33"
+    },
+    {
+      "step": 45,
+      "tokens_seen": 1357105,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-45"
+    },
+    {
+      "step": 57,
+      "tokens_seen": 1672470,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-57"
+    },
+    {
+      "step": 68,
+      "tokens_seen": 2025220,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-68"
+    },
+    {
+      "step": 79,
+      "tokens_seen": 2362422,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-79"
+    },
+    {
+      "step": 90,
+      "tokens_seen": 2689677,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-90"
+    },
+    {
+      "step": 102,
+      "tokens_seen": 3033611,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-102"
+    },
+    {
+      "step": 114,
+      "tokens_seen": 3344906,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-114"
+    },
+    {
+      "step": 125,
+      "tokens_seen": 3693392,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-125"
+    },
+    {
+      "step": 136,
+      "tokens_seen": 4028058,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-136"
+    },
+    {
+      "step": 147,
+      "tokens_seen": 4353484,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-147"
+    },
+    {
+      "step": 159,
+      "tokens_seen": 4702780,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-159"
+    },
+    {
+      "step": 171,
+      "tokens_seen": 5017342,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-171"
+    },
+    {
+      "step": 182,
+      "tokens_seen": 5364127,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-182"
+    },
+    {
+      "step": 193,
+      "tokens_seen": 5701745,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-193"
+    },
+    {
+      "step": 204,
+      "tokens_seen": 6026409,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-204"
+    },
+    {
+      "step": 216,
+      "tokens_seen": 6373166,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-216"
+    },
+    {
+      "step": 228,
+      "tokens_seen": 6689763,
+      "checkpoint": "/node1/alfred/sft2rl-transition-signal/runs-gsm8k/gsm8k-lorahead-qwen3-0.6b-s3/checkpoint-228"
+    }
+  ]
+}

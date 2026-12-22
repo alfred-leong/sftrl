@@ -1,0 +1,4 @@
+# EXP=llama-3.2-3b-sft2rl: Llama SFT throughput calibration (as configs/exp/llama-3.2-3b/sft.yaml), plus
+# intermediate SFT checkpoints every 0.5 epoch for all variants (user request 2026-11-17).
+throughput_file: reports/llama-3.2-3b/sft_throughput.json
+save_every_epochs: 0.5

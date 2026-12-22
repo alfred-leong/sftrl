@@ -1,0 +1,8 @@
+defaults: ../base.yaml
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/ifonly-t036
+grpo:
+  seed: 2
+  max_steps: 2000
+output:
+  run_name: rl-ifonly-t036-s2

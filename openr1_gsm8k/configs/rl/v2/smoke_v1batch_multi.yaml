@@ -1,0 +1,34 @@
+# BISECT G (decisive): v2 settings at V1's BATCH SIZE, run 8 steps.
+#   pd8 x ga1 = 32 comp x (1024 prompt + 1024 cap) = 65k tokens  (v1 proven point = 57k)
+#
+# Every stall so far died on STEP 2, never step 1. Step 1 generates from the freshly
+# built vLLM engine; step 2 is the first generation AFTER trl syncs the updated policy
+# weights into the colocated engine. So "tokens per generation batch" and "first
+# post-weight-sync generation" are confounded in every test run so far -- 131k and 197k
+# both died at step 2, but so would anything if the sync path is what's broken.
+#
+# This separates them:
+#   sustains 8 steps -> batch size IS the limit; v2 must run at pd8 (4 prompts/step).
+#   stalls at step 2 -> batch size is NOT the limit; the culprit is a v2 change
+#                       (enable_thinking / cap 1024 / lr 1e-5 / vllm_max_model_len 2304)
+#                       and the whole token-ceiling theory is wrong.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  per_device_train_batch_size: 8   # v1's value (v2 had raised it to 16)
+  gradient_accumulation_steps: 1
+  max_completion_length: 1024
+  vllm_max_model_len: 2304
+  vllm_gpu_memory_utilization: 0.45
+  max_steps: 8
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-v1batch-multi

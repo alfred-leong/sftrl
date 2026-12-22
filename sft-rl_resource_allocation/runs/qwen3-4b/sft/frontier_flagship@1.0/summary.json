@@ -1,0 +1,108 @@
+{
+ "arm": "sft",
+ "scenario": "frontier_flagship@1.0",
+ "n": 4087,
+ "calibrate": false,
+ "budget_usd": 500.0,
+ "cum_trace_usd": 492.25539000000003,
+ "cum_gpu_usd": 6.776421945798728,
+ "cum_total_usd": 499.0318119457988,
+ "unspent_usd": 0.9681880542012209,
+ "train_gpu_hours": 1.694105486449682,
+ "paused_gpu_hours": {
+  "eval": 0.018174115231053698,
+  "checkpoint": 0.32323035462242033
+ },
+ "n_traces": 4087,
+ "trace_tokens": 16408513,
+ "stop_reason": "val_upturn",
+ "steps": 80,
+ "steps_per_epoch": 32,
+ "total_steps_planned": 96,
+ "epochs_trained": 2.5,
+ "best_val_loss": 0.4128146148023638,
+ "best_step": 64,
+ "best_epoch": 2.0,
+ "val_history": [
+  {
+   "step": 16,
+   "epoch": 0.5,
+   "val_loss": 0.446408421788343,
+   "cum_total_usd": 494.0805435054048
+  },
+  {
+   "step": 32,
+   "epoch": 1.0,
+   "val_loss": 0.4234795144694967,
+   "cum_total_usd": 495.30257923101
+  },
+  {
+   "step": 48,
+   "epoch": 1.5,
+   "val_loss": 0.41771041675350246,
+   "cum_total_usd": 496.5336621936124
+  },
+  {
+   "step": 64,
+   "epoch": 2.0,
+   "val_loss": 0.4128146148023638,
+   "cum_total_usd": 497.7887414883204
+  },
+  {
+   "step": 80,
+   "epoch": 2.5,
+   "val_loss": 0.4157913456648055,
+   "cum_total_usd": 499.0318012321619
+  }
+ ],
+ "milestones": {
+  "100": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Qwen3-4B-Base-init",
+   "step": 0,
+   "cum_total_usd": 492.56842458159997,
+   "note": "base model (traces bought, no training yet)"
+  },
+  "200": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Qwen3-4B-Base-init",
+   "step": 0,
+   "cum_total_usd": 492.5684245982231,
+   "note": "base model (traces bought, no training yet)"
+  },
+  "300": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Qwen3-4B-Base-init",
+   "step": 0,
+   "cum_total_usd": 492.5684246029335,
+   "note": "base model (traces bought, no training yet)"
+  },
+  "400": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Qwen3-4B-Base-init",
+   "step": 0,
+   "cum_total_usd": 492.56842460844695,
+   "note": "base model (traces bought, no training yet)"
+  }
+ },
+ "final_path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-4b/sft/frontier_flagship@1.0/final",
+ "best_path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-4b/sft/frontier_flagship@1.0/best",
+ "plan": {
+  "scenario": "frontier_flagship@1.0",
+  "c_gen": 30.0,
+  "kept_fraction": 1.0,
+  "effective_price": 30.0,
+  "budget_usd": 500.0,
+  "num_gpus": 8,
+  "e_max": 3,
+  "n": 4087,
+  "full_pool": false,
+  "planned_trace_usd": 492.25539000000003,
+  "planned_gpu_usd": 7.743530915480751,
+  "planned_total_usd": 499.99892091548077,
+  "planned_unspent_usd": 0.00107908451923322,
+  "trace_tokens": 16408513,
+  "train_tokens_per_epoch": 17393048,
+  "throughput": {
+   "tokens_per_s": 62452.16895985905,
+   "startup_s": 35.641514274291694,
+   "calibrated_on_gpus": 8
+  }
+ }
+}

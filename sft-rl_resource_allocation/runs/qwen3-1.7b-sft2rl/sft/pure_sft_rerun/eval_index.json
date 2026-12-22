@@ -1,0 +1,74 @@
+[
+ {
+  "label": "best",
+  "tag": "sft_pure_sft_rerun_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/best",
+  "cum_usd": 407.56882621063966,
+  "kind": "best",
+  "step": 1071,
+  "epoch": 3.0
+ },
+ {
+  "label": "final",
+  "tag": "sft_pure_sft_rerun_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/best",
+  "cum_usd": 407.56882621063966,
+  "kind": "final",
+  "step": 1071,
+  "epoch": 3.0
+ },
+ {
+  "label": "epoch_0.5",
+  "tag": "sft_pure_sft_rerun_epoch_0.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_0.5",
+  "cum_usd": 374.60456310840954,
+  "kind": "epoch",
+  "step": 178,
+  "epoch": 0.5
+ },
+ {
+  "label": "epoch_1",
+  "tag": "sft_pure_sft_rerun_epoch_1",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_1",
+  "cum_usd": 381.1958215724512,
+  "kind": "epoch",
+  "step": 357,
+  "epoch": 1.0
+ },
+ {
+  "label": "epoch_1.5",
+  "tag": "sft_pure_sft_rerun_epoch_1.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_1.5",
+  "cum_usd": 387.8307656786012,
+  "kind": "epoch",
+  "step": 536,
+  "epoch": 1.5
+ },
+ {
+  "label": "epoch_2",
+  "tag": "sft_pure_sft_rerun_epoch_2",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_2",
+  "cum_usd": 394.38707994885755,
+  "kind": "epoch",
+  "step": 714,
+  "epoch": 2.0
+ },
+ {
+  "label": "epoch_2.5",
+  "tag": "sft_pure_sft_rerun_epoch_2.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_2.5",
+  "cum_usd": 400.9639550279827,
+  "kind": "epoch",
+  "step": 892,
+  "epoch": 2.5
+ },
+ {
+  "label": "epoch_3",
+  "tag": "sft_pure_sft_rerun_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/pure_sft_rerun/epoch_3",
+  "cum_usd": 407.5688260124873,
+  "kind": "epoch",
+  "step": 1071,
+  "epoch": 3.0
+ }
+]

@@ -1,0 +1,14 @@
+# Multi-GPU DDP launch config (8x H200). GPU selection is via CUDA_VISIBLE_DEVICES.
+compute_environment: LOCAL_MACHINE
+distributed_type: MULTI_GPU
+mixed_precision: bf16
+num_machines: 1
+num_processes: 8
+gpu_ids: all
+machine_rank: 0
+main_training_function: main
+rdzv_backend: static
+same_network: true
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: false

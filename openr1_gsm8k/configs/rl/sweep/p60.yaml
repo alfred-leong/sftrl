@@ -1,0 +1,5 @@
+defaults: ../qwen3-seed1-bounded.yaml
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/sweep/qwen3-seed1-p60
+output:
+  run_name: rl-qwen3-seed1-p60

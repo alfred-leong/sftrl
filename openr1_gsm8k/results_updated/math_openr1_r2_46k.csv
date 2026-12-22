@@ -1,0 +1,13 @@
+predictor,R2_mean,R2_stderr,R2_sd,frac_splits_R2_positive,spearman_full,note
+post-SFT held-out benchmark,-0.1984,+0.0886,+0.8863,+0.5200,+0.3662,
+SFT Pass@Large k (64),-0.3994,+0.0684,+0.6838,+0.0500,+0.1091,NOT comparable: they use 256 reps; at n=64 pass@64 degenerates to 1{c>0}
+grad_available@8,-0.4321,+0.0814,+0.8142,+0.3700,+0.1955,
+SFT Pass@8,-0.4323,+0.0814,+0.8139,+0.3600,+0.1939,
+reward_std@8,-0.4422,+0.0788,+0.7878,+0.3800,+0.1616,
+SFT Pass@2,-0.4736,+0.0739,+0.7390,+0.3500,+0.0492,
+SFT Pass@1 (avg. of 64) — their baseline,-0.4876,+0.0735,+0.7348,+0.3300,+0.0262,
+umpire@64 [final],-0.7289,+0.0920,+0.9202,+0.1700,-0.0704,
+terminated_frac,-0.8446,+0.0701,+0.7008,+0.0000,-0.0358,
+token_entropy@8,-1.0561,+0.1165,+1.1652,+0.0900,-0.0708,
+first_gen_nll (self-perplexity),-4.5154,+0.6903,+6.9028,+0.0300,+0.0231,"NOT their generalization loss: this is NLL of the model's OWN samples, not teacher-forced loss on held-out SFT data"
+predictive_entropy@8,-5.1223,+0.7880,+7.8796,+0.0300,-0.0527,

@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft75_rl25/epoch_2.5",
+ "tag": "sft_sft75_rl25_final",
+ "time": "2026-11-20T04:19:01+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 290.50296211242676,
+ "eval_gpu_hours": 0.645562138027615,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.11125,
+   "pass@8": 0.28,
+   "mean_response_tokens": 7229.56,
+   "truncated_frac": 0.68375,
+   "no_answer_frac": 0.6875
+  }
+ }
+}

@@ -1,0 +1,7 @@
+defaults: base.yaml
+
+train:
+  seed: 3
+
+output:
+  run_name: seed3

@@ -1,0 +1,19 @@
+# Tiny smoke test for the Qwen3-4B pipeline. Verifies: model loads on sdpa, LoRA
+# covers all 36 layers, a checkpoint saves (and can be reloaded to resume), per-source
+# eval emits all 15 sources, trackio receives metrics. NOT a real run — separate
+# output dir + trackio project so it never touches the real seed runs.
+defaults: base.yaml
+
+train:
+  seed: 1
+  max_steps: 20
+
+eval:
+  token_interval: 1000000      # ~1 trigger per ~10 steps at eff-batch 128
+  max_samples_per_source: 50   # tiny val subset so smoke eval is fast
+
+tracking:
+  project: sft2rl-qwen3-4b-smoke
+
+output:
+  run_name: smoke

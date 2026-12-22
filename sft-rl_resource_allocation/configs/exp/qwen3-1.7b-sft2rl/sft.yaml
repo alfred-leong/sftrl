@@ -1,0 +1,3 @@
+# Mixed-allocation experiment: keep intermediate SFT checkpoints every 0.5 epoch
+# (user request 2026-11-16, applies to sft50_rl50 and sft75_rl25; sft25_rl75 SFT had already finished).
+save_every_epochs: 0.5

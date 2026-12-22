@@ -1,0 +1,18 @@
+# 2-GPU DDP launch config. Used by the MATH seed sweep, which runs TWO concurrent
+# lanes (seed 2 on GPUs 1,2 and seed 3 on GPUs 3,4) inside a 4-GPU allocation.
+# The per-dose config raises per_device_train_batch_size 8 -> 12 so the GLOBAL
+# generation batch stays 12*2 = 24 completions = 3 prompts/step (group 8), i.e.
+# identical to the documented math design (8 * 3 GPUs) in configs/rl/math/base.yaml.
+compute_environment: LOCAL_MACHINE
+distributed_type: MULTI_GPU
+mixed_precision: bf16
+num_machines: 1
+num_processes: 2
+gpu_ids: all
+machine_rank: 0
+main_training_function: main
+rdzv_backend: static
+same_network: true
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: false

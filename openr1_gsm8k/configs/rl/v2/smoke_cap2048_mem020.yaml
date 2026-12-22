@@ -1,0 +1,27 @@
+# BISECT E: cap 2048 + pd16 (= 64 comp x 3072 = 197k tokens/generation batch -- the exact
+# config that ran step 1 in 27.47s then stalled on step 2) but with vLLM cut 0.25 -> 0.20,
+# freeing ~7GB (measured headroom was only ~11GB of 143.8GB).
+#
+# SINGLE VARIABLE: the token count per generation batch is UNCHANGED.
+#   - runs several steps  -> the stall is MEMORY pressure; 8 prompts/step at cap 2048 is
+#                            reachable by starving vLLM further (it only needs ~16GB).
+#   - stalls again        -> the limit is TOKENS per generation batch (threshold between
+#                            131k=OK and 197k=stall); cap 2048 then forces pd16 -> pd8,
+#                            i.e. 4 prompts/step, and the step budget must double again.
+# 6 steps, no eval: step 1 already passed last time, so the stall shows by step 2-3.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  vllm_gpu_memory_utilization: 0.20
+  max_steps: 6
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-cap2048-mem020

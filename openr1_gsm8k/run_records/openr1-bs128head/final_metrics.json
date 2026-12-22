@@ -1,0 +1,10 @@
+{
+  "tokens_seen": 385463832,
+  "metrics": {
+    "val_math_loss": 0.40221843123435974,
+    "val_math_runtime": 11.6967,
+    "val_math_samples_per_second": 16.928,
+    "val_math_steps_per_second": 4.275,
+    "eval_loss": 0.40221843123435974
+  }
+}

@@ -1,0 +1,12 @@
+task: aime2024_verify
+dataset_path: Maxwell-Jia/AIME_2024
+dataset_name: default
+output_type: generate_until
+test_split: train
+num_fewshot: 0
+doc_to_text: "Problem:\n{{Problem}}\n\nPlease reason step by step, and put your final answer within \boxed{}."
+doc_to_target: "{{Answer}}"
+process_results: !function hardmath_utils.process_Answer
+generation_kwargs: {until: [], do_sample: false}
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

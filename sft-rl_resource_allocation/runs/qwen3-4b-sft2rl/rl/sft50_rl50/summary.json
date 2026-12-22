@@ -1,0 +1,26 @@
+{
+ "arm": "rl",
+ "budget_usd": 500.0,
+ "prior_usd": 242.6231849950889,
+ "cum_trace_usd": 0.0,
+ "cum_gpu_usd": 255.66441850450303,
+ "cum_total_usd": 498.2876034995919,
+ "unspent_usd": 1.71239650040809,
+ "train_gpu_hours": 63.91610462612576,
+ "paused_gpu_hours": {
+  "checkpoint": 2.155177233484056
+ },
+ "n_traces": 0,
+ "trace_tokens": 0,
+ "stop_reason": "budget",
+ "steps": 129,
+ "checkpoints": {
+  "2": 252.21630937837952,
+  "24": 301.80411766949686,
+  "50": 350.883051851558,
+  "77": 401.4774688344206,
+  "104": 450.79373690972784,
+  "129": 498.2875951899097
+ },
+ "checkpoint_dir": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-4b-sft2rl/rl/sft50_rl50"
+}

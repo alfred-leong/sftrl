@@ -1,0 +1,14 @@
+# Rebuilt by setup.sh, scripts/download.py and the launchers (see README.md)
+data/
+models/
+checkpoints/
+eval_results/
+third_party/
+envs/
+logs/
+
+# Machine-specific settings (template: local.env.example)
+local.env
+
+__pycache__/
+*.pyc

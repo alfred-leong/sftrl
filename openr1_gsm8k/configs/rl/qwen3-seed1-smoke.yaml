@@ -1,0 +1,22 @@
+# GRPO smoke on the Qwen3-4B (dense) seed1 SFT model. Validates the full RL pipeline
+# end-to-end on this model (rollouts, source-routed rewards, a train step, eval,
+# checkpoint, final merge) before any full run. Inherits the tiny smoke knobs.
+defaults: smoke.yaml
+
+model:
+  # merged Qwen3-4B seed1 SFT policy (from runs-qwen3/seed1/checkpoint-final)
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+  attn_implementation: sdpa
+
+lora:
+  # dense Qwen3-4B exposes these 7 projections on every layer (no hybrid in_proj_*/out_proj)
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+grpo:
+  # Qwen3-4B is dense/text-only, so the Qwen3.5 vLLM weight-sync blocker does NOT apply.
+  # This validation smoke still uses HF generate (use_vllm inherited false); ensure the
+  # vLLM init model is not the Qwen3.5 base if vLLM is enabled later.
+  vllm_init_model: null
+
+output:
+  run_name: rl-qwen3-seed1-smoke

@@ -1,0 +1,12 @@
+{
+ "num_gpus": 8,
+ "tokens_per_s": 62452.16895985905,
+ "steps_measured": 194,
+ "startup_s": 35.641514274291694,
+ "gpu_hours_per_token": 3.558278694292506e-08,
+ "global_batch_seqs": 128,
+ "max_tokens_per_micro": 32768,
+ "measured_at": "2026-11-14 19:18:32",
+ "total_wall_s": 1805.1767531745136,
+ "cost_usd_not_charged_to_arms": 16.04601559230023
+}

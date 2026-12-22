@@ -1,0 +1,115 @@
+{
+  "interval": 17520000,
+  "checkpoints": [
+    {
+      "step": 30,
+      "tokens_seen": 17602899,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-30"
+    },
+    {
+      "step": 64,
+      "tokens_seen": 35503693,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-64"
+    },
+    {
+      "step": 95,
+      "tokens_seen": 52717668,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-95"
+    },
+    {
+      "step": 128,
+      "tokens_seen": 70561510,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-128"
+    },
+    {
+      "step": 160,
+      "tokens_seen": 87816315,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-160"
+    },
+    {
+      "step": 192,
+      "tokens_seen": 105634986,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-192"
+    },
+    {
+      "step": 226,
+      "tokens_seen": 123280117,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-226"
+    },
+    {
+      "step": 256,
+      "tokens_seen": 140219671,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-256"
+    },
+    {
+      "step": 290,
+      "tokens_seen": 158444950,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-290"
+    },
+    {
+      "step": 321,
+      "tokens_seen": 175398961,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-321"
+    },
+    {
+      "step": 355,
+      "tokens_seen": 192731916,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-355"
+    },
+    {
+      "step": 385,
+      "tokens_seen": 210279680,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-385"
+    },
+    {
+      "step": 419,
+      "tokens_seen": 228049514,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-419"
+    },
+    {
+      "step": 450,
+      "tokens_seen": 245446560,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-450"
+    },
+    {
+      "step": 483,
+      "tokens_seen": 263306723,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-483"
+    },
+    {
+      "step": 515,
+      "tokens_seen": 280512741,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-515"
+    },
+    {
+      "step": 546,
+      "tokens_seen": 297912677,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-546"
+    },
+    {
+      "step": 580,
+      "tokens_seen": 315369055,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-580"
+    },
+    {
+      "step": 611,
+      "tokens_seen": 333439471,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-611"
+    },
+    {
+      "step": 644,
+      "tokens_seen": 350625867,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-644"
+    },
+    {
+      "step": 676,
+      "tokens_seen": 368293450,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-676"
+    },
+    {
+      "step": 710,
+      "tokens_seen": 385463832,
+      "checkpoint": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128head/checkpoint-710"
+    }
+  ]
+}

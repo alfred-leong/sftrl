@@ -1,0 +1,40 @@
+# Study E arm bs128head: identical to bs128 EXCEPT that lm_head is trained in full.
+#
+# WHY THIS ARM EXISTS. bs128 (LoRA on projections only, lm_head frozen) produced a
+# model that essentially never terminates:
+#
+#   dose            p00      p20      p60      p100
+#   terminated_frac 0.0001   0.0015   0.0028   0.0100
+#   `<think>` in completions: 0/200 at p100
+#
+# i.e. ~99% of rollouts ran to the 8192 cap, and the model never emitted the `<think>`
+# tag its SFT targets begin with. Both tokens -- `<think>` (151667) and `<|im_end|>`
+# (151645) -- are ones Qwen3-4B-Base essentially never produces, and with lm_head
+# frozen the adapter can only reach them indirectly through the final hidden state.
+# After a full 2 epochs it had not.
+#
+# That reproduces the exact confound Study E was built to remove: Study D's reward was
+# length-limited (~80% clipped at 1024) rather than capability-limited, so Study E
+# raised the cap to 8192 -- but a policy that never stops is still length-limited, just
+# further out.
+#
+# COMPARABILITY. The LoRA rank/alpha/targets stay identical to Studies B/C/D, so the
+# adapter itself is unchanged; the ONLY difference is that the output layer is now
+# trainable. bs128 is retained as the frozen-head baseline, which makes this a clean
+# A/B on exactly one variable.
+#
+# COST. Qwen3-4B-Base has tie_word_embeddings=True, so lm_head shares storage with
+# embed_tokens; modeling.add_lora unties them first (see the note in config.LoraConfig).
+# The saved head is 151,936 x 2,560 bf16 = ~778 MB per checkpoint, so the ~22
+# token-interval checkpoints cost ~17 GB on top of the adapters.
+defaults: base.yaml
+
+lora:
+  modules_to_save: [lm_head]
+
+train:
+  gradient_accumulation_steps: 16
+  expected_global_batch: 128
+
+output:
+  run_name: bs128head

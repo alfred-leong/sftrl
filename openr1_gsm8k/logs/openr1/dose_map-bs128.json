@@ -1,0 +1,42 @@
+{
+  "arm": "bs128",
+  "total_tokens": 385463832,
+  "picks": {
+    "p00": {
+      "src": "/external2/alfred/models/Qwen3-4B-Base",
+      "actual_pct": 0.0,
+      "step": 0,
+      "tokens": 0
+    },
+    "p20": {
+      "src": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128/checkpoint-128",
+      "actual_pct": 18.31,
+      "step": 128,
+      "tokens": 70561510
+    },
+    "p40": {
+      "src": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128/checkpoint-290",
+      "actual_pct": 41.11,
+      "step": 290,
+      "tokens": 158444950
+    },
+    "p60": {
+      "src": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128/checkpoint-419",
+      "actual_pct": 59.16,
+      "step": 419,
+      "tokens": 228049514
+    },
+    "p80": {
+      "src": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128/checkpoint-580",
+      "actual_pct": 81.82,
+      "step": 580,
+      "tokens": 315369055
+    },
+    "p100": {
+      "src": "/external2/alfred/sft2rl-transition-signal/runs-openr1/bs128/checkpoint-final",
+      "actual_pct": 100.0,
+      "step": null,
+      "tokens": 385463832
+    }
+  }
+}

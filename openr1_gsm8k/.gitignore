@@ -1,0 +1,13 @@
+# Large run artifacts: embeddings (~600 MB), curves, logs.
+outputs/
+
+__pycache__/
+*.pyc
+
+# scratch / backups from the 1.7B build
+*.bak
+*.ours-bak
+src/sft2rl/uncertainty.v0.py
+src/sft2rl/uncertainty.ipynb
+# third-party paper PDF (the extracted .txt is what we cite)
+logs/*.pdf

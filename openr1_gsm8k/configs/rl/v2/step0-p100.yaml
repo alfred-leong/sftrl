@@ -1,0 +1,16 @@
+# STEP-0 baseline for p100: seed1 merged-SFT checkpoint, NO RL. Run with `--eval_only`.
+# Answers "does the SFT'd model actually START ~0.11 below the base?" -- currently only
+# INFERRED from the step-500 gap (p100 0.3847 vs p00 0.4972). A true step-0 number here
+# hardens (or refutes) the convergence claim: p00 and p100 finished 0.5463 vs 0.5375, so
+# if p100 starts well below p00 and both end together, SFT<->RL substitution is confirmed.
+# Fresh run_name -> own dir; does NOT touch the completed runs_rl/rl-v2-p100.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-step0-p100

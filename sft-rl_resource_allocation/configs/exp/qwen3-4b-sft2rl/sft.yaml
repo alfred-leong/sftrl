@@ -1,0 +1,4 @@
+# EXP=qwen3-4b-sft2rl: 4B SFT throughput calibration (as configs/exp/qwen3-4b/sft.yaml), plus intermediate
+# SFT checkpoints every 0.5 epoch for all variants (as the 1.7B and Llama mixed studies).
+throughput_file: reports/qwen3-4b/sft_throughput.json
+save_every_epochs: 0.5

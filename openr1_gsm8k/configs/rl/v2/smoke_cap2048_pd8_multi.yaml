@@ -1,0 +1,32 @@
+# BISECT H: cap 2048 (the user's choice) at pd8 -> 32 comp x (1024 + 2048) = 98k tokens.
+# 98k sits in the UNTESTED gap between proven-good and known-bad:
+#     65k  (pd8  x cap1024)  -> 8 steps OK, steady ~8.2s
+#    [98k  (pd8  x cap2048)  -> THIS TEST]
+#    131k  (pd16 x cap1024)  -> stalls at step 2
+#    197k  (pd16 x cap2048)  -> stalls at step 2
+# Decides whether cap 2048 is usable at all:
+#   sustains 8 steps -> cap 2048 viable at 4 prompts/step (16k prompts = 4000 steps).
+#   stalls           -> cap 2048 needs pd4 (16 comp = 49k) = 2 prompts/step = 8000 steps,
+#                       which is almost certainly not worth it vs dropping the cap.
+# 8 steps, no eval: every stall so far showed by step 2.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 1
+  max_completion_length: 2048
+  vllm_max_model_len: 3200
+  vllm_gpu_memory_utilization: 0.35   # pd8 halves training activations vs pd16 -> vLLM
+                                      # can have more back; it needs ~8GB + ~7.5GB KV.
+  max_steps: 8
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-cap2048-pd8-multi

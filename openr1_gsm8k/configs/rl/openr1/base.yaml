@@ -1,0 +1,82 @@
+# Study E — GRPO on open-r1/DAPO-Math-17k-Processed (en) at FULL 8192-token rollouts.
+#
+# Minimal delta from the qwen3base RL base: the data mixture, the prompt length budget
+# and the completion budget. Everything else (LoRA, GRPO objective, optimizer) is held
+# identical to Studies B/C/D so this stays comparable to them.
+#
+# Source `math_dapo_proc` -> the `math` reward family (rewards/math_reward.py,
+# math-verify symbolic equality on \boxed{}). Prompts are rendered with
+# paper_prompts.OPENR1_SYSTEM, byte-identical to the OpenR1 SFT and the lm-eval
+# prompt, so the policy rolls out the exact format it was trained on.
+#
+# The five held-out benchmarks (MATH-500, Minerva, AIME-2024, AIME-2025, AMC-2023) are
+# NOT trained on -- see eval/openr1/contamination.json for the measured overlap.
+
+defaults: ../qwen3base/base.yaml
+
+data:
+  rl_data_dir: /external2/alfred/sft2rl-transition-signal/rl_data-openr1
+  sources: [math_dapo_proc]
+  max_train_per_source: 14000     # DAPO-Processed `en` is 14,116 -> effectively all
+  upsample_per_source: null
+  val_per_source: 200             # held-out DAPO slice -> in-distribution eval_reward
+  # Roll out only 64 of those 200 at eval time. A full 200-prompt pass costs ~110 min
+  # at 8192 tokens -- comparable to a whole dose's training budget -- while eval_reward
+  # is a progress metric, not one of the study's substantive numbers (those come from
+  # the pass@k probe and the held-out benchmarks). 64 prompts x 4 generations = 256
+  # completions gives SE ~0.06 on the reward, which is ample for that job.
+  # val_per_source stays 200 so the train/val SPLIT is unchanged.
+  eval_max_prompts: 64
+  # MEASURED over all 13,842 train prompts (OPENR1_SYSTEM + problem, chat-templated):
+  #   min 166 | median 232 | p95 347 | p99 500 | max 1642
+  # 768 drops only 31 rows (0.22%) and shaves 256 tokens off every sequence's share of
+  # the generation-batch budget, which is the scarce resource at 8192 completions.
+  max_prompt_tokens: 768
+
+grpo:
+  seed: 1
+  num_generations: 8
+  # THE point of this study: Study D clipped ~80% of rollouts at 1024, so its reward
+  # was length-limited rather than capability-limited. Long-CoT math needs the room.
+  max_completion_length: 8192
+  vllm_max_model_len: 9216        # 768 prompt + 8192 completion + margin
+  # per_device_train_batch_size is set by Phase 5a's ceiling bisection, NOT guessed:
+  # generation-batch tokens = completions/step x (max_prompt + max_completion), and
+  # this stack stalls above ~98k-131k (FINDINGS §4). At 9216 tokens/sequence that is
+  # only ~8-10 completions/step, so the ceiling has to be re-measured at this config
+  # before committing 6 long runs. See logs/openr1/ceiling_bisect.md.
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 1
+  # MUST track per_device_train_batch_size. The peak-memory tensor is the fp32 logits
+  # for the log-softmax, batch x 8960 tokens x 151,936 vocab x 4 B: ~5.4 GB at 1, ~43 GB
+  # at 8. The first Phase 5 sweep left this at the qwen3base default of 8 while training
+  # ran at 1, and every dose trained a clean 250 steps (~3h45m) and then OOM'd on its
+  # FIRST eval -- 4 doses, ~16 GPU-hours, no checkpoint (save_steps 500 > eval_steps 250).
+  # Studies B-D never saw it: at max_completion_length 1024 this tensor was 8x smaller.
+  # 8 completions per eval prompt (up from the qwen3base default of 4): the eval reward
+  # is the only in-training signal this study gets, and it now fires exactly once, so
+  # it is worth the extra precision. Matches num_generations, so eval measures the same
+  # group size training optimises.
+  num_generations_eval: 8
+  # TRL requires global eval batch (per_device x n_gpus) to be divisible by
+  # num_generations_eval. On 2 GPUs, num_generations_eval 8 forces per_device >= 4:
+  # 4 x 2 = 8 = exactly one eval group. 2 would give 4 and abort at config validation.
+  # Memory: ~18.5 GB of fp32 logits (measured 37.09 GB at per_device 8) against ~23 GB
+  # free -- tight, which is why checkpoint-final is written BEFORE eval runs.
+  # Re-derive this on a different GPU count; do not copy it.
+  per_device_eval_batch_size: 4
+  reward_weights: null            # single source -> [math] all 1.0
+  # Per-dose configs set max_steps so each run sees a comparable number of PROMPTS
+  # (prompts/step = completions/step / num_generations).
+  # EXACTLY ONE EVAL, after training. "no" suppresses every in-training eval; the single
+  # pass is the explicit trainer.evaluate() in train_grpo.main, which runs AFTER
+  # checkpoint-final is written. Leaving this as `steps` with eval_steps == max_steps
+  # would give TWO passes (one at step 250, one final) at ~45-60 min each.
+  eval_strategy: "no"
+  eval_steps: 250                 # inert while eval_strategy is "no"; kept for reference
+  # One checkpoint at the end of training, written before eval is attempted. Eval is the
+  # peak-memory moment of the run, so ~12h of training must never depend on it.
+  save_steps: 250
+
+tracking:
+  project: sft2rl-openr1-rl

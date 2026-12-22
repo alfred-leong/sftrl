@@ -1,0 +1,14 @@
+# Study E arm: global batch 32 = per_device 2 x grad_accum 4 x 4 GPUs.
+# Only these three keys differ between arms — LR, epochs and token_interval are held
+# constant in base.yaml so the four dose axes line up token-for-token.
+#
+# grad_accum assumes a 4-GPU launch. On 2 GPUs double it; on 8 GPUs halve it. The
+# expected_global_batch assert in train.py aborts if the launch does not match.
+defaults: base.yaml
+
+train:
+  gradient_accumulation_steps: 4
+  expected_global_batch: 32
+
+output:
+  run_name: bs032

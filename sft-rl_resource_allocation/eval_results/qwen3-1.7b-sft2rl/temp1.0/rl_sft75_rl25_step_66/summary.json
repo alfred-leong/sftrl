@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft75_rl25/global_step_66/actor/huggingface",
+ "tag": "rl_sft75_rl25_step_66",
+ "time": "2026-11-19T05:23:11+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 248.1514275074005,
+ "eval_gpu_hours": 0.5514476166831123,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.3475,
+   "pass@8": 0.59,
+   "mean_response_tokens": 5321.23,
+   "truncated_frac": 0.2125,
+   "no_answer_frac": 0.2125
+  }
+ }
+}

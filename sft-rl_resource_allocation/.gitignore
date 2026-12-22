@@ -1,0 +1,20 @@
+# large / rebuildable: downloads, models, checkpoints, tokenized caches
+data/raw/
+data/splits/**/*.parquet
+models/
+checkpoints/
+# model weights saved inside run dirs (SFT best/final/milestone checkpoints, smoke runs)
+runs/**/best/
+runs/**/final/
+runs/**/milestone_*/
+runs/**/epoch_*/
+# per-sample generations (1.8 GB); summaries (summary.json) are kept
+**/samples_*.jsonl
+**/readiness/**/samples.jsonl
+# raw training/eval logs (progress bars); run metrics are in runs/**/cost.jsonl and verl_metrics_*.jsonl
+logs/**/*.log
+logs/*.log
+__pycache__/
+.pytest_cache/
+*.new
+data/rl/from_*/

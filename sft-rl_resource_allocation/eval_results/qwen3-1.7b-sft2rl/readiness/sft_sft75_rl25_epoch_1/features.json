@@ -1,0 +1,25 @@
+{
+ "tag": "sft_sft75_rl25_epoch_1",
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft75_rl25/epoch_1",
+ "wall_s": 408.5235502719879,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_response_len": 8192,
+  "rollouts_per_prompt": 8,
+  "seed": 1234
+ },
+ "n_prompts": 256,
+ "k": 8,
+ "mean_acc": 0.2099609375,
+ "pass_at_k": 0.5,
+ "frac_mixed": 0.453125,
+ "frac_all_wrong": 0.5,
+ "frac_all_right": 0.046875,
+ "finished_frac": 0.41357421875,
+ "loop_frac": 0.0,
+ "finished_acc": 0.5076741440377804,
+ "closed_think_frac": 0.44384765625,
+ "mean_len": 6754.001953125,
+ "entropy": 0.6218324312508224
+}

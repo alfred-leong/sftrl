@@ -1,0 +1,9 @@
+defaults: smoke.yaml
+grpo:
+  use_vllm: true
+  vllm_mode: colocate
+  # init vLLM from the original multimodal base (vLLM-loadable); policy weights synced in
+  vllm_init_model: /external2/alfred/models/Qwen3.5-4B
+  vllm_gpu_memory_utilization: 0.3
+output:
+  run_name: rl-smoke-vllm

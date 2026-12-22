@@ -1,0 +1,2 @@
+# EXP=qwen3-4b: only the throughput calibration file differs (4B is slower per token); all SFT hyperparameters unchanged.
+throughput_file: reports/qwen3-4b/sft_throughput.json

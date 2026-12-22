@@ -1,0 +1,19 @@
+[
+ {
+  "label": "best",
+  "tag": "sft_sft25_rl75_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75/best",
+  "cum_usd": 121.41473406311626,
+  "kind": "best",
+  "step": 220,
+  "epoch": 2.0
+ },
+ {
+  "label": "final",
+  "tag": "sft_sft25_rl75_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75/final",
+  "cum_usd": 123.43195458855153,
+  "kind": "final",
+  "step": 275
+ }
+]

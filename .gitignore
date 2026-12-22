@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# machine-specific settings and credentials
+local.env
+.env
+*.pem
+
+# weights and raw generations stay off git
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+samples_*.jsonl
+rollouts.parquet

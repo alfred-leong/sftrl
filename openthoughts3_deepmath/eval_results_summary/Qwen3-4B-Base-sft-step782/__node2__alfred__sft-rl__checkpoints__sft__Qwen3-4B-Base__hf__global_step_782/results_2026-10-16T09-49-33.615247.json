@@ -1,0 +1,170 @@
+{
+ "results": {
+  "GPQADiamond": {
+   "num_total": 198,
+   "solved_avg": 86.0,
+   "run_stats": [
+    {
+     "repetition": 1,
+     "num_total": 198,
+     "num_solved": 86,
+     "accuracy": 0.43434343434343436
+    },
+    {
+     "repetition": 2,
+     "num_total": 198,
+     "num_solved": 83,
+     "accuracy": 0.41919191919191917
+    },
+    {
+     "repetition": 3,
+     "num_total": 198,
+     "num_solved": 89,
+     "accuracy": 0.4494949494949495
+    }
+   ],
+   "accuracy_avg": 0.4343434343434344,
+   "accuracy_std_err": 0.007142492739258064,
+   "num_repeat": 3
+  },
+  "LiveCodeBenchv5": {
+   "accuracy_avg": 0.2646793134598013,
+   "accuracy_std_err": 0.010989634201080793,
+   "accuracy_easy_avg": 0.6426116838487972,
+   "accuracy_easy_std_err": 0.02995806834048572,
+   "accuracy_medium_avg": 0.23466666666666666,
+   "accuracy_medium_std_err": 0.007055336829505572,
+   "accuracy_hard_avg": 0.04081632653061224,
+   "accuracy_hard_std_err": 0.003927552851630106,
+   "raw_metrics": [
+    {
+     "total_correct": 91,
+     "total_finish": 369,
+     "accuracy": 0.24661246612466126,
+     "per_difficulty_correct": {
+      "easy": 57,
+      "medium": 28,
+      "hard": 6
+     },
+     "per_difficulty_total": {
+      "easy": 97,
+      "medium": 125,
+      "hard": 147
+     },
+     "accuracy_easy": 0.5876288659793815,
+     "accuracy_medium": 0.224,
+     "accuracy_hard": 0.04081632653061224
+    },
+    {
+     "total_correct": 105,
+     "total_finish": 369,
+     "accuracy": 0.2845528455284553,
+     "per_difficulty_correct": {
+      "easy": 67,
+      "medium": 31,
+      "hard": 7
+     },
+     "per_difficulty_total": {
+      "easy": 97,
+      "medium": 125,
+      "hard": 147
+     },
+     "accuracy_easy": 0.6907216494845361,
+     "accuracy_medium": 0.248,
+     "accuracy_hard": 0.047619047619047616
+    },
+    {
+     "total_correct": 97,
+     "total_finish": 369,
+     "accuracy": 0.26287262872628725,
+     "per_difficulty_correct": {
+      "easy": 63,
+      "medium": 29,
+      "hard": 5
+     },
+     "per_difficulty_total": {
+      "easy": 97,
+      "medium": 125,
+      "hard": 147
+     },
+     "accuracy_easy": 0.6494845360824743,
+     "accuracy_medium": 0.232,
+     "accuracy_hard": 0.034013605442176874
+    }
+   ],
+   "num_total": 369,
+   "solved_avg": 97.66666666666667,
+   "run_stats": [
+    {
+     "repetition": 1,
+     "num_total": 369,
+     "num_solved": 91,
+     "accuracy": 0.24661246612466126
+    },
+    {
+     "repetition": 2,
+     "num_total": 369,
+     "num_solved": 105,
+     "accuracy": 0.2845528455284553
+    },
+    {
+     "repetition": 3,
+     "num_total": 369,
+     "num_solved": 97,
+     "accuracy": 0.26287262872628725
+    }
+   ],
+   "num_repeat": 3
+  }
+ },
+ "config": {
+  "model": "vllm",
+  "model_args": "pretrained=/node2/alfred/sft-rl/checkpoints/sft/Qwen3-4B-Base/hf/global_step_782,tensor_parallel_size=1,data_parallel_size=1,dtype=bfloat16,gpu_memory_utilization=0.9,max_model_len=32768",
+  "tasks": "GPQADiamond,LiveCodeBenchv5",
+  "batch_sizes": [
+   "auto",
+   "auto"
+  ],
+  "device": null,
+  "use_cache": null,
+  "limit": null,
+  "annotator_model": "auto",
+  "max_tokens": "default",
+  "gen_kwargs": null,
+  "random_seed": 0,
+  "numpy_seed": 1234,
+  "torch_seed": 1234,
+  "fewshot_seed": 1234
+ },
+ "git_hash": "6ed6741",
+ "date": 1792115370.9234767,
+ "pretty_env_info": "PyTorch version: 2.13.0+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Ubuntu 22.04.5 LTS (x86_64)\nGCC version: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nClang version: Could not collect\nCMake version: version 3.22.1\nLibc version: glibc-2.35\n\nPython version: 3.10.19 (main, Feb 12 2026, 00:42:18) [Clang 21.1.4 ] (64-bit runtime)\nPython platform: Linux-5.15.0-171-generic-x86_64-with-glibc2.35\nIs CUDA available: True\nCUDA runtime version: 13.0.88\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: \nGPU 0: NVIDIA H200\nGPU 1: NVIDIA H200\nGPU 2: NVIDIA H200\nGPU 3: NVIDIA H200\nGPU 4: NVIDIA H200\nGPU 5: NVIDIA H200\nGPU 6: NVIDIA H200\nGPU 7: NVIDIA H200\n\nNvidia driver version: 580.126.09\ncuDNN version: Could not collect\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  128\nOn-line CPU(s) list:                     0-127\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8462Y+\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      32\nSocket(s):                               2\nStepping:                                8\nBogoMIPS:                                5600.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities ibpb_exit_to_user\nL1d cache:                               3 MiB (64 instances)\nL1i cache:                               2 MiB (64 instances)\nL2 cache:                                128 MiB (64 instances)\nL3 cache:                                120 MiB (2 instances)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-31,64-95\nNUMA node1 CPU(s):                       32-63,96-127\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n\nVersions of relevant libraries:\n[pip3] mypy_extensions==1.1.0\n[pip3] nccl4py==0.6.0\n[pip3] numpy==2.2.6\n[pip3] nvidia-cublas==13.1.1.3\n[pip3] nvidia-cuda-cupti==13.0.85\n[pip3] nvidia-cuda-nvrtc==13.0.88\n[pip3] nvidia-cuda-runtime==13.0.96\n[pip3] nvidia-cudnn-cu13==9.20.0.48\n[pip3] nvidia-cudnn-frontend==1.30.0\n[pip3] nvidia-cufft==12.0.0.61\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-cusolver==12.0.4.66\n[pip3] nvidia-cusparse==12.6.3.3\n[pip3] nvidia-cusparselt-cu13==0.8.1\n[pip3] nvidia-nccl-cu13==2.29.7\n[pip3] nvidia-nvjitlink==13.4.92\n[pip3] nvidia-nvtx==13.0.85\n[pip3] nvtx==0.2.15\n[pip3] onnx==1.22.0\n[pip3] onnxruntime==1.23.2\n[pip3] tokenspeed-triton==3.8.10.post20260920\n[pip3] torch==2.13.0\n[pip3] torch_c_dlpack_ext==0.1.5\n[pip3] torchaudio==2.11.0\n[pip3] torchcodec==0.17.0\n[pip3] torchvision==0.28.0\n[pip3] triton==3.7.1\n[pip3] tritonclient==2.73.0\n[conda] No relevant packages",
+ "transformers_version": "5.19.0",
+ "upper_git_hash": null,
+ "tokenizer_pad_token": [
+  "<|endoftext|>",
+  "151643"
+ ],
+ "tokenizer_eos_token": [
+  "<|im_end|>",
+  "151645"
+ ],
+ "tokenizer_bos_token": [
+  null,
+  "None"
+ ],
+ "eot_token_id": 151645,
+ "max_length": 32768,
+ "task_hashes": {},
+ "model_source": "vllm",
+ "model_name": "/node2/alfred/sft-rl/checkpoints/sft/Qwen3-4B-Base/hf/global_step_782",
+ "model_name_sanitized": "__node2__alfred__sft-rl__checkpoints__sft__Qwen3-4B-Base__hf__global_step_782",
+ "system_instruction": null,
+ "system_instruction_sha": null,
+ "fewshot_as_multiturn": false,
+ "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+ "chat_template_sha": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+ "start_time": 5894641.413130786,
+ "end_time": 5916446.522062134,
+ "total_evaluation_time_seconds": "21805.108931347728"
+}

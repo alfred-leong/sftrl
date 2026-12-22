@@ -1,0 +1,86 @@
+# GRPO on Qwen3-4B-Base paper-datasets policies (math_gsm8k + ifeval). Verifiable
+# rewards (GSM8K #### exact-match; IFEval strict via vendored ifeval_lib). Uses the
+# paper's PROMPTS with OUR reward + OUR GRPO hyperparameters (per the plan: paper for
+# SFT, ours for RL). ChatML end-to-end (base model has no template).
+
+model:
+  # Per-dose configs point this at a ChatML+EOS-synced policy dir built by
+  #   python -m sft2rl.merge --base <Qwen3-4B-Base> [--adapter <ckpt>] --out <dir> --chat_template chatml
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3base-p00
+  attn_implementation: sdpa
+  dtype: bfloat16
+  chat_template: chatml          # attach ChatML tokenizer + sync model EOS -> <|im_end|>
+
+lora:
+  r: 32                          # paper LoRA (matches SFT); fresh adapter for GRPO
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  rl_data_dir: /external2/alfred/sft2rl-transition-signal/rl_data-qwen3base
+  sources: [math_gsm8k, ifeval]
+  max_train_per_source: 20000    # gsm8k ~5.6k -> all used
+  # IFEval has only 341 unique train prompts (5.7% of the mix) but is 50% of eval ->
+  # upsample (tile) it to 1000 so RL puts more gradient on instruction-following.
+  upsample_per_source: {ifeval: 1000}
+  val_per_source: 200            # held-out per source (ifeval: 541 -> 341 train / 200 val)
+  max_prompt_tokens: 512         # every prompt fits (gsm8k max ~363, ifeval short)
+  split_seed: 42
+
+grpo:
+  seed: 1
+  # rollout
+  num_generations: 8
+  num_generations_eval: 4
+  max_completion_length: 1024    # gsm8k solutions max ~831 tok; ifeval responses short
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  # NO chat_template_kwargs: base model has no thinking mode (confound gone).
+  # optimization (OURS, not the paper's DPO lr)
+  learning_rate: 1.0e-5
+  lr_scheduler_type: constant_with_warmup
+  warmup_ratio: 0.0
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  optim: adamw_torch_fused
+  # 8 comp/device * 1 ga * 4 gpu = 32 completions = 4 prompts/step (group 8).
+  # token budget = 32 * (512 + 1024) = 49k << the ~98k generation-batch stall ceiling.
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 1
+  per_device_eval_batch_size: 8
+  num_train_epochs: 1.0
+  max_steps: -1                  # per-dose configs set the real budget
+  # GRPO objective
+  beta: 0.0
+  epsilon: 0.2
+  loss_type: dapo
+  scale_rewards: group
+  reward_weights: null           # [math, ifeval]; null -> all 1.0
+  mask_truncated_completions: false
+  # vLLM colocate: dense text-only base -> works natively (no Qwen3.5 sync blocker).
+  use_vllm: true
+  vllm_init_model: null          # init straight from model.path (ChatML+EOS-synced dir)
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.5
+  vllm_tensor_parallel_size: 1
+  vllm_max_model_len: 2048       # 512 prompt + 1024 completion + margin
+  # cadence
+  logging_steps: 1
+  eval_strategy: steps
+  eval_steps: 250
+  save_steps: 500
+  gradient_checkpointing: true
+  bf16: true
+  dataloader_num_workers: 4
+  log_diversity: true
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-qwen3base-rl
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs_rl

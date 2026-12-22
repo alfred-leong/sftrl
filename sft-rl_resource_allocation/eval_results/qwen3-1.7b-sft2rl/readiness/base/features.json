@@ -1,0 +1,25 @@
+{
+ "tag": "base",
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Qwen3-1.7B-Base-init",
+ "wall_s": 201.122980594635,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_response_len": 8192,
+  "rollouts_per_prompt": 8,
+  "seed": 1234
+ },
+ "n_prompts": 256,
+ "k": 8,
+ "mean_acc": 0.07421875,
+ "pass_at_k": 0.34375,
+ "frac_mixed": 0.34375,
+ "frac_all_wrong": 0.65625,
+ "frac_all_right": 0.0,
+ "finished_frac": 0.97998046875,
+ "loop_frac": 0.00390625,
+ "finished_acc": 0.07573492775286497,
+ "closed_think_frac": 0.02099609375,
+ "mean_len": 1211.2978515625,
+ "entropy": 1.9682601509940016
+}

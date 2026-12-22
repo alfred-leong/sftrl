@@ -1,0 +1,25 @@
+{
+ "tag": "sft_sft50_rl50_epoch_1",
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft50_rl50/epoch_1",
+ "wall_s": 477.044082403183,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_response_len": 8192,
+  "rollouts_per_prompt": 8,
+  "seed": 1234
+ },
+ "n_prompts": 256,
+ "k": 8,
+ "mean_acc": 0.04345703125,
+ "pass_at_k": 0.15234375,
+ "frac_mixed": 0.1484375,
+ "frac_all_wrong": 0.84765625,
+ "frac_all_right": 0.00390625,
+ "finished_frac": 0.2939453125,
+ "loop_frac": 0.0029296875,
+ "finished_acc": 0.1478405315614618,
+ "closed_think_frac": 0.326171875,
+ "mean_len": 7448.56298828125,
+ "entropy": 0.8202069992292388
+}

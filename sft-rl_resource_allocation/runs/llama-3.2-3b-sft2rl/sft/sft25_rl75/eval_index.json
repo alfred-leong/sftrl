@@ -1,0 +1,64 @@
+[
+ {
+  "label": "best",
+  "tag": "sft_sft25_rl75_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/best",
+  "cum_usd": 120.11151838316496,
+  "kind": "best",
+  "step": 214,
+  "epoch": 2.0
+ },
+ {
+  "label": "final",
+  "tag": "sft_sft25_rl75_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/final",
+  "cum_usd": 122.7298706076358,
+  "kind": "final",
+  "step": 268
+ },
+ {
+  "label": "epoch_0.5",
+  "tag": "sft_sft25_rl75_epoch_0.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/epoch_0.5",
+  "cum_usd": 112.43736649895519,
+  "kind": "epoch",
+  "step": 54,
+  "epoch": 0.5
+ },
+ {
+  "label": "epoch_1",
+  "tag": "sft_sft25_rl75_epoch_1",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/epoch_1",
+  "cum_usd": 114.97159319755743,
+  "kind": "epoch",
+  "step": 107,
+  "epoch": 1.0
+ },
+ {
+  "label": "epoch_1.5",
+  "tag": "sft_sft25_rl75_epoch_1.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/epoch_1.5",
+  "cum_usd": 117.54610735282112,
+  "kind": "epoch",
+  "step": 160,
+  "epoch": 1.5
+ },
+ {
+  "label": "epoch_2",
+  "tag": "sft_sft25_rl75_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/epoch_2",
+  "cum_usd": 120.11151822236488,
+  "kind": "epoch",
+  "step": 214,
+  "epoch": 2.0
+ },
+ {
+  "label": "epoch_2.5",
+  "tag": "sft_sft25_rl75_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft25_rl75/epoch_2.5",
+  "cum_usd": 122.72986079152898,
+  "kind": "epoch",
+  "step": 268,
+  "epoch": 2.5
+ }
+]

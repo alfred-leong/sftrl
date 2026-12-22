@@ -1,0 +1,24 @@
+# Study E held-out eval: AIME 2025, 30 problems -> avg@8. See openr1_aime2024.yaml.
+task: openr1_aime2025
+dataset_path: math-ai/aime25
+dataset_name: default
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+repeats: 8
+doc_to_text: "{{problem}}"
+doc_to_target: "{{answer}}"
+process_results: !function hardmath_utils.process_answer_avgk
+generation_kwargs: {until: [], do_sample: true, temperature: 0.6, top_p: 0.95}
+# CRITICAL: without an explicit filter_list, lm-eval installs a default `take_first`
+# filter that DISCARDS all but the first of the `repeats` generations before
+# process_results ever sees them -- avg@8 would silently collapse to a single sample
+# while still being labelled avg@8. take_first_k with k=8 passes all 8 through.
+# The metric key therefore becomes `exact_match,avg8`, not `exact_match,none`.
+filter_list:
+  - name: avg8
+    filter:
+      - function: take_first_k
+        k: 8
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

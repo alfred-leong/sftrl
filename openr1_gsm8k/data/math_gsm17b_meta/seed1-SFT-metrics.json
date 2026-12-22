@@ -1,0 +1,647 @@
+{
+  "arm": "gsm8k-qwen3-17b",
+  "seed": 1,
+  "base_model": "Qwen/Qwen3-1.7B-Base",
+  "evaluation": {
+    "suite": "Held-out grade-school math",
+    "metric": "exact_match",
+    "average": "unweighted mean of GSM8K, SVAMP, and MultiArith",
+    "benchmarks": {
+      "grade_gsm8k": {
+        "display_name": "GSM8K",
+        "n_problems": 300
+      },
+      "grade_svamp": {
+        "display_name": "SVAMP",
+        "n_problems": 300
+      },
+      "grade_multiarith": {
+        "display_name": "MultiArith",
+        "n_problems": 300
+      }
+    }
+  },
+  "stage": "sft",
+  "held-out performance": {
+    "sft-gsm8k-head-qwen3-17b-s1-ck11": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck11",
+      "step": 11,
+      "tokens_seen": 345279,
+      "in_repo": true,
+      "train_loss": 0.7672714233398438,
+      "train_loss_step": 10,
+      "validation_loss": 0.696061909198761,
+      "validation_loss_step": 11,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.43666666666666665,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.6266666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.7233333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.5955555555555555
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck22": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck22",
+      "step": 22,
+      "tokens_seen": 684069,
+      "in_repo": true,
+      "train_loss": 0.6569820404052734,
+      "train_loss_step": 20,
+      "validation_loss": 0.526833176612854,
+      "validation_loss_step": 22,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.4766666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.57,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.7833333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.61
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck33": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck33",
+      "step": 33,
+      "tokens_seen": 1010266,
+      "in_repo": true,
+      "train_loss": 0.5225329399108887,
+      "train_loss_step": 30,
+      "validation_loss": 0.4510493576526642,
+      "validation_loss_step": 33,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.72,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.74,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9833333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.8144444444444444
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck45": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck45",
+      "step": 45,
+      "tokens_seen": 1356119,
+      "in_repo": true,
+      "train_loss": 0.4712992668151855,
+      "train_loss_step": 40,
+      "validation_loss": 0.45683738589286804,
+      "validation_loss_step": 45,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6733333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.73,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9866666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7966666666666667
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck57": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck57",
+      "step": 57,
+      "tokens_seen": 1672419,
+      "in_repo": true,
+      "train_loss": 0.4750541687011719,
+      "train_loss_step": 50,
+      "validation_loss": 0.4540688395500183,
+      "validation_loss_step": 57,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7066666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.75,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9733333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.81
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck68": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck68",
+      "step": 68,
+      "tokens_seen": 2017589,
+      "in_repo": true,
+      "train_loss": 0.45134706497192384,
+      "train_loss_step": 60,
+      "validation_loss": 0.44528549909591675,
+      "validation_loss_step": 68,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7233333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.74,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9866666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.8166666666666668
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck79": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck79",
+      "step": 79,
+      "tokens_seen": 2356847,
+      "in_repo": true,
+      "train_loss": 0.43822154998779295,
+      "train_loss_step": 70,
+      "validation_loss": 0.4460614025592804,
+      "validation_loss_step": 79,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7233333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.73,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.98,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.8111111111111112
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck90": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck90",
+      "step": 90,
+      "tokens_seen": 2683459,
+      "in_repo": true,
+      "train_loss": 0.4379416465759277,
+      "train_loss_step": 90,
+      "validation_loss": 0.4426179528236389,
+      "validation_loss_step": 90,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7033333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.71,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.98,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7977777777777778
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck102": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck102",
+      "step": 102,
+      "tokens_seen": 3028856,
+      "in_repo": true,
+      "train_loss": 0.4175747871398926,
+      "train_loss_step": 100,
+      "validation_loss": 0.44187888503074646,
+      "validation_loss_step": 102,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.72,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.72,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9833333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.8077777777777778
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck114": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck114",
+      "step": 114,
+      "tokens_seen": 3344800,
+      "in_repo": true,
+      "train_loss": 0.4429495334625244,
+      "train_loss_step": 110,
+      "validation_loss": 0.4433070123195648,
+      "validation_loss_step": 114,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6966666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7333333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9833333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.8044444444444444
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck125": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck125",
+      "step": 125,
+      "tokens_seen": 3694775,
+      "in_repo": true,
+      "train_loss": 0.42796978950500486,
+      "train_loss_step": 120,
+      "validation_loss": 0.4469875991344452,
+      "validation_loss_step": 125,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7066666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.71,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.98,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7988888888888889
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck136": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck136",
+      "step": 136,
+      "tokens_seen": 4029315,
+      "in_repo": true,
+      "train_loss": 0.39203882217407227,
+      "train_loss_step": 130,
+      "validation_loss": 0.44073736667633057,
+      "validation_loss_step": 136,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.72,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9733333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7977777777777778
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck147": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck147",
+      "step": 147,
+      "tokens_seen": 4354455,
+      "in_repo": true,
+      "train_loss": 0.39581098556518557,
+      "train_loss_step": 140,
+      "validation_loss": 0.4443083107471466,
+      "validation_loss_step": 147,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.7033333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7366666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9566666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7988888888888889
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck159": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck159",
+      "step": 159,
+      "tokens_seen": 4701979,
+      "in_repo": true,
+      "train_loss": 0.40746440887451174,
+      "train_loss_step": 150,
+      "validation_loss": 0.44706520438194275,
+      "validation_loss_step": 159,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6866666666666666,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.71,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.97,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7888888888888889
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck171": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck171",
+      "step": 171,
+      "tokens_seen": 5017203,
+      "in_repo": true,
+      "train_loss": 0.38089790344238283,
+      "train_loss_step": 170,
+      "validation_loss": 0.4381278157234192,
+      "validation_loss_step": 171,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.67,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7366666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9733333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7933333333333333
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck182": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck182",
+      "step": 182,
+      "tokens_seen": 5364797,
+      "in_repo": true,
+      "train_loss": 0.4014082908630371,
+      "train_loss_step": 180,
+      "validation_loss": 0.4505039155483246,
+      "validation_loss_step": 182,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6766666666666666,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7433333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.97,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7966666666666665
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck193": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck193",
+      "step": 193,
+      "tokens_seen": 5700933,
+      "in_repo": true,
+      "train_loss": 0.3692657470703125,
+      "train_loss_step": 190,
+      "validation_loss": 0.4490792751312256,
+      "validation_loss_step": 193,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6733333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7233333333333334,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.9666666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7877777777777778
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck204": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck204",
+      "step": 204,
+      "tokens_seen": 6025564,
+      "in_repo": true,
+      "train_loss": 0.3561030626296997,
+      "train_loss_step": 200,
+      "validation_loss": 0.44765299558639526,
+      "validation_loss_step": 204,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.67,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7333333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.96,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7877777777777778
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck216": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck216",
+      "step": 216,
+      "tokens_seen": 6372560,
+      "in_repo": true,
+      "train_loss": 0.3883973121643066,
+      "train_loss_step": 210,
+      "validation_loss": 0.4477292001247406,
+      "validation_loss_step": 216,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.69,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7366666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.97,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.7988888888888889
+    },
+    "sft-gsm8k-head-qwen3-17b-s1-ck228": {
+      "checkpoint": "sft-gsm8k-head-qwen3-17b-s1-ck228",
+      "step": 228,
+      "tokens_seen": 6689646,
+      "in_repo": true,
+      "train_loss": 0.38773021697998045,
+      "train_loss_step": 220,
+      "validation_loss": 0.4520939588546753,
+      "validation_loss_step": 228,
+      "benchmarks": {
+        "grade_gsm8k": {
+          "display_name": "GSM8K",
+          "value": 0.6733333333333333,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_svamp": {
+          "display_name": "SVAMP",
+          "value": 0.7366666666666667,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        },
+        "grade_multiarith": {
+          "display_name": "MultiArith",
+          "value": 0.96,
+          "n_problems": 300,
+          "metric_key": "exact_match,none"
+        }
+      },
+      "unweighted_average": 0.79
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "args": {
+  "scenario": "frontier_flagship@1.0",
+  "out": "runs/sft/frontier_flagship@1.0",
+  "budget": null,
+  "n": null,
+  "calibrate": false,
+  "max_steps": null,
+  "milestones": null
+ },
+ "sft": {
+  "seed": 1234,
+  "e_max": 3,
+  "lr": 2e-05,
+  "warmup_ratio": 0.03,
+  "min_lr_ratio": 0.0,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "weight_decay": 0.0,
+  "clip_grad": 1.0,
+  "global_batch_seqs": 128,
+  "max_tokens_per_micro": 32768,
+  "loss_chunk_tokens": 4096,
+  "eval_every_epochs": 0.5,
+  "stop_on_val_upturn": true,
+  "cost_milestones_usd": [
+   100,
+   200,
+   300,
+   400
+  ],
+  "calibration_steps": 200,
+  "throughput_file": "reports/sft_throughput.json"
+ },
+ "cost": {
+  "budget_usd": 500.0,
+  "c_gpu_usd_per_gpu_hour": 4.0,
+  "num_gpus": 8,
+  "trace_price_scenarios": {
+   "open_r1_class": 2.0,
+   "frontier_mid": 12.0,
+   "frontier_flagship": 30.0
+  },
+  "kept_fraction_scenarios": [
+   1.0
+  ],
+  "active_trace_scenarios": [
+   "frontier_mid",
+   "frontier_flagship"
+  ],
+  "trace_token_counter": "qwen3_tokenizer",
+  "charge_evaluation": false
+ },
+ "plan": {
+  "scenario": "frontier_flagship@1.0",
+  "c_gen": 30.0,
+  "kept_fraction": 1.0,
+  "effective_price": 30.0,
+  "budget_usd": 500.0,
+  "num_gpus": 8,
+  "e_max": 3,
+  "n": 4118,
+  "full_pool": false,
+  "planned_trace_usd": 496.17399,
+  "planned_gpu_usd": 3.8151566902482315,
+  "planned_total_usd": 499.9891466902482,
+  "planned_unspent_usd": 0.010853309751780671,
+  "trace_tokens": 16539133,
+  "train_tokens_per_epoch": 17530985,
+  "throughput": {
+   "tokens_per_s": 132182.56505845682,
+   "startup_s": 31.32394735701382,
+   "calibrated_on_gpus": 8
+  }
+ },
+ "world_size": 8,
+ "n": 4118
+}

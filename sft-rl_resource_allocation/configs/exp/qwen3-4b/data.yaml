@@ -1,0 +1,4 @@
+# EXP=qwen3-4b: same study, Qwen3-4B-Base (added 2026-11-14). Overlays configs/data.yaml.
+model_id: Qwen/Qwen3-4B-Base
+model_path: models/Qwen3-4B-Base-init         # think-token init, same procedure as 1.7B (src/init_special_tokens.py)
+original_model_path: models/Qwen3-4B-Base

@@ -1,0 +1,29 @@
+# Study E held-out eval: AMC 2023, 40 problems -> avg@8.
+# NOTE this is math-ai/amc23 (the 40-problem AMC-2023 set used by MathArena), NOT the
+# existing amc23_verify task, which points at AI-MO/aimo-validation-amc = 83 problems
+# spanning AMC 2022 AND 2023. Both are kept so Study D stays reproducible.
+# 30% of these problems were found in DAPO-Math-17k-Processed; the colliding TRAINING
+# rows were removed (configs/rl/openr1/decontam_blocklist.json) so this stays held out.
+task: openr1_amc23
+dataset_path: math-ai/amc23
+dataset_name: default
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+repeats: 8
+doc_to_text: "{{question}}"
+doc_to_target: "{{answer}}"
+process_results: !function hardmath_utils.process_answer_avgk
+generation_kwargs: {until: [], do_sample: true, temperature: 0.6, top_p: 0.95}
+# CRITICAL: without an explicit filter_list, lm-eval installs a default `take_first`
+# filter that DISCARDS all but the first of the `repeats` generations before
+# process_results ever sees them -- avg@8 would silently collapse to a single sample
+# while still being labelled avg@8. take_first_k with k=8 passes all 8 through.
+# The metric key therefore becomes `exact_match,avg8`, not `exact_match,none`.
+filter_list:
+  - name: avg8
+    filter:
+      - function: take_first_k
+        k: 8
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

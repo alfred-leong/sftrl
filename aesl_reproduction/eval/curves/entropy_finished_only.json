@@ -1,0 +1,52 @@
+[
+ {
+  "model": "base",
+  "finished_frac": 0.9998785621761658,
+  "all": 0.21264922906093306,
+  "finished": 0.21266761304594303,
+  "cut_off": 0.026155110473632615,
+  "n_prompts_all": 1544,
+  "n_prompts_finished": 1544,
+  "n_prompts_cut_off": 6
+ },
+ {
+  "model": "s100",
+  "finished_frac": 0.599275420984456,
+  "all": 0.49031953419317387,
+  "finished": 0.46607149751451843,
+  "cut_off": 0.5737840832616239,
+  "n_prompts_all": 1544,
+  "n_prompts_finished": 1453,
+  "n_prompts_cut_off": 1164
+ },
+ {
+  "model": "s200",
+  "finished_frac": 0.5977979274611399,
+  "all": 0.36639750818145167,
+  "finished": 0.33713403819105053,
+  "cut_off": 0.46082632829912035,
+  "n_prompts_all": 1544,
+  "n_prompts_finished": 1421,
+  "n_prompts_cut_off": 1132
+ },
+ {
+  "model": "s300",
+  "finished_frac": 0.6087475712435233,
+  "all": 0.3245856357305436,
+  "finished": 0.29659686781480665,
+  "cut_off": 0.41681215790622755,
+  "n_prompts_all": 1544,
+  "n_prompts_finished": 1411,
+  "n_prompts_cut_off": 1097
+ },
+ {
+  "model": "s468",
+  "finished_frac": 0.6106298575129534,
+  "all": 0.2742810940066762,
+  "finished": 0.24632231989631984,
+  "cut_off": 0.3652846971286621,
+  "n_prompts_all": 1544,
+  "n_prompts_finished": 1425,
+  "n_prompts_cut_off": 1110
+ }
+]

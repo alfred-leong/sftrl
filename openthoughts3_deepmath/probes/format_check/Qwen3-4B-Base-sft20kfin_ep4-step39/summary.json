@@ -1,0 +1,49 @@
+{
+ "model": "checkpoints/sft_20kfin_ep4/sft/Qwen3-4B-Base/hf/global_step_39",
+ "overall": {
+  "opens": 0.609,
+  "closes": 0.312,
+  "stops": 0.875,
+  "finished": 0.281,
+  "empty": 0.25,
+  "boxed_math": 0.25,
+  "mean_tokens": 15775,
+  "samples": 64
+ },
+ "per_domain": {
+  "math": {
+   "opens": 0.604,
+   "closes": 0.292,
+   "stops": 0.875,
+   "finished": 0.25,
+   "empty": 0.271,
+   "boxed_math": 0.25,
+   "mean_tokens": 16850,
+   "samples": 48
+  },
+  "code": {
+   "opens": 0.625,
+   "closes": 0.125,
+   "stops": 0.75,
+   "finished": 0.125,
+   "empty": 0.25,
+   "mean_tokens": 16914,
+   "samples": 8
+  },
+  "science": {
+   "opens": 0.625,
+   "closes": 0.625,
+   "stops": 1.0,
+   "finished": 0.625,
+   "empty": 0.125,
+   "mean_tokens": 8183,
+   "samples": 8
+  }
+ },
+ "thresholds": {
+  "min_opens": 0.95,
+  "min_finished": 0.5,
+  "max_empty": 0.05
+ },
+ "pass": false
+}

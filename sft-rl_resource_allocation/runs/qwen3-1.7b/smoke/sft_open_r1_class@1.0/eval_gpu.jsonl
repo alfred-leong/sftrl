@@ -1,0 +1,2 @@
+{"timestamp": "2026-11-13T10:09:13+00:00", "event": "eval", "tag": "smoke_sft_best", "eval_gpu_hours": 0.2593819660610623, "charged_usd": 0.0}
+{"timestamp": "2026-11-13T10:12:31+00:00", "event": "eval", "tag": "smoke_sft_final", "eval_gpu_hours": 0.21373838212754992, "charged_usd": 0.0}

@@ -1,0 +1,17 @@
+# vLLM viability check for the Qwen3-4B full GRPO run: same tiny smoke knobs but with
+# the vLLM colocate backend, to confirm vLLM serves the dense Qwen3-4B policy and trl's
+# weight-sync works before committing to the multi-hour full run.
+defaults: qwen3-seed1-smoke.yaml
+
+tracking:
+  project: sft2rl-qwen3-4b-rl
+
+grpo:
+  use_vllm: true
+  vllm_init_model: null
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.4
+  vllm_max_model_len: 4096
+
+output:
+  run_name: rl-qwen3-seed1-smoke-vllm

@@ -1,0 +1,20 @@
+# GRPO smoke on the base+ChatML policy. >=8 steps (the ~98k-token stall hits step 2+,
+# so a 1-step smoke proves nothing). Validates: ChatML rollouts terminate on <|im_end|>,
+# both rewards fire (gsm8k #### match + ifeval strict), per-source eval_reward, vLLM
+# colocate weight sync, checkpoint + merge. Uses the full rl_data-qwen3base (it's small).
+defaults: base.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3base-p00
+
+grpo:
+  seed: 1
+  max_steps: 8
+  eval_steps: 4
+  save_steps: 8
+
+tracking:
+  project: sft2rl-qwen3base-rl-smoke
+
+output:
+  run_name: rl-qwen3base-smoke

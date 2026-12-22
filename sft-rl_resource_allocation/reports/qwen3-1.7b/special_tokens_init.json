@@ -1,0 +1,43 @@
+{
+ "source": "models/Qwen3-1.7B-Base",
+ "tokens": {
+  "<think>": {
+   "id": 151667,
+   "pieces": [
+    "<th",
+    "ink",
+    ">"
+   ],
+   "old_norm": 0.3748408555984497,
+   "new_norm": 0.973498523235321
+  },
+  "</think>": {
+   "id": 151668,
+   "pieces": [
+    "</",
+    "think",
+    ">"
+   ],
+   "old_norm": 0.3748408555984497,
+   "new_norm": 0.9057661294937134
+  }
+ },
+ "n_vocab_rows_equal_to_placeholder": 94,
+ "mean_row_norm": 1.5786207914352417,
+ "pairwise_cosine_after": {
+  "<think>|</think>": 0.4102,
+  "<think>|<|im_end|>": -0.0555,
+  "<think>|<|im_start|>": -0.0555,
+  "</think>|<|im_end|>": -0.2001,
+  "</think>|<|im_start|>": -0.2001,
+  "<|im_end|>|<|im_start|>": 1.0
+ },
+ "changed_tensors": [
+  "model.embed_tokens.weight"
+ ],
+ "changed_rows": [
+  151667,
+  151668
+ ],
+ "output": "models/Qwen3-1.7B-Base-init"
+}

@@ -1,0 +1,17 @@
+model_id: Qwen/Qwen3-1.7B-Base          # HF id (provenance); weights are read from model_path
+model_path: models/Qwen3-1.7B-Base-init     # base + distinct init of 4 untrained special-token rows (src/init_special_tokens.py)
+original_model_path: models/Qwen3-1.7B-Base
+dataset_path: data/raw/openr1_46k/openr1.parquet
+seed: 1234                               # split + trace order seed
+val_size: 100
+max_response_len: 8192                   # generation / SFT response cap (the dataset caps `target` at 8192)
+max_prompt_len: 2560                     # longest pool prompt is 2202 tokens, so no row is dropped
+splits_dir: data/splits
+benchmarks:                              # name -> (file, problem column, answer column)
+  math500: {file: data/raw/math500/test.jsonl, problem: problem, answer: answer}
+  aime24:  {file: data/raw/aime24/data/train-00000-of-00001.parquet, problem: problem, answer: answer}
+  aime25:  {file: data/raw/aime25/data/train-00000-of-00001.parquet, problem: problem, answer: answer}
+  amc23:   {file: data/raw/amc23/test-00000-of-00001.parquet, problem: question, answer: answer}
+decontam:
+  ngram: 8                               # word n-gram size for near-duplicate detection
+  overlap_threshold: 0.5                 # fraction of a benchmark problem's n-grams found in a train row

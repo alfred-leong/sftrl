@@ -1,0 +1,89 @@
+section,metric,p00,p20,p40,p60,p80,p100,rho_vs_bench
+SFT checkpoint,tokens seen (M),0,70.6,158.4,228.0,315.4,385.5,+0.09
+SFT checkpoint,actual % of SFT tokens,0.0,18.3,41.1,59.2,81.8,100,+0.09
+SFT checkpoint,optimizer step,0,128,290,419,580,709,+0.09
+SFT checkpoint,SFT val loss (math),—,0.425,0.409,0.404,0.403,0.402,+0.60
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@1,0.075,0.363,0.377,0.379,0.380,0.389,+0.09
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@2,0.138,0.479,0.487,0.487,0.487,0.499,+0.09
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@4,0.237,0.577,0.579,0.579,0.579,0.590,+0.23
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@8,0.369,0.660,0.654,0.657,0.657,0.665,-0.03
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@16,0.508,0.733,0.721,0.724,0.727,0.733,-0.03
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@32,0.623,0.798,0.780,0.782,0.789,0.793,+0.09
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@64,0.700,0.853,0.824,0.829,0.835,0.841,+0.09
+Pre-RL probe — pass@k (100 samples × 100 DAPO prompts),pass@100,0.740,0.880,0.840,0.860,0.860,0.870,+0.17
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@2,0.126,0.232,0.220,0.216,0.215,0.221,+0.31
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@4,0.237,0.421,0.399,0.393,0.392,0.401,+0.31
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@8,0.369,0.575,0.537,0.535,0.535,0.543,+0.23
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@16,0.508,0.696,0.645,0.647,0.650,0.656,+0.09
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@32,0.623,0.788,0.733,0.734,0.744,0.748,+0.09
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@64,0.700,0.852,0.801,0.801,0.814,0.815,+0.03
+"Pre-RL probe — signal@k (P[group of k is non-degenerate], hypergeometric)",signal@100,0.740,0.880,0.830,0.840,0.850,0.850,+0.12
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@2,0.063,0.116,0.110,0.108,0.108,0.111,+0.31
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@4,0.105,0.191,0.181,0.178,0.177,0.182,+0.31
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@8,0.141,0.238,0.224,0.222,0.221,0.226,+0.31
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@16,0.168,0.267,0.251,0.248,0.248,0.253,+0.14
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@32,0.186,0.284,0.266,0.264,0.265,0.269,+0.14
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@64,0.196,0.293,0.276,0.274,0.275,0.279,+0.14
+Pre-RL probe — reward_std@k (mean within-group reward SD),reward_std@100,0.200,0.297,0.279,0.278,0.279,0.283,+0.14
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@1 (first-k),0.090,0.390,0.390,0.480,0.400,0.360,+0.81
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@2 (first-k),0.160,0.460,0.470,0.560,0.500,0.420,+0.83
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@4 (first-k),0.260,0.520,0.590,0.600,0.570,0.550,+0.83
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@8 (first-k),0.380,0.610,0.690,0.660,0.690,0.620,+0.55
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@16 (first-k),0.460,0.710,0.760,0.720,0.730,0.740,+0.31
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@32 (first-k),0.600,0.790,0.780,0.770,0.760,0.820,+0.20
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@64 (first-k),0.740,0.840,0.830,0.820,0.820,0.830,+0.32
+"Pre-RL probe, single-draw variant — pass@k on the first k samples only",pass@100 (first-k),0.760,0.880,0.840,0.860,0.860,0.870,+0.17
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@2 (first-k),0.150,0.220,0.160,0.190,0.220,0.150,+0.50
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@4 (first-k),0.260,0.370,0.390,0.380,0.400,0.370,+0.55
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@8 (first-k),0.380,0.530,0.550,0.530,0.590,0.490,+0.55
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@16 (first-k),0.460,0.700,0.670,0.630,0.650,0.680,+0.14
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@32 (first-k),0.600,0.790,0.730,0.720,0.740,0.800,-0.09
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@64 (first-k),0.740,0.840,0.810,0.790,0.810,0.810,+0.21
+"Pre-RL probe, single-draw variant — signal@k on the first k samples only",signal@100 (first-k),0.760,0.880,0.830,0.840,0.850,0.850,+0.12
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@2 (first-k),0.075,0.110,0.080,0.095,0.110,0.075,+0.50
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@4 (first-k),0.115,0.169,0.177,0.171,0.183,0.166,+0.60
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@8 (first-k),0.143,0.222,0.230,0.216,0.237,0.205,+0.49
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@16 (first-k),0.161,0.267,0.257,0.245,0.253,0.254,+0.31
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@32 (first-k),0.180,0.281,0.266,0.262,0.268,0.283,-0.09
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@64 (first-k),0.197,0.291,0.275,0.272,0.274,0.281,+0.14
+"Pre-RL probe, single-draw variant — reward_std@k on the first k samples only",reward_std@100 (first-k),0.199,0.297,0.279,0.278,0.279,0.283,+0.09
+Pre-RL probe — format & confidence,terminated frac,0.000,0.481,0.448,0.420,0.408,0.413,+0.71
+Pre-RL probe — format & confidence,mean generation length,8192,6027,6164,6265,6386,6795,-0.77
+Pre-RL probe — format & confidence,score | stopped,—,0.667,0.739,0.777,0.790,0.792,-0.60
+Pre-RL probe — format & confidence,score | capped,0.075,0.081,0.083,0.091,0.097,0.105,+0.09
+Pre-RL probe — format & confidence,median stopped length,—,3479,3664,3788,4162,4211,-0.60
+Pre-RL probe — format & confidence,first-gen NLL (per prompt),1.872,0.556,0.521,0.516,0.576,0.525,-0.83
+Pre-RL probe — format & confidence,first-gen NLL (token-weighted),1.872,0.569,0.548,0.538,0.542,0.542,-0.52
+Pre-RL probe — format & confidence,mean token prob (1/ppl),0.154,0.573,0.594,0.597,0.562,0.592,+0.83
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",MATH-500 (SFT only),0.354,0.760,0.742,0.750,0.732,0.732,+0.81
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",Minerva (SFT only),0.228,0.324,0.312,0.335,0.309,0.305,+0.94
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",AIME-24 (SFT only),0.021,0.154,0.167,0.163,0.192,0.179,+0.09
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",AIME-25 (SFT only),0.029,0.171,0.183,0.212,0.188,0.208,+0.49
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",AMC-23 (SFT only),0.212,0.537,0.547,0.559,0.562,0.522,+0.66
+"Post-SFT — held-out benchmarks (pass@1: greedy MATH-500/Minerva, avg@8 AIME/AMC)",5-benchmark weighted mean (SFT only),0.286,0.573,0.560,0.573,0.555,0.552,+0.94
+"Post-RL — GRPO (250 steps × 64 completions/step, seed 1)",eval_reward (64 prompts × 8 gens),0.094,0.426,0.434,0.402,0.408,0.406,+0.43
+"Post-RL — GRPO (250 steps × 64 completions/step, seed 1)",still capped after RL,0.996,0.459,0.496,0.533,0.533,0.535,-0.70
+"Post-RL — GRPO (250 steps × 64 completions/step, seed 1)",mean terminated length,256,3846,3691,3864,3764,4704,+0.26
+Post-RL — held-out benchmarks,"MATH-500 (greedy, n=500)",0.470,0.752,0.754,0.756,0.738,0.720,+1.00
+Post-RL — held-out benchmarks,"Minerva (greedy, n=272)",0.232,0.346,0.335,0.349,0.309,0.309,+0.93
+Post-RL — held-out benchmarks,"AIME-24 (avg@8, n=30)",0.042,0.146,0.192,0.158,0.175,0.154,+0.60
+Post-RL — held-out benchmarks,"AIME-25 (avg@8, n=30)",0.037,0.183,0.188,0.196,0.204,0.188,+0.46
+Post-RL — held-out benchmarks,"AMC-23 (avg@8, n=40)",0.212,0.503,0.559,0.537,0.556,0.522,+0.60
+Post-RL — held-out benchmarks,5-benchmark mean,0.199,0.386,0.406,0.399,0.396,0.379,+0.89
+Post-RL — held-out benchmarks,5-benchmark weighted mean (w = problem counts; the ρ target),0.354,0.574,0.576,0.579,0.558,0.545,+1.00
+Post-RL — held-out benchmarks,"RL − SFT, weighted mean (what GRPO added)",+0.069,+0.001,+0.016,+0.006,+0.003,-0.007,+0.03
+"Uncertainty side-channel — predictive entropy (nats, length-normalised)",predictive_entropy@8,1.972,0.577,0.540,0.535,0.533,0.530,-0.09
+"Uncertainty side-channel — predictive entropy (nats, length-normalised)",predictive_entropy@16,1.941,0.582,0.537,0.532,0.536,0.529,-0.26
+"Uncertainty side-channel — predictive entropy (nats, length-normalised)",predictive_entropy@100,1.928,0.587,0.540,0.534,0.536,0.531,-0.26
+"Uncertainty side-channel — token entropy (nats, top-20 LOWER BOUND; see tail_mass)",mean_token_entropy@8,0.655,0.483,0.493,0.492,0.490,0.491,-0.14
+"Uncertainty side-channel — token entropy (nats, top-20 LOWER BOUND; see tail_mass)",mean_token_entropy@16,0.653,0.483,0.493,0.492,0.488,0.491,-0.14
+"Uncertainty side-channel — token entropy (nats, top-20 LOWER BOUND; see tail_mass)",mean_token_entropy@100,0.650,0.482,0.493,0.491,0.489,0.491,-0.26
+"Uncertainty side-channel — top-20 tail mass (error bar on token entropy, not an entropy)",tail_mass@8,0.158,0.005,0.004,0.003,0.003,0.003,-0.33
+"Uncertainty side-channel — top-20 tail mass (error bar on token entropy, not an entropy)",tail_mass@16,0.155,0.005,0.004,0.003,0.003,0.003,-0.33
+"Uncertainty side-channel — top-20 tail mass (error bar on token entropy, not an entropy)",tail_mass@100,0.153,0.005,0.004,0.003,0.003,0.003,-0.33
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire@8,-0.210,-1.801,-1.884,-1.895,-1.900,-1.900,-0.12
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire@16,-0.493,-2.145,-2.223,-2.243,-2.240,-2.244,-0.26
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire@100,-1.120,-2.832,-2.913,-2.931,-2.931,-2.933,-0.17
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire_logdet@8,-0.882,-2.206,-2.285,-2.295,-2.298,-2.298,-0.12
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire_logdet@16,-1.164,-2.552,-2.624,-2.642,-2.637,-2.642,-0.38
+"Uncertainty side-channel — UMPIRE (log-det + quadratic entropy, alpha=1, variant=full)",umpire_logdet@100,-1.787,-3.239,-3.314,-3.330,-3.329,-3.332,-0.26

@@ -1,0 +1,22 @@
+# MATH-500 scored with math_verify (see math500_utils.py). Same HuggingFaceH4/MATH-500 data
+# as minerva/hendrycks, but a trustworthy verifier. 0-shot, chat-templated, thinking on/off
+# controlled by the caller's enable_thinking. max_gen_toks comes from the model_args (the
+# runner sets it per mode), so we do NOT pin it here.
+task: math500_verify
+dataset_path: HuggingFaceH4/MATH-500
+dataset_name: default
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+doc_to_text: "Problem:\n{{problem}}\n\nPlease reason step by step, and put your final answer within \\boxed{}."
+doc_to_target: "{{answer}}"
+process_results: !function math500_utils.process_results
+generation_kwargs:
+  until: []
+  do_sample: false
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

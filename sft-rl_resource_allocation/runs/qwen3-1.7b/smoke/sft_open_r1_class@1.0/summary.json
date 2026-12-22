@@ -1,0 +1,89 @@
+{
+ "arm": "sft",
+ "scenario": "open_r1_class@1.0",
+ "n": 543,
+ "calibrate": false,
+ "budget_usd": 5.0,
+ "cum_trace_usd": 4.463832,
+ "cum_gpu_usd": 0.5051093943334288,
+ "cum_total_usd": 4.968941394333429,
+ "unspent_usd": 0.031058605666570926,
+ "train_gpu_hours": 0.1262773485833572,
+ "paused_gpu_hours": {
+  "checkpoint": 0.09452523017819557,
+  "eval": 0.006297951426563991
+ },
+ "n_traces": 543,
+ "trace_tokens": 2231916,
+ "stop_reason": "budget",
+ "steps": 9,
+ "steps_per_epoch": 5,
+ "total_steps_planned": 15,
+ "epochs_trained": 1.8,
+ "best_val_loss": 0.5490192201783847,
+ "best_step": 9,
+ "best_epoch": 1.8,
+ "val_history": [
+  {
+   "step": 2,
+   "epoch": 0.4,
+   "val_loss": 0.6190720526698323,
+   "cum_total_usd": 4.761421575967027
+  },
+  {
+   "step": 5,
+   "epoch": 1.0,
+   "val_loss": 0.5687926647800827,
+   "cum_total_usd": 4.837747612031189
+  },
+  {
+   "step": 8,
+   "epoch": 1.6,
+   "val_loss": 0.5521186869878733,
+   "cum_total_usd": 4.936358165255242
+  },
+  {
+   "step": 9,
+   "epoch": 1.8,
+   "val_loss": 0.5490192201783847,
+   "cum_total_usd": 4.968936735071461,
+   "at_stop": true
+  }
+ ],
+ "milestones": {
+  "4.6": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b/smoke/sft_open_r1_class@1.0/milestone_4.6",
+   "step": 1,
+   "cum_total_usd": 4.729539221904562
+  },
+  "4.8": {
+   "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b/smoke/sft_open_r1_class@1.0/milestone_4.8",
+   "step": 4,
+   "cum_total_usd": 4.828101491968056
+  }
+ },
+ "final_path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b/smoke/sft_open_r1_class@1.0/final",
+ "best_path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b/smoke/sft_open_r1_class@1.0/best",
+ "plan": {
+  "scenario": "open_r1_class@1.0",
+  "c_gen": 2.0,
+  "kept_fraction": 1.0,
+  "effective_price": 2.0,
+  "budget_usd": 5.0,
+  "num_gpus": 4,
+  "e_max": 3,
+  "n": 543,
+  "full_pool": false,
+  "planned_trace_usd": 4.463832,
+  "planned_gpu_usd": 0.5306061437054204,
+  "planned_total_usd": 4.994438143705421,
+  "planned_unspent_usd": 0.005561856294579393,
+  "trace_tokens": 2231916,
+  "train_tokens_per_epoch": 2362159,
+  "throughput": {
+   "tokens_per_s": 74879.32637155661,
+   "startup_s": 24.747750505805016,
+   "calibrated_on_gpus": 4
+  }
+ }
+}

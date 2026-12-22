@@ -1,0 +1,30 @@
+# Full GRPO run on the Qwen3-4B (dense) seed1 SFT model.
+# Metrics: TrackioCallback logs EVERY step (logging_steps=1) so the first few steps'
+# signals are captured densely -> reward (+ per-reward math/code/ifeval, per-source),
+# entropy, diversity/distinct_2, frac_reward_zero_std, clip ratios, completion lengths,
+# loss, grad_norm. Eval every 25 steps (aggregate + per-source held-out reward).
+defaults: base.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+  attn_implementation: sdpa
+
+lora:
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+grpo:
+  seed: 1
+  # Dense/text-only Qwen3-4B -> vLLM colocate works natively (the Qwen3.5 weight-sync
+  # blocker does NOT apply). Init vLLM straight from the merged policy (null -> model.path);
+  # trl syncs the live LoRA-policy weights into the engine each step.
+  use_vllm: true
+  vllm_init_model: null
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.45
+  vllm_max_model_len: 4096
+
+tracking:
+  project: sft2rl-qwen3-4b-rl
+
+output:
+  run_name: rl-qwen3-seed1

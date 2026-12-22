@@ -1,0 +1,16 @@
+# STEP-0 baseline for p00: raw pre-SFT Qwen3-4B, NO RL. Run with `--eval_only`, which
+# evaluates the loaded checkpoint (fresh zero-init LoRA = identity) via the same eval
+# path as the trained runs. Answers "where does the base model START?" so the +0.050 RL
+# gain (0.4972@500 -> 0.5463 final) can be measured from a true step-0 anchor, not the
+# @500 point. Fresh run_name -> writes step0_metrics.json to its own dir; does NOT touch
+# the completed runs_rl/rl-v2-p00.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/models/Qwen3-4B
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-step0-p00

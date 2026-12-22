@@ -1,0 +1,21 @@
+# Core training stack.
+# torch (2.11+cu130) and transformers (5.12.x) are expected to already be present
+# in the conda env (cloned from `fedctx`); they are listed here for reference only
+# and intentionally left unpinned so we do not clobber the working CUDA build.
+#
+# torch>=2.11
+# transformers>=5.12
+
+trl>=0.27
+peft>=0.18
+accelerate>=1.0
+datasets>=3.0
+trackio>=0.6
+scikit-learn>=1.4
+pyarrow>=17
+sentencepiece
+pyyaml
+
+# Optional speed-up. May require a source build on torch 2.11 / cu130; the pipeline
+# falls back to attn_implementation="sdpa" when flash-attn is unavailable.
+# flash-attn>=2.6

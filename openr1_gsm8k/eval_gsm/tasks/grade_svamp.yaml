@@ -1,0 +1,34 @@
+# Grade-school held-out eval: SVAMP (n=300) -- the whole 300-row test split.
+#
+# THE DATA IS A LOCAL FILE, not a hub id. scripts/build_grade_evalsets.py does the
+# sampling/splicing once with a fixed seed and normalises all three benchmarks to one
+# {question, answer} schema; eval/gradeschool/data/fingerprint.json checksums the result.
+# lm-eval's --limit takes the HEAD of a split and cannot concatenate splits, so doing the
+# draw inside the eval job was never an option -- and a local file also removes the cold-
+# HF-cache race between concurrent eval jobs on offline compute nodes.
+#
+# doc_to_text is paper_prompts.GSM8K_USER verbatim. The system turn
+# (paper_prompts.SYSTEM_MESSAGE_GSM8K, which is what asks for the '#### <answer>' line)
+# is supplied at run time via --system_instruction, exactly as the openr1 tasks do with
+# OPENR1_SYSTEM -- one task YAML can then serve any prompt convention, and the eval
+# prompt stays byte-identical to the SFT target and the GRPO rollout.
+#
+# GREEDY. n=300 is large enough that sampling is not needed, matching the convention
+# openr1_math500 (n=500) and openr1_minerva (n=272) use. With no `repeats`, no
+# filter_list is needed and the metric key is `exact_match,none`. Switching to avg@k
+# later REQUIRES adding an explicit filter_list (see gradeschool_utils.py) and is a
+# before-launch decision -- changing it mid-study makes doses incomparable.
+task: grade_svamp
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: __DATA_DIR__/svamp300.jsonl
+test_split: test
+output_type: generate_until
+num_fewshot: 0
+doc_to_text: "Question: {{question}}\nAnswer:"
+doc_to_target: "{{answer}}"
+process_results: !function gradeschool_utils.process_hash_answer
+generation_kwargs: {until: [], do_sample: false}
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

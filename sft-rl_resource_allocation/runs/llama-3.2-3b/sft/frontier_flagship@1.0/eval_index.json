@@ -1,0 +1,47 @@
+[
+ {
+  "label": "milestone_100",
+  "tag": "base",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Llama-3.2-3B-plain",
+  "cum_usd": 495.55288464797684,
+  "kind": "milestone"
+ },
+ {
+  "label": "milestone_200",
+  "tag": "base",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Llama-3.2-3B-plain",
+  "cum_usd": 495.5528846611395,
+  "kind": "milestone"
+ },
+ {
+  "label": "milestone_300",
+  "tag": "base",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Llama-3.2-3B-plain",
+  "cum_usd": 495.5528846670917,
+  "kind": "milestone"
+ },
+ {
+  "label": "milestone_400",
+  "tag": "base",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Llama-3.2-3B-plain",
+  "cum_usd": 495.55288467224915,
+  "kind": "milestone"
+ },
+ {
+  "label": "best",
+  "tag": "sft_frontier_flagship@1.0_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b/sft/frontier_flagship@1.0/best",
+  "cum_usd": 498.9435825621815,
+  "kind": "best",
+  "step": 66,
+  "epoch": 2.0
+ },
+ {
+  "label": "final",
+  "tag": "sft_frontier_flagship@1.0_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b/sft/frontier_flagship@1.0/final",
+  "cum_usd": 499.72508870906944,
+  "kind": "final",
+  "step": 82
+ }
+]

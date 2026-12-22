@@ -1,0 +1,19 @@
+# v2 smoke: 3 train steps, no eval. Validates the NEW pieces before a ~10h run --
+# chat_template_kwargs plumbing (rollouts + length filter), the 4x larger generation
+# batch (128 completions/step) fitting alongside vLLM at mem 0.7, and cap 1024 within
+# vllm_max_model_len 2304. Uses the p100 policy (merged seed1 SFT).
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  max_steps: 3
+  eval_strategy: "no"
+  save_steps: 1000000   # no checkpoint during smoke
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke

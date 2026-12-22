@@ -1,0 +1,13 @@
+# STEP-0 baseline for p50: seed1 checkpoint-3128 merged onto base, NO RL (--eval_only).
+# The step-0 anchor for the p50 RL run, exactly as step0-p00/step0-p100 anchor theirs.
+# Fresh run_name -> writes step0_metrics.json to its own dir; does NOT touch runs_rl/rl-v2-p50.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/sweep/qwen3-seed1-p50
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-step0-p50

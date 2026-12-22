@@ -1,0 +1,42 @@
+{
+ "validation": {
+  "rows": 200,
+  "ot3_index_sha256": "db004bb17fb9d65cb4b2598dcde092df14fa8e91a9f1f763b0c2b910cf3c9779"
+ },
+ "sft": {
+  "rows": 400000,
+  "ot3_index_sha256": "a3bcd99119020d41c82474e8ee2e0a55d1d4a1d787e8f8062e8e4401aad667dd"
+ },
+ "rl_or_opd": {
+  "rows": 43144,
+  "ot3_index_sha256": "1e208fb2b67eb99a3af26ef21cd954985ff88454b29243ceec9794a886d681d4"
+ },
+ "extra_openthoughts": {
+  "rows": 756656,
+  "ot3_index_sha256": "15f8455f63383a91b60dace32d521b19c7846d4a1d7ba36de92650b8abaea4d7"
+ },
+ "grpo_math": {
+  "rows": 35194,
+  "index_answer_sha256": "71e5bafa26e9e48609553a06ae9e0decbb56e3fabd953d8018aa1fd7356e94c1"
+ },
+ "grpo_deepmath_20k_order_100steps": {
+  "prompts_after_filter": 19999,
+  "prompts_hashed": 12800,
+  "first_indices": [
+   12777,
+   94101,
+   83535,
+   87238,
+   34007
+  ],
+  "index_answer_sha256": "aa322617a1c443ad56a102654c59bf58ae658adcaf3a357e4e9c3b5edb02c61b"
+ },
+ "grpo_deepmath": {
+  "rows": 102749,
+  "row_sha256": "389c7d395dbe5e28c7742e5c93fb5e77997daf65367673799a9ff0e5ef8658c4"
+ },
+ "grpo_deepmath_20k": {
+  "rows": 20000,
+  "row_sha256": "36dd91a646f8c98d34c9a883dc9250e1631f6cf0dad73fa45470b58010f67f18"
+ }
+}

@@ -1,0 +1,67 @@
+# STUDY C — instruction-following ONLY, Qwen3-4B-Base.
+# Same paper LoRA/training hyperparameters as Study B (configs/sft/qwen3base), with math
+# dropped: in Study B math saturated at p00 and was dose-insensitive, so it only diluted
+# the reward and burned GPU time. Everything else is held fixed so the two are comparable.
+
+model:
+  path: /external2/alfred/models/Qwen3-4B-Base
+  attn_implementation: sdpa
+  dtype: bfloat16
+  chat_template: chatml           # attach paper ChatML + retarget EOS -> <|im_end|>
+
+lora:
+  # Paper: rank 32, alpha 32, dropout 0. Dense 7 projections on all 36 layers.
+  r: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  sft_sources: [instruction]      # <-- the Study C change (Study B: [math, instruction])
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits-ifonly
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-ifonly
+  parquet_dir: /external2/alfred/sft2rl-transition-signal/data/tulu-3-sft-mixture-filtered/data
+  source_column: source
+  messages_column: messages
+  max_seq_len: 1024               # paper
+  supervise: completion
+  val_per_source: 200
+  split_seed: 42
+  num_proc: 32
+
+train:
+  seed: 1
+  # Paper effective batch = 16. On 4 GPUs: 4 * 1 * 4 = 16.
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 1
+  num_train_epochs: 2.0           # paper
+  learning_rate: 5.0e-5           # paper
+  lr_scheduler_type: cosine       # paper
+  warmup_ratio: 0.1               # paper
+  weight_decay: 0.01              # paper
+  max_grad_norm: 1.0
+  optim: adamw_8bit               # paper (bitsandbytes)
+  logging_steps: 10
+  bf16: true
+  gradient_checkpointing: false   # paper
+  group_by_length: true
+  dataloader_num_workers: 8
+  max_steps: -1
+
+eval:
+  per_device_eval_batch_size: 8
+  # MEASURED from the tokenized corpus: 11,656,155 train tokens/epoch -> 23.31M over
+  # 2 epochs (Study B was 64.5M). 1.05M interval -> ~22 checkpoints, so the probe has a
+  # well-resolved dose axis. Study B's 3.2M would have yielded only ~7 points here.
+  token_interval: 1050000
+  max_samples_per_source: null
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-ifonly
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs-ifonly
+  run_name: null

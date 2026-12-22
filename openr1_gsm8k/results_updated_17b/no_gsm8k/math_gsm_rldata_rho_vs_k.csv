@@ -1,0 +1,11 @@
+group,signal,k=1,k=2,k=4,k=8,k=16,k=32,k=64
+k-dependent,pass@k,0.1093,0.1464,0.1416,0.1696,0.1801,0.1319,0.1286
+k-dependent,grad_available@k,,0.4244,0.4118,0.3159,0.2910,0.2671,0.1296
+k-dependent,UMPIRE@k,0.1065,0.0910,0.2104,0.1231,0.1985,0.1421,0.1331
+k-dependent,logdet_term@k,,0.3122,0.4106,0.4090,0.4410,0.4156,0.4034
+k-independent,tail_mass,0.0622,0.1045,0.0618,0.0435,0.0389,0.0704,0.0651
+k-independent,token_entropy,0.0513,0.0099,0.0333,0.0371,0.0426,0.0434,0.0339
+k-independent,predictive_entropy,0.0760,0.0414,0.0329,0.0356,0.0053,0.0190,0.0240
+k-independent,quadratic_entropy,0.0649,0.0275,0.0336,0.0326,0.0088,0.0371,0.0296
+no generation,train_loss,0.0478,0.0478,0.0478,0.0478,0.0478,0.0478,0.0478
+no generation,validation_loss,0.1553,0.1553,0.1553,0.1553,0.1553,0.1553,0.1553

@@ -1,0 +1,7 @@
+defaults: base.yaml
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/seed1-sft
+grpo:
+  seed: 1
+output:
+  run_name: rl-seed1

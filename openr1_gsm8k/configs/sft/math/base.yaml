@@ -1,0 +1,70 @@
+# MATH study — NuminaMath-CoT (competition math, \boxed{}-native) ONLY, Qwen3-4B-Base.
+# Parallel to the IF-only Study C (configs/sft/ifonly), swapping the single SFT source from
+# instruction to math. SFT teaches \boxed{} answers (user-only turn + MATH_INSTRUCTION, NO
+# system message) so the format matches the DeepScaleR GRPO rollout it feeds. Source is
+# boxed-only, length-filtered, and capped ~30k for a run comparable to IF. All LoRA/training
+# hyperparameters held identical to IF for comparability.
+
+model:
+  path: /external2/alfred/models/Qwen3-4B-Base
+  attn_implementation: sdpa
+  dtype: bfloat16
+  chat_template: chatml           # attach paper ChatML + retarget EOS -> <|im_end|>
+
+lora:
+  # Paper: rank 32, alpha 32, dropout 0. Dense 7 projections on all 36 layers.
+  r: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  sft_sources: [numina_math]      # <-- the math change (IF-only: [instruction])
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits-math
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-math
+  parquet_dir: /external2/alfred/sft2rl-transition-signal/data/tulu-3-sft-mixture-filtered/data
+  source_column: source
+  messages_column: messages
+  max_seq_len: 1024               # paper
+  supervise: completion
+  val_per_source: 200
+  split_seed: 42
+  num_proc: 32
+
+train:
+  seed: 1
+  # 3-GPU run (GPUs 1-3). eff batch = 4 * 1 * 3 = 12 (IF/paper used 16; 16 is not
+  # integer-divisible by 3, so 12 is the closest match). lr held at the paper's 5e-5.
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 1
+  num_train_epochs: 2.0           # paper
+  learning_rate: 5.0e-5           # paper
+  lr_scheduler_type: cosine       # paper
+  warmup_ratio: 0.1               # paper
+  weight_decay: 0.01              # paper
+  max_grad_norm: 1.0
+  optim: adamw_8bit               # paper (bitsandbytes)
+  logging_steps: 10
+  bf16: true
+  gradient_checkpointing: false   # paper
+  group_by_length: true
+  dataloader_num_workers: 8
+  max_steps: -1
+
+eval:
+  per_device_eval_batch_size: 8
+  # Measured: 14,706,873 input tokens/epoch x 2 = 29,413,746 total. /22 = 1,336,988 ->
+  # ~22 token-interval checkpoints, matching the IF-only dose axis. (Truncation at
+  # max_seq 1024 measured at 4.4%, comparable to IF's ~5%.)
+  token_interval: 1337000
+  max_samples_per_source: null
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-math
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs-math
+  run_name: null

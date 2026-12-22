@@ -1,0 +1,97 @@
+{
+ "dataset": "data/raw/openr1_46k/openr1.parquet",
+ "tokenizer": "models/Qwen3-1.7B-Base",
+ "trace_token_definition": "Qwen3 tokenizer tokens of the `target` field (assistant message content incl. <think>...</think> and solution); proxy for teacher (DeepSeek-R1) output tokens. Prompt tokens are not charged.",
+ "n_pool": 45683,
+ "n_val": 100,
+ "target_tokens": {
+  "mean": 4021.414749469168,
+  "median": 3770.0,
+  "p90": 6823.0,
+  "p99": 7865.18,
+  "max": 7997,
+  "min": 502,
+  "sum": 183710290
+ },
+ "prompt_tokens": {
+  "mean": 239.95672350765054,
+  "median": 228.0,
+  "p90": 296.0,
+  "p99": 430.0,
+  "max": 2202,
+  "min": 159,
+  "sum": 10961943
+ },
+ "sft_sequence_tokens": {
+  "mean": 4262.371472976819,
+  "median": 4012.0,
+  "p90": 7070.0,
+  "p99": 8117.18,
+  "max": 9117,
+  "min": 668,
+  "sum": 194717916
+ },
+ "n_target_over_max_response_len": 0,
+ "n_prompt_over_max_prompt_len": 0,
+ "val_target_tokens": {
+  "mean": 4077.58,
+  "median": 4299.0,
+  "p90": 6705.400000000001,
+  "p99": 7790.89,
+  "max": 7879,
+  "min": 971,
+  "sum": 407758
+ },
+ "full_pool_trace_tokens": 183710290,
+ "trace_cost_scenarios": {
+  "open_r1_class@kept1.0": {
+   "c_gen_usd_per_M": 2.0,
+   "kept_fraction": 1.0,
+   "effective_price_usd_per_M": 2.0,
+   "full_pool_trace_cost_usd": 367.42,
+   "full_pool_affordable_on_traces_alone": true,
+   "max_n_if_budget_spent_only_on_traces": 45683
+  },
+  "open_r1_class@kept0.5": {
+   "c_gen_usd_per_M": 2.0,
+   "kept_fraction": 0.5,
+   "effective_price_usd_per_M": 4.0,
+   "full_pool_trace_cost_usd": 734.84,
+   "full_pool_affordable_on_traces_alone": false,
+   "max_n_if_budget_spent_only_on_traces": 31112
+  },
+  "frontier_mid@kept1.0": {
+   "c_gen_usd_per_M": 12.0,
+   "kept_fraction": 1.0,
+   "effective_price_usd_per_M": 12.0,
+   "full_pool_trace_cost_usd": 2204.52,
+   "full_pool_affordable_on_traces_alone": false,
+   "max_n_if_budget_spent_only_on_traces": 10379
+  },
+  "frontier_mid@kept0.5": {
+   "c_gen_usd_per_M": 12.0,
+   "kept_fraction": 0.5,
+   "effective_price_usd_per_M": 24.0,
+   "full_pool_trace_cost_usd": 4409.05,
+   "full_pool_affordable_on_traces_alone": false,
+   "max_n_if_budget_spent_only_on_traces": 5196
+  },
+  "frontier_flagship@kept1.0": {
+   "c_gen_usd_per_M": 30.0,
+   "kept_fraction": 1.0,
+   "effective_price_usd_per_M": 30.0,
+   "full_pool_trace_cost_usd": 5511.31,
+   "full_pool_affordable_on_traces_alone": false,
+   "max_n_if_budget_spent_only_on_traces": 4147
+  },
+  "frontier_flagship@kept0.5": {
+   "c_gen_usd_per_M": 30.0,
+   "kept_fraction": 0.5,
+   "effective_price_usd_per_M": 60.0,
+   "full_pool_trace_cost_usd": 11022.62,
+   "full_pool_affordable_on_traces_alone": false,
+   "max_n_if_budget_spent_only_on_traces": 2078
+  }
+ },
+ "budget_usd": 500.0
+}

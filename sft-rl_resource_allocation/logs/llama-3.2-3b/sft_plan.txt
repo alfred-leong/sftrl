@@ -1,0 +1,3 @@
+open_r1_class@1.0            n= 45683 trace $ 367.42 gpu $  52.34 unspent $  80.24  (full pool)
+frontier_mid@1.0             n= 10134 trace $ 488.09 gpu $  11.86 unspent $   0.05
+frontier_flagship@1.0        n=  4107 trace $ 494.89 gpu $   5.02 unspent $   0.09

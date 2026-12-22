@@ -1,0 +1,36 @@
+{
+ "tokenizer": "models/Llama-3.2-3B-plain",
+ "response_end": "<|end_of_text|>",
+ "val": {
+  "n": 100,
+  "response_tokens_incl_end": {
+   "mean": 3863.01,
+   "max": 7632,
+   "sum": 386301
+  },
+  "prompt_tokens": {
+   "mean": 234.18,
+   "max": 494
+  },
+  "sft_tokens_sum": 409719,
+  "teacher_qwen3_target_tokens_sum": 407758,
+  "n_response_over_max_response_len": 0,
+  "n_prompt_over_max_prompt_len": 0
+ },
+ "pool": {
+  "n": 45683,
+  "response_tokens_incl_end": {
+   "mean": 3814.7627344964208,
+   "max": 8630,
+   "sum": 174269806
+  },
+  "prompt_tokens": {
+   "mean": 231.926340214084,
+   "max": 2198
+  },
+  "sft_tokens_sum": 184864897,
+  "teacher_qwen3_target_tokens_sum": 183710290,
+  "n_response_over_max_response_len": 3,
+  "n_prompt_over_max_prompt_len": 0
+ }
+}

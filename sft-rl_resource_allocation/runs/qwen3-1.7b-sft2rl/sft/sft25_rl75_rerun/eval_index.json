@@ -1,0 +1,64 @@
+[
+ {
+  "label": "best",
+  "tag": "sft_sft25_rl75_rerun_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/best",
+  "cum_usd": 121.37286299793344,
+  "kind": "best",
+  "step": 220,
+  "epoch": 2.0
+ },
+ {
+  "label": "final",
+  "tag": "sft_sft25_rl75_rerun_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/final",
+  "cum_usd": 123.39192830987362,
+  "kind": "final",
+  "step": 275
+ },
+ {
+  "label": "epoch_0.5",
+  "tag": "sft_sft25_rl75_rerun_epoch_0.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/epoch_0.5",
+  "cum_usd": 115.31211737322397,
+  "kind": "epoch",
+  "step": 55,
+  "epoch": 0.5
+ },
+ {
+  "label": "epoch_1",
+  "tag": "sft_sft25_rl75_rerun_epoch_1",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/epoch_1",
+  "cum_usd": 117.33718403827072,
+  "kind": "epoch",
+  "step": 110,
+  "epoch": 1.0
+ },
+ {
+  "label": "epoch_1.5",
+  "tag": "sft_sft25_rl75_rerun_epoch_1.5",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/epoch_1.5",
+  "cum_usd": 119.35678265647014,
+  "kind": "epoch",
+  "step": 165,
+  "epoch": 1.5
+ },
+ {
+  "label": "epoch_2",
+  "tag": "sft_sft25_rl75_rerun_best",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/epoch_2",
+  "cum_usd": 121.37286285260572,
+  "kind": "epoch",
+  "step": 220,
+  "epoch": 2.0
+ },
+ {
+  "label": "epoch_2.5",
+  "tag": "sft_sft25_rl75_rerun_final",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b-sft2rl/sft/sft25_rl75_rerun/epoch_2.5",
+  "cum_usd": 123.39192094771485,
+  "kind": "epoch",
+  "step": 275,
+  "epoch": 2.5
+ }
+]

@@ -1,0 +1,69 @@
+# SFT on Qwen3-4B-**Base** with the balance-budget paper datasets (math + instruction)
+# and the paper's LoRA + training hyperparameters. Base model = pretraining-only, so we
+# attach the paper's ChatML template ourselves (chat_template: chatml) and drive it end
+# to end (SFT here, GRPO rollouts, eval).
+
+model:
+  path: /external2/alfred/models/Qwen3-4B-Base
+  attn_implementation: sdpa       # flash-attn not built for torch2.11/cu130
+  dtype: bfloat16
+  chat_template: chatml           # attach paper ChatML + retarget EOS -> <|im_end|>
+
+lora:
+  # Paper: rank 32, alpha 32, dropout 0. Dense 7 projections on all 36 layers.
+  r: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  # Built by data/paper_datasets.py (messages + source), then tokenize.py.
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits-qwen3base
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-qwen3base
+  # Unused for paper data (paper_datasets.py loads from HF), kept for schema.
+  parquet_dir: /external2/alfred/sft2rl-transition-signal/data/tulu-3-sft-mixture-filtered/data
+  source_column: source
+  messages_column: messages
+  max_seq_len: 1024               # paper
+  # Completion-only masking (our practice / better than the paper's full-text SFT).
+  # Set "full" to exactly match the paper's SFTTrainer (no completion collator).
+  supervise: completion
+  val_per_source: 200             # held-out val per source (math, instruction)
+  split_seed: 42
+  num_proc: 32
+
+train:
+  seed: 1
+  # Paper effective batch = 16. On 4 GPUs: 4 * 1 * 4 = 16.
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 1
+  num_train_epochs: 2.0           # paper
+  learning_rate: 5.0e-5           # paper
+  lr_scheduler_type: cosine       # paper
+  warmup_ratio: 0.1               # paper
+  weight_decay: 0.01              # paper
+  max_grad_norm: 1.0
+  optim: adamw_8bit               # paper (bitsandbytes)
+  logging_steps: 10
+  bf16: true
+  gradient_checkpointing: false   # paper (use_gradient_checkpointing = False)
+  group_by_length: true
+  dataloader_num_workers: 8
+  max_steps: -1
+
+eval:
+  per_device_eval_batch_size: 8
+  # ~64.5M input tokens over 2 epochs. 3.2M interval -> ~20 checkpoints, so every
+  # SFT-dose DECILE (p10..p90) has a checkpoint within ~2.5% -> clean p00..p100 axis.
+  token_interval: 3200000
+  max_samples_per_source: null
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-qwen3base-paper
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs-qwen3base
+  run_name: null

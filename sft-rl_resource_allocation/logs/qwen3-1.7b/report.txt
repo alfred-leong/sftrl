@@ -1,0 +1,20 @@
+# Results: pure SFT vs pure RL at a fixed budget
+
+SFT rows use the min-validation-loss checkpoint; RL uses its final (budget-stop) checkpoint.
+Spend = trace cost + training GPU cost; evaluation is not charged.
+
+| Model | Eff. trace price ($/M) | n traces | Total spend ($) | Unspent ($) | Train GPU-h | SFT best epoch | Val mean@8 | Val pass@8 | MATH-500 mean@4 | AIME24 mean@16 | AIME25 mean@16 | AMC23 mean@16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Base (Qwen3-1.7B-Base) | – | – | 0 | – | 0 | – | 0.191 | 0.490 | 0.533 | 0.046 | 0.040 | 0.272 |
+| pure RL (main) [final ckpt] | – | – | 499.39 | 0.61 | 124.85 | – | 0.446 | 0.730 | 0.716 | 0.121 | 0.075 | 0.459 |
+| pure SFT, frontier_flagship ($30/M, kept 1.0) [best val-loss ckpt] | 30 | 4118 | 499.63 | 0.37 | 0.86 | 2.00 | 0.225 | 0.490 | 0.489 | 0.037 | 0.046 | 0.252 |
+| pure SFT, frontier_mid ($12/M, kept 1.0) [best val-loss ckpt] | 12 | 10193 | 498.75 | 1.25 | 1.96 | 2.00 | 0.263 | 0.540 | 0.538 | 0.048 | 0.033 | 0.264 |
+| pure SFT, open_r1_class ($2/M, kept 1.0) [best val-loss ckpt] | 2 | 45683 | 407.52 | 92.48 | 10.02 | 3.00 | 0.329 | 0.570 | 0.615 | 0.035 | 0.071 | 0.325 |
+
+Evaluation GPU-hours (all models, not charged): 18.42
+
+- **pure RL (main)**: stop reason `budget`, trace $0.00, GPU $499.39, checkpoint/eval pause GPU-h {"checkpoint": 1.536}
+- **pure SFT, frontier_flagship ($30/M, kept 1.0)**: stop reason `val_upturn`, trace $496.17, GPU $3.46, checkpoint/eval pause GPU-h {"eval": 0.009, "checkpoint": 0.144}
+- **pure SFT, frontier_mid ($12/M, kept 1.0)**: stop reason `val_upturn`, trace $490.92, GPU $7.83, checkpoint/eval pause GPU-h {"eval": 0.01, "checkpoint": 0.145}
+- **pure SFT, open_r1_class ($2/M, kept 1.0)**: stop reason `completed_e_max`, trace $367.42, GPU $40.10, checkpoint/eval pause GPU-h {"eval": 0.01, "checkpoint": 0.221}
+break-even price: lines do not cross in the measured range

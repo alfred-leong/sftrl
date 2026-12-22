@@ -1,0 +1,5 @@
+# EXP=qwen3-4b-sft2rl: mixed SFT->GRPO study on Qwen3-4B-Base (user request 2026-12-03). Copy of
+# configs/exp/qwen3-4b/data.yaml (overlays are one level deep, so the 4B settings are repeated here).
+model_id: Qwen/Qwen3-4B-Base
+model_path: models/Qwen3-4B-Base-init         # think-token init, same procedure as 1.7B (src/init_special_tokens.py)
+original_model_path: models/Qwen3-4B-Base

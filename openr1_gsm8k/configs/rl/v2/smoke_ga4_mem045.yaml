@@ -1,0 +1,22 @@
+# BISECT B: ga=4 (the slow case) but vLLM given 0.45 of GPU memory instead of 0.7.
+# Tests whether ga=4's >14min step is allocator thrash: vLLM preallocates its KV cache,
+# so at 0.7 (~100GB) the 128-completion generation batch may leave training too little
+# room, making the caching allocator synchronize/retry -- 100% util, no progress, no OOM.
+# If this steps in ~45s, it is memory pressure and lowering vLLM's share is the fix.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  gradient_accumulation_steps: 4    # the slow case, kept
+  vllm_gpu_memory_utilization: 0.45 # <-- the ONLY change vs qwen3-seed1-v2.yaml
+  max_steps: 2
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-ga4-mem045

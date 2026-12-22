@@ -1,0 +1,15 @@
+defaults: base.yaml
+
+# Fast end-to-end validation: a handful of steps, a guaranteed eval+checkpoint,
+# and a small per-source val sample so the 15-source eval is quick.
+train:
+  seed: 1
+  max_steps: 30
+  logging_steps: 2
+
+eval:
+  token_interval: 1000000          # ~1M tokens -> triggers within 30 steps
+  max_samples_per_source: 64       # 15 x 64 val examples -> fast per-source eval
+
+output:
+  run_name: smoke

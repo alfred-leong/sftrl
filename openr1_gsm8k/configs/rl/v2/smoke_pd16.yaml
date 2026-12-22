@@ -1,0 +1,24 @@
+# BISECT C (fallback if ga=4 is slow regardless of vLLM memory share): reach more
+# prompts/step WITHOUT gradient accumulation, by widening the per-device batch.
+#   per_device 16 x 4 GPUs x ga 1 = 64 completions / 8 gens = 8 prompts/step
+# (v1 and the healthy v2 ga=1 smoke both ran ga=1 at ~10-11s/step, so ga=1 is the
+# known-good path; this doubles prompts/step while staying on it.)
+# vLLM share dropped to 0.55 since the training micro-batch is now 2x wider.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  gradient_accumulation_steps: 1
+  per_device_train_batch_size: 16
+  vllm_gpu_memory_utilization: 0.55
+  max_steps: 2
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-pd16

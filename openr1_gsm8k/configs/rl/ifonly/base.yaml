@@ -1,0 +1,28 @@
+# STUDY C — GRPO on instruction-following ONLY (Qwen3-4B-Base policies).
+#
+# Deliberately a MINIMAL DELTA from the Study B config: every GRPO hyperparameter is
+# inherited unchanged so the two studies stay directly comparable. Only the data
+# mixture differs.
+#
+# Source `ifeval_rlvr` = allenai/RLVR-IFeval: 14,973 prompts, ONE verifiable constraint
+# each -> BINARY reward (Study B's google-IFEval reward was fractional over 1-3
+# instructions). No upsampling needed; Study B had to tile 341 prompts up to 1k.
+#
+# google/IFEval is NOT trained on -- it stays fully held out for downstream lm-eval,
+# which fixes the in-distribution caveat carried by Study A/B.
+#
+# NOTE: this reward has a non-zero floor (~0.21 for an empty response -- 4 validators
+# are trivially satisfied by empty text). Read clipped_ratio / mean_terminated_length
+# alongside eval_reward, as in Study B.
+
+defaults: ../qwen3base/base.yaml
+
+data:
+  rl_data_dir: /external2/alfred/sft2rl-transition-signal/rl_data-ifonly
+  sources: [ifeval_rlvr]
+  max_train_per_source: null      # use all ~14.7k unique prompts
+  upsample_per_source: null       # not needed (cf. Study B's {ifeval: 1000})
+  val_per_source: 300             # held-out RLVR slice -> in-distribution eval_reward
+
+tracking:
+  project: sft2rl-ifonly-rl

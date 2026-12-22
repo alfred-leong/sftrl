@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b/sft/open_r1_class@1.0/best",
+ "tag": "sft_open_r1_class@1.0_best",
+ "time": "2026-11-19T03:17:59+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 360.5396740436554,
+ "eval_gpu_hours": 0.8011992756525675,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.1225,
+   "pass@8": 0.3,
+   "mean_response_tokens": 7239.4125,
+   "truncated_frac": 0.68,
+   "no_answer_frac": 0.6775
+  }
+ }
+}

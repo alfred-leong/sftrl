@@ -1,0 +1,12 @@
+# p50 = GRPO from the ~50%-epoch SFT checkpoint (merged onto base + ChatML/EOS).
+defaults: base.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3base-p50
+
+grpo:
+  seed: 1
+  max_steps: 2000
+
+output:
+  run_name: rl-qwen3base-p50

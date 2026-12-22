@@ -1,0 +1,42 @@
+[
+ {
+  "label": "step_26",
+  "tag": "rl_sft50_rl50_step_26",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft50_rl50/global_step_26/actor/huggingface",
+  "cum_usd": 301.56891626880315,
+  "kind": "milestone",
+  "step": 26
+ },
+ {
+  "label": "step_56",
+  "tag": "rl_sft50_rl50_step_56",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft50_rl50/global_step_56/actor/huggingface",
+  "cum_usd": 351.47815993513416,
+  "kind": "milestone",
+  "step": 56
+ },
+ {
+  "label": "step_90",
+  "tag": "rl_sft50_rl50_step_90",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft50_rl50/global_step_90/actor/huggingface",
+  "cum_usd": 400.6867191303347,
+  "kind": "milestone",
+  "step": 90
+ },
+ {
+  "label": "step_128",
+  "tag": "rl_sft50_rl50_step_128",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft50_rl50/global_step_128/actor/huggingface",
+  "cum_usd": 451.2840364020972,
+  "kind": "milestone",
+  "step": 128
+ },
+ {
+  "label": "step_163",
+  "tag": "rl_sft50_rl50_step_163",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft50_rl50/global_step_163/actor/huggingface",
+  "cum_usd": 498.9925320444413,
+  "kind": "final",
+  "step": 163
+ }
+]

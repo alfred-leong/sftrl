@@ -1,0 +1,18 @@
+# Pure-SFT arm. Prices/budget come from configs/cost.yaml only.
+seed: 1234
+e_max: 3                         # epochs used for planning n and for the LR schedule length
+lr: 2.0e-5
+warmup_ratio: 0.03
+min_lr_ratio: 0.0                # cosine to 0 at the end of e_max epochs
+betas: [0.9, 0.95]
+weight_decay: 0.0
+clip_grad: 1.0
+global_batch_seqs: 128           # sequences per optimizer step (packed into micro-batches)
+max_tokens_per_micro: 32768      # packed tokens per GPU per forward
+loss_chunk_tokens: 4096          # chunked lm_head + CE to avoid materialising full logits
+eval_every_epochs: 0.5           # validation loss on the 100 held-out targets
+save_every_epochs: null          # e.g. 0.5: also keep <out>/epoch_<e> checkpoints (not evaluated)
+stop_on_val_upturn: true         # stop at the first val-loss increase; keep min-val-loss checkpoint
+cost_milestones_usd: [100, 200, 300, 400]
+calibration_steps: 200
+throughput_file: reports/qwen3-1.7b/sft_throughput.json

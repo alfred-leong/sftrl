@@ -1,0 +1,5 @@
+defaults: ../qwen3-seed1-bounded.yaml
+model:
+  path: /external2/alfred/models/Qwen3-4B
+output:
+  run_name: rl-qwen3-seed1-p00

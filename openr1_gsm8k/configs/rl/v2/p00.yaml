@@ -1,0 +1,10 @@
+# v2 validation: 0% of the SFT epoch = raw pre-SFT Qwen3-4B (no adapter, no merge).
+# With enable_thinking=false (inherited) this is "base model forced to answer directly",
+# the same output format as every SFT'd checkpoint.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/models/Qwen3-4B
+
+output:
+  run_name: rl-v2-p00

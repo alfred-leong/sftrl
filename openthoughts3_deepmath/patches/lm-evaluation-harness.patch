@@ -1,0 +1,154 @@
+diff --git a/lm_eval/models/hf_vlms.py b/lm_eval/models/hf_vlms.py
+index 05584ac0..4f4fe42d 100644
+--- a/lm_eval/models/hf_vlms.py
++++ b/lm_eval/models/hf_vlms.py
+@@ -33,7 +33,8 @@ class HFMultimodalLM(HFLM):
+     An abstracted Hugging Face model class for multimodal LMs like Llava and Idefics.
+     """
+ 
+-    AUTO_MODEL_CLASS = transformers.AutoModelForVision2Seq
++    # transformers 5 renamed AutoModelForVision2Seq to AutoModelForImageTextToText.
++    AUTO_MODEL_CLASS = getattr(transformers, "AutoModelForVision2Seq", None) or transformers.AutoModelForImageTextToText
+     MULTIMODAL = True  # flag to indicate, for now, that this model type can run multimodal requests
+ 
+     def __init__(
+diff --git a/lm_eval/models/vllm_causallms.py b/lm_eval/models/vllm_causallms.py
+index 513a137b..76bb1286 100644
+--- a/lm_eval/models/vllm_causallms.py
++++ b/lm_eval/models/vllm_causallms.py
+@@ -3,6 +3,7 @@ from importlib.metadata import version
+ from importlib.util import find_spec
+ from typing import TYPE_CHECKING, Dict, List, Literal, Optional, Tuple, Union
+ 
++import transformers
+ from more_itertools import distribute
+ from packaging.version import parse as parse_version
+ from tqdm import tqdm
+@@ -27,7 +28,7 @@ try:
+     import ray
+     from vllm import LLM, SamplingParams
+     from vllm.lora.request import LoRARequest
+-    from vllm.transformers_utils.tokenizer import get_tokenizer
++    from vllm.inputs import TokensPrompt
+ except ModuleNotFoundError:
+     pass
+ 
+@@ -94,7 +95,6 @@ class VLLM(TemplateLM):
+             "trust_remote_code": trust_remote_code,
+             "tensor_parallel_size": int(tensor_parallel_size),
+             "max_model_len": int(self._max_length) if self._max_length else None,
+-            "swap_space": int(swap_space),
+             "quantization": quantization,
+             "seed": int(seed),
+         }
+@@ -119,9 +119,10 @@ class VLLM(TemplateLM):
+             self._config = AutoConfig.from_pretrained(
+                 pretrained, trust_remote_code=trust_remote_code, revision=revision
+             )
+-        self.tokenizer = get_tokenizer(
++        # vLLM >= 0.30 no longer exposes transformers_utils.tokenizer.get_tokenizer.
++        self.tokenizer = transformers.AutoTokenizer.from_pretrained(
+             tokenizer if tokenizer else pretrained,
+-            tokenizer_mode=tokenizer_mode,
++            use_fast=tokenizer_mode != "slow",
+             trust_remote_code=trust_remote_code,
+             revision=tokenizer_revision,
+         )
+@@ -234,11 +235,21 @@ class VLLM(TemplateLM):
+         generate: bool = False,
+         max_tokens: int = None,
+         stop: Optional[List[str]] = None,
++        seeds: Optional[List[Optional[int]]] = None,
+         **kwargs,
+     ):
+         if generate:
+             kwargs = self.modify_gen_kwargs(kwargs)
+-            sampling_params = SamplingParams(max_tokens=max_tokens, stop=stop, **kwargs)
++            if seeds is None or len(set(seeds)) <= 1:
++                if seeds:
++                    kwargs["seed"] = seeds[0]
++                sampling_params = SamplingParams(max_tokens=max_tokens, stop=stop, **kwargs)
++            else:
++                # one SamplingParams per request, so requests with different seeds share a call
++                sampling_params = [
++                    SamplingParams(max_tokens=max_tokens, stop=stop, seed=s, **kwargs)
++                    for s in seeds
++                ]
+         else:
+             sampling_params = SamplingParams(
+                 temperature=0, prompt_logprobs=1, max_tokens=1, detokenize=False
+@@ -258,18 +269,25 @@ class VLLM(TemplateLM):
+             ):
+                 llm = LLM(**model_args)
+                 return llm.generate(
+-                    prompt_token_ids=requests,
++                    [TokensPrompt(prompt_token_ids=r) for r in requests],
+                     sampling_params=sampling_params,
+                     lora_request=lora_request,
+                 )
+ 
+             # dispatch requests to all self.data_parallel_size workers, in interleaved fashion
+             # interleaved important to balance context lengths across workers
+-            requests = [list(x) for x in distribute(self.data_parallel_size, requests)]
+-            inputs = (
+-                (self.model_args, sampling_params, req, self.lora_request)
+-                for req in requests
+-            )
++            if isinstance(sampling_params, list):
++                parts = [list(x) for x in distribute(self.data_parallel_size, zip(requests, sampling_params))]
++                inputs = (
++                    (self.model_args, [sp for _, sp in part], [req for req, _ in part], self.lora_request)
++                    for part in parts
++                )
++            else:
++                requests = [list(x) for x in distribute(self.data_parallel_size, requests)]
++                inputs = (
++                    (self.model_args, sampling_params, req, self.lora_request)
++                    for req in requests
++                )
+             object_refs = [run_inference_one_model.remote(*x) for x in inputs]
+             results = ray.get(object_refs)
+             # Invoke ray.shutdown() to prevent hang-ups if subsequent calls required.
+@@ -278,7 +296,7 @@ class VLLM(TemplateLM):
+             return undistribute(results)
+ 
+         outputs = self.model.generate(
+-            prompt_token_ids=requests,
++            [TokensPrompt(prompt_token_ids=r) for r in requests],
+             sampling_params=sampling_params,
+             use_tqdm=True if self.batch_size == "auto" else False,
+             lora_request=self.lora_request,
+@@ -364,8 +382,15 @@ class VLLM(TemplateLM):
+         context_encoding: List[List[int]] = self.tok_encode(
+             context, add_special_tokens=self.add_bos_token
+         )
++        # The sampling seed rides with the context rather than in the gen_kwargs the requests are
++        # grouped by, so requests that differ only in seed (e.g. repeated samples) share one
++        # vLLM call, each with its own seed.
+         requests = [
+-            ((a, b), c) for a, b, c in zip(context, context_encoding, all_gen_kwargs)
++            (
++                (a, b, c.get("seed") if isinstance(c, dict) else None),
++                {k: v for k, v in c.items() if k != "seed"} if isinstance(c, dict) else c,
++            )
++            for a, b, c in zip(context, context_encoding, all_gen_kwargs)
+         ]
+ 
+         def _collate_gen(_requests):
+@@ -394,7 +419,7 @@ class VLLM(TemplateLM):
+         eos = self.tokenizer.decode(self.eot_token_id)
+         for chunk in chunks:
+             context_and_encoding, all_gen_kwargs = zip(*chunk)
+-            context, context_encoding = zip(*context_and_encoding)
++            context, context_encoding, seeds = zip(*context_and_encoding)
+             # we assume all gen kwargs in the batch are the same
+             # this is safe to assume because the `grouper` object ensures it.
+             gen_kwargs = all_gen_kwargs[0]
+@@ -423,6 +448,7 @@ class VLLM(TemplateLM):
+                 generate=True,
+                 max_tokens=max_gen_toks,
+                 stop=until,
++                seeds=list(seeds),
+                 **kwargs,
+             )
+ 

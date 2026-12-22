@@ -1,0 +1,84 @@
+# GRPO v2 — reconfigured after the v1 "bounded" sweep (p00..p60) showed reward FLAT
+# across all 400 steps (eval_reward drift <= +0.016 vs a 0.11 SFT-axis span; per-step
+# OLS slope negative in every job). Two root causes, both fixed here:
+#
+#  1. THINKING-MODE CONFOUND. Qwen3's chat template only injects the empty
+#     `<think>\n\n</think>` block when enable_thinking is FALSE; leaving it undefined
+#     turns thinking ON. So the pre-SFT base reasoned until it hit the 768-tok cap and
+#     never emitted an answer (eval clipped_ratio 0.897, code reward 0.008, and NO
+#     terminated completion exceeded ~506 tok -> bimodal = non-termination, not "needs
+#     more room"), while the SFT'd checkpoints -- trained via apply_chat_template with
+#     add_generation_prompt=False, which bakes in the empty block -- answered directly
+#     in ~337 tok. The p00->p10 reward jump was mostly measuring that format gap.
+#     chat_template_kwargs.enable_thinking=false puts every checkpoint in the SAME
+#     output format, so the sweep measures SFT capability. Threaded into
+#     _filter_long_prompts too, so length filtering matches what is generated (the
+#     empty block adds ~6 prompt tokens). Effect measured on the real p00 run: train
+#     reward 0.055 (v1) -> 0.310 (thinking off) -> 0.388 (also cap 2048).
+#
+#  2. NO LEARNING SIGNAL. v1 ran lr 1e-6 (mean grad_norm ~0.04) over 4 prompts/step
+#     x 400 steps = 1600 prompts = 0.027 epoch, of which frac_reward_zero_std ~0.57
+#     contributed zero gradient. v2: lr 10x AND 10x the prompts (16k over 4000 steps).
+defaults: qwen3-seed1.yaml
+
+grpo:
+  # --- the confound fix (applies to rollouts AND the prompt-length filter) ---
+  chat_template_kwargs:
+    enable_thinking: false
+
+  # --- learning signal ---
+  learning_rate: 1.0e-5          # v1: 1e-6 -> moved nothing (mean grad_norm ~0.04)
+  #
+  # !! HARD LIMIT, bisected 2026-07-15: this stack STALLS above ~98k-131k TOKENS per
+  # generation batch, where tokens = completions x (max_prompt_tokens + max_completion).
+  # Signature: a step never completes; 100% GPU util + ~100% CPU on ALL 4 ranks; NO OOM;
+  # NO traceback. The quiet log looks exactly like "still generating" because
+  # logging_steps=1 only prints AFTER a step completes.
+  #   NOT memory:     stalled with 57GB/GPU free (vllm 0.45) and again 20GB free (0.20).
+  #   NOT grad-accum: pd32/ga1 and pd8/ga4 build the same batch and stall identically.
+  # *** step 1 ALWAYS succeeds; the stall hits step 2+. A 1-step smoke proves NOTHING:
+  # *** 131k and 197k both cleared step 1 (16.08s / 27.47s) and then hung forever.
+  # *** ANY config change here MUST be smoke-tested for >=8 steps.
+  # Bisect table (4 GPUs, 8-step smokes unless noted):
+  #     pd 8 x cap 768 =  32 comp x 1792 =  57k -> v1 ran 400 steps           OK
+  #     pd 8 x cap1024 =  32 comp x 2048 =  65k -> 8 steps, ~8.8s mean        OK
+  #     pd 8 x cap2048 =  32 comp x 3072 =  98k -> 8 steps, ~9.9s mean        OK  <-- chosen
+  #     pd16 x cap1024 =  64 comp x 2048 = 131k -> step1 16.08s, STALL @2   FAIL
+  #     pd16 x cap2048 =  64 comp x 3072 = 197k -> step1 27.47s, STALL @2   FAIL
+  #     pd32 x cap1024 = 128 comp x 2048 = 262k -> never stepped            FAIL
+  #     pd 8 x ga4     = 128 comp x 2048 = 262k -> never stepped            FAIL
+  # Ceiling => 32 completions/step = 4 prompts/step (not the 16, nor the 8, first planned).
+  # Prompt budget preserved by raising steps: 4 x 4000 = 16,000 prompts (v1 saw 1600).
+  # num_generations stays 8: dropping to 4 would buy prompts/step but shrink the GRPO
+  # group, and frac_reward_zero_std is ALREADY ~0.5-0.57 (half the groups give zero
+  # gradient) -- smaller groups make that worse.
+  # NOTE: base.yaml / qwen3-seed1.yaml default `gradient_accumulation_steps: 4` -> any RL
+  # config that does not override it inherits 128 comp/step and silently stalls.
+  gradient_accumulation_steps: 1
+  per_device_train_batch_size: 8  # 8 * 4gpu * 1 = 32 completions = 4 prompts/step
+  num_generations: 8
+  num_generations_eval: 4
+  max_steps: 4000                 # 4000 x 4 = 16k prompts; ~9.9s/step -> ~11h train
+
+  # --- rollout bounds: max_prompt_tokens(1024) + max_completion(2048) = 3072, +margin ---
+  # Cap history: v1 768 -> clipped 0.47 (SFT'd) / 0.90 (base). v2 first tried 1024, sized
+  # off SFT'd stats (max terminated ~705) -- WRONG for the base: measured on the real p00
+  # run, base still clipped 0.61 at 1024 (mean_len 857, mean_terminated 597) vs p100's
+  # 0.14. The base is genuinely verbose even with thinking off. 2048 (user decision) buys
+  # the clean comparison: measured clipped ~0.00-0.03 for p100 at cap 2048.
+  max_completion_length: 2048
+  # Memory at pd8/cap2048: measured peak 104.3GB of 143.8GB -> ~39GB headroom (the config
+  # that stalled had only 11GB, but note memory was NOT the stall cause). vLLM needs only
+  # ~8GB weights + ~7.5GB KV (8 seqs/rank x 3200 tok); 0.35 (~50GB) is ample.
+  vllm_gpu_memory_utilization: 0.35
+  vllm_max_model_len: 3200
+
+  # --- cadence ---
+  logging_steps: 1
+  # eval ~26 min at cap 2048 (788 val prompts x 4 gens). 500 -> 8 evals (~3.5h/job),
+  # enough points to see a reward trend without dominating the run.
+  eval_steps: 500
+  save_steps: 1000
+
+output:
+  run_name: rl-v2

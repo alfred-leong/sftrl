@@ -1,0 +1,25 @@
+{
+ "tag": "base",
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/models/Llama-3.2-3B-plain",
+ "wall_s": 197.26444506645203,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_response_len": 8192,
+  "rollouts_per_prompt": 8,
+  "seed": 1234
+ },
+ "n_prompts": 256,
+ "k": 8,
+ "mean_acc": 0.00146484375,
+ "pass_at_k": 0.01171875,
+ "frac_mixed": 0.01171875,
+ "frac_all_wrong": 0.98828125,
+ "frac_all_right": 0.0,
+ "finished_frac": 0.99169921875,
+ "loop_frac": 0.00146484375,
+ "finished_acc": 0.0014771048744460858,
+ "closed_think_frac": 0.05322265625,
+ "mean_len": 767.21435546875,
+ "entropy": 2.0500705157020076
+}

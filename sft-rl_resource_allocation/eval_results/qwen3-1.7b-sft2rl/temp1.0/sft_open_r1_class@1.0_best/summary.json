@@ -1,0 +1,26 @@
+{
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/qwen3-1.7b/sft/open_r1_class@1.0/best",
+ "tag": "sft_open_r1_class@1.0_best",
+ "time": "2026-11-19T04:54:56+00:00",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "seed": 1234
+ },
+ "eval_wall_s": 283.831782579422,
+ "eval_gpu_hours": 0.6307372946209377,
+ "num_gpus": 8,
+ "limit": null,
+ "sets": {
+  "val": {
+   "n_problems": 100,
+   "n_samples": 8,
+   "mean@8": 0.2775,
+   "pass@8": 0.57,
+   "mean_response_tokens": 6552.60875,
+   "truncated_frac": 0.5725,
+   "no_answer_frac": 0.57625
+  }
+ }
+}

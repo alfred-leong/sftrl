@@ -1,0 +1,25 @@
+{
+ "tag": "sft_sft75_rl25_best",
+ "model": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/runs/llama-3.2-3b-sft2rl/sft/sft75_rl25/best",
+ "wall_s": 455.5734097957611,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_response_len": 8192,
+  "rollouts_per_prompt": 8,
+  "seed": 1234
+ },
+ "n_prompts": 256,
+ "k": 8,
+ "mean_acc": 0.0703125,
+ "pass_at_k": 0.2265625,
+ "frac_mixed": 0.22265625,
+ "frac_all_wrong": 0.7734375,
+ "frac_all_right": 0.00390625,
+ "finished_frac": 0.2861328125,
+ "loop_frac": 0.00146484375,
+ "finished_acc": 0.24573378839590443,
+ "closed_think_frac": 0.31787109375,
+ "mean_len": 7338.66064453125,
+ "entropy": 0.6772771995078034
+}

@@ -1,0 +1,23 @@
+# Tuned, BOUNDED GRPO run on Qwen3-4B seed1. Settings validated by probing on clean
+# GPUs at ~5-7s/step. Every step is logged to trackio (logging_steps=1) so the early
+# training signals are captured densely.
+#   - 32 completions/step (per_device 8 x grad_accum 1 x 4 GPUs), 8 gens/prompt
+#   - 768-tok completions (reasoning headroom), vLLM colocate mem 0.7, max_model_len 2048
+#   - code reward capped/parallelised, math reward subprocess-bounded (throughput fixes)
+#   - 400 steps, checkpoint + light eval (4 gens) every 100 steps
+defaults: qwen3-seed1.yaml
+
+grpo:
+  max_completion_length: 768
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 1
+  num_generations: 8
+  num_generations_eval: 4
+  vllm_gpu_memory_utilization: 0.7
+  vllm_max_model_len: 2048
+  max_steps: 400
+  eval_steps: 100
+  save_steps: 100
+
+output:
+  run_name: rl-qwen3-seed1

@@ -1,0 +1,229 @@
+diff --git a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+index 01723eb7..da06e2fd 100644
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -478,8 +478,14 @@ class PPOTrainer(ABC):
+                 self._stop_profiling()
+ 
+                 # 2. save checkpoint
+-                if self.config.trainer.save_freq > 0 and (
+-                    is_last_step or self.global_steps % self.config.trainer.save_freq == 0
++                if self.save_steps is not None:
++                    is_save_step = self.global_steps in self.save_steps
++                else:
++                    is_save_step = (
++                        self.config.trainer.save_freq > 0 and self.global_steps % self.config.trainer.save_freq == 0
++                    )
++                if (self.config.trainer.save_freq > 0 or self.save_steps is not None) and (
++                    is_last_step or is_save_step
+                 ):
+                     with marked_timer("save_checkpoint", self.timing_raw, color="green"):
+                         self._save_checkpoint()
+@@ -771,6 +777,20 @@ class PPOTrainer(ABC):
+         self.total_training_steps = total_training_steps
+         logger.info(f"Total training steps: {self.total_training_steps}")
+ 
++        # trainer.save_every_epochs (e.g. 0.2): save at the first step whose cumulative prompt
++        # count reaches each multiple of that fraction of an epoch.
++        self.save_steps = None
++        if self.config.trainer.get("save_every_epochs") is not None:
++            from verl.trainer.sft_trainer import steps_at_sample_multiples
++
++            batch_size = self.config.data.train_batch_size
++            self.save_steps = steps_at_sample_multiples(
++                self.config.trainer.save_every_epochs * self.steps_per_epoch * batch_size,
++                batch_size,
++                self.total_training_steps,
++            )
++            logger.info(f"Checkpoint steps: {sorted(self.save_steps)}")
++
+         # The LR scheduler steps once per local update, and each global step performs
+         # ``parameter_sync_step`` local updates (see ``PPOTrainer.step``). The optimizer's
+         # schedule horizon must therefore count optimizer updates.
+diff --git a/verl/trainer/sft_trainer.py b/verl/trainer/sft_trainer.py
+index 393a3f69..080b311a 100644
+--- a/verl/trainer/sft_trainer.py
++++ b/verl/trainer/sft_trainer.py
+@@ -13,6 +13,7 @@
+ # limitations under the License.
+ 
+ 
++import math
+ import os
+ from functools import partial
+ 
+@@ -195,6 +196,19 @@ class SFTTrainer:
+         if self.test_freq == "after_each_epoch":
+             self.test_freq = self.steps_per_epoch
+ 
++        self.save_steps = None
++        if self.config.trainer.get("save_every_epochs") is not None:
++            self.save_steps = steps_at_sample_multiples(
++                self.config.trainer.save_every_epochs * self.steps_per_epoch * self.global_batch_size,
++                self.global_batch_size,
++                self.total_training_steps,
++            )
++        self.test_steps = None
++        if self.config.trainer.get("test_every_samples") is not None:
++            self.test_steps = steps_at_sample_multiples(
++                self.config.trainer.test_every_samples, self.global_batch_size, self.total_training_steps
++            )
++
+         self.training_client.reset()
+ 
+     def _build_dataset(self):
+@@ -253,17 +267,20 @@ class SFTTrainer:
+         )
+ 
+         if self.val_dataset:
++            assert len(self.val_dataset) % dp_size == 0, (
++                f"validation set size {len(self.val_dataset)} must be divisible by dp size {dp_size}"
++            )
+             self.val_sampler = DistributedSampler(
+-                self.val_dataset, shuffle=False, num_replicas=dp_size, rank=dp_rank, drop_last=True
++                self.val_dataset, shuffle=False, num_replicas=dp_size, rank=dp_rank, drop_last=False
+             )
+             self.val_dataloader = StatefulDataLoader(
+                 dataset=self.val_dataset,
+-                batch_size=self.train_batch_size_per_dp,
++                batch_size=len(self.val_dataset) // dp_size,
+                 sampler=self.val_sampler,
+                 collate_fn=self.collate_fn,
+                 num_workers=self.config.data.num_workers,
+                 pin_memory=False,
+-                drop_last=True,
++                drop_last=False,
+                 pin_memory_device=device_name,
+             )
+         else:
+@@ -340,6 +357,12 @@ class SFTTrainer:
+         # Calculate which epoch we're starting from for sampler.set_epoch()
+         start_epoch = global_step // self.steps_per_epoch
+ 
++        # A checkpoint taken at the end of an epoch restores an exhausted dataloader, whose next
++        # pass yields nothing: start_epoch would be skipped. Drain it so the pass is a full epoch.
++        if global_step > 0 and global_step % self.steps_per_epoch == 0:
++            for _ in self.train_dataloader:
++                raise RuntimeError("restored dataloader at an epoch boundary was not exhausted")
++
+         meta_info = {
+             "use_remove_padding": self.config.model.use_remove_padding,
+             "use_dynamic_bsz": self.config.data.use_dynamic_bsz,
+@@ -412,18 +435,43 @@ class SFTTrainer:
+                 is_last_step = global_step >= self.total_training_steps
+                 is_valid_step = global_step % self.test_freq == 0
+                 is_save_step = global_step % self.save_freq == 0
++                if self.test_steps is not None:
++                    is_valid_step = global_step in self.test_steps
++                if self.save_steps is not None:
++                    is_save_step = global_step in self.save_steps
+ 
+                 # early exit or validation step
+-                if is_last_step and self.val_dataloader is not None or (self.test_freq > 0 and is_valid_step):
++                if self.val_dataloader is not None and (
++                    is_last_step or ((self.test_freq > 0 or self.test_steps is not None) and is_valid_step)
++                ):
+                     # Perform validation
+                     val_losses = []
++                    # Per-group val loss (e.g. per domain) when the dataset labels its rows: the
++                    # token-weighted mean of -log p over each group's response tokens, from the
++                    # same forward pass as val/loss.
++                    group_sums = None
++                    if hasattr(self.val_dataset, "loss_groups"):
++                        row_groups = self.val_dataset.loss_groups()
++                        group_names = sorted(set(row_groups))
++                        group_sums = torch.zeros(len(group_names), 2, dtype=torch.float64)  # [-sum log p, tokens]
++                        rank_rows = iter(list(self.val_sampler))
+                     for val_data in self.val_dataloader:
+                         val_data = tu.get_tensordict(tensor_dict=val_data, non_tensor_dict=meta_info)
++                        if group_sums is not None:
++                            val_loss_masks = val_data["loss_mask"].unbind()
+                         output = self.training_client.infer_batch(val_data)
+ 
+                         if self.engine.is_mp_src_rank_with_outputs():
+                             metrics = tu.get(output, "metrics")
+                             val_losses.append(metrics["loss"])
++                            if group_sums is not None:
++                                # log_probs[t] scores token t + 1 (sft_loss shifts the mask left by
++                                # one); the output is in input order (restore_dynamic_batch).
++                                for log_prob, mask in zip(output["log_probs"].unbind(), val_loss_masks, strict=True):
++                                    g = group_names.index(row_groups[next(rank_rows)])
++                                    mask = torch.cat([mask[1:], mask.new_zeros(1)]).to(torch.float64)
++                                    group_sums[g, 0] -= (log_prob.to(torch.float64) * mask).sum()
++                                    group_sums[g, 1] += mask.sum()
+ 
+                     if self.engine.is_mp_src_rank_with_outputs():
+                         val_loss = torch.mean(torch.tensor(val_losses, device=self.device_name))
+@@ -431,14 +479,21 @@ class SFTTrainer:
+                         dp_group = self.engine.get_data_parallel_group()
+                         if dp_group is not None:
+                             torch.distributed.all_reduce(val_loss, op=torch.distributed.ReduceOp.AVG, group=dp_group)
++                        if group_sums is not None:
++                            group_sums = group_sums.to(self.device_name)
++                            if dp_group is not None:
++                                torch.distributed.all_reduce(group_sums, op=torch.distributed.ReduceOp.SUM, group=dp_group)
+ 
+                     if is_logging:
+                         metric = {"val/loss": val_loss.detach().item()}
++                        if group_sums is not None:
++                            for name, (nll, tokens) in zip(group_names, group_sums.tolist(), strict=True):
++                                metric[f"val/loss_{name}"] = nll / tokens
+                         tracking.log(data=metric, step=global_step)
+                         last_valid_metric = metric
+                     torch.distributed.barrier()
+ 
+-                if is_last_step or (self.save_freq > 0 and is_save_step):
++                if is_last_step or ((self.save_freq > 0 or self.save_steps is not None) and is_save_step):
+                     aggressive_empty_cache(force_sync=True)
+                     self.ckpt_handler.save_checkpoint(step=global_step)
+ 
+@@ -449,6 +504,17 @@ class SFTTrainer:
+                     return
+ 
+ 
++def steps_at_sample_multiples(every_samples: float, global_batch_size: int, total_steps: int) -> set[int]:
++    """Steps (1-indexed) at which the cumulative sample count first reaches k * every_samples."""
++    steps, k = set(), 1
++    while True:
++        step = math.ceil(k * every_samples / global_batch_size - 1e-9)
++        if step > total_steps:
++            return steps
++        steps.add(step)
++        k += 1
++
++
+ def run_sft(config):
+     from verl.utils.distributed import initialize_global_process_group
+ 
+diff --git a/verl/workers/config/optimizer.py b/verl/workers/config/optimizer.py
+index 5db35c8e..4aa6525c 100644
+--- a/verl/workers/config/optimizer.py
++++ b/verl/workers/config/optimizer.py
+@@ -120,7 +120,7 @@ class FSDPOptimizerConfig(OptimizerConfig):
+                 "`warmup_style` is deprecated, use `lr_scheduler_type` instead.", DeprecationWarning, stacklevel=2
+             )
+             self.lr_scheduler_type = self.warmup_style
+-        assert self.lr_scheduler_type in ["constant", "cosine"]
++        assert self.lr_scheduler_type in ["constant", "cosine", "linear"]
+         return super().__post_init__()
+ 
+ 
+diff --git a/verl/workers/engine/fsdp/transformer_impl.py b/verl/workers/engine/fsdp/transformer_impl.py
+index 15fae90e..a4dec81e 100644
+--- a/verl/workers/engine/fsdp/transformer_impl.py
++++ b/verl/workers/engine/fsdp/transformer_impl.py
+@@ -529,6 +529,14 @@ class FSDPEngine(BaseEngine):
+                 num_cycles=num_cycles,
+                 zero_indexed_step=zero_indexed_step,
+             )
++        elif lr_scheduler_type == "linear":
++            # Linear decay to 0 after warmup: lr * (total - step) / (total - warmup), as in
++            # tinker-cookbook's lr_schedule="linear" (1 - step / total, no warmup).
++            from transformers import get_linear_schedule_with_warmup
++
++            lr_scheduler = get_linear_schedule_with_warmup(
++                optimizer=optimizer, num_warmup_steps=num_warmup_steps, num_training_steps=total_steps
++            )
+         else:
+             raise NotImplementedError(f"LR scheduler type {lr_scheduler_type} is not supported")
+         return lr_scheduler

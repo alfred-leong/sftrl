@@ -1,0 +1,18 @@
+# Study E held-out eval. Same MATH-500 data as math500_verify, but with the BARE problem
+# as doc_to_text: Study E supplies the R1 system prompt via --system_instruction so the
+# eval prompt is byte-identical to the SFT target and the GRPO rollout. Do not merge this
+# with math500_verify -- that task bakes "Please reason step by step..." into the user
+# turn, which would double-instruct a Study E policy.
+# GREEDY: 500 problems is large enough that sampling is not needed.
+task: openr1_math500
+dataset_path: HuggingFaceH4/MATH-500
+dataset_name: default
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+doc_to_text: "{{problem}}"
+doc_to_target: "{{answer}}"
+process_results: !function hardmath_utils.process_answer
+generation_kwargs: {until: [], do_sample: false}
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

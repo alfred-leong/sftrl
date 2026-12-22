@@ -1,0 +1,91 @@
+# Study E — OpenR1-Math long-CoT SFT on Qwen3-4B-Base, at FULL 8192-token length.
+#
+# Why this study exists: Study D (configs/sft/math/) ran competition math at
+# max_seq_len 1024, which truncated ~4% of SFT traces and clipped ~80% of the GRPO
+# rollouts, so its flat dose curve was confounded by length rather than capability.
+# Study E removes that confound by training on Elliott/Openr1-Math-46k-8192 (R1
+# reasoning traces, pre-filtered to <=8192 tokens) at the full 8192 length, then
+# running GRPO on open-r1/DAPO-Math-17k-Processed at max_completion_length 8192.
+#
+# The SFT rows keep the dataset's own system turn verbatim (paper_prompts.OPENR1_SYSTEM),
+# because the GRPO rollout and the lm-eval prompt use the SAME string — Study D's
+# lesson that SFT format must match the RL rollout format must match the eval prompt.
+#
+# Per-arm files (bs032/bs064/bs128/bs256) override ONLY gradient_accumulation_steps,
+# expected_global_batch and run_name. Everything else — LR, epochs, token_interval —
+# is held constant so batch size is the single varying factor and the four dose axes
+# line up token-for-token.
+
+model:
+  path: /external2/alfred/models/Qwen3-4B-Base
+  attn_implementation: sdpa
+  dtype: bfloat16
+  chat_template: chatml           # attach ChatML + retarget EOS -> <|im_end|>
+
+lora:
+  # Held identical to Studies B/C/D for cross-study comparability.
+  r: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  sft_sources: [openr1_math]
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits-openr1
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-openr1
+  parquet_dir: /external2/alfred/sft2rl-transition-signal/data/tulu-3-sft-mixture-filtered/data
+  source_column: source
+  messages_column: messages
+  max_seq_len: 8192               # the whole point of this study
+  supervise: completion
+  # DROP overlong rows rather than truncating them: a truncated R1 trace loses its
+  # closing \boxed{} and its <|im_end|>, which teaches the policy never to stop.
+  # The upstream 8192 cap is measured with DeepSeek's tokenizer, so this only trims
+  # the Qwen3-tokenizer drift tail.
+  drop_overlong: true
+  val_per_source: 200
+  split_seed: 42
+  num_proc: 32
+
+train:
+  seed: 1
+  # per_device is held at 2 across ALL arms so VRAM/throughput are comparable and the
+  # arms differ only in grad_accum. NOTE per_device * n_gpus must divide 32 for the
+  # bs032 arm to be expressible => 2, 4, 8 or 16 GPUs. ddp3.yaml will NOT work here.
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: null   # per-arm
+  expected_global_batch: null         # per-arm; train.py aborts on mismatch
+  num_train_epochs: 2.0
+  learning_rate: 5.0e-5           # HELD CONSTANT across arms (no batch-size scaling)
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optim: adamw_8bit
+  logging_steps: 10
+  bf16: true
+  gradient_checkpointing: true    # required at 8192 (Studies C/D ran 1024 without it)
+  group_by_length: true
+  dataloader_num_workers: 8
+  max_steps: -1
+
+eval:
+  per_device_eval_batch_size: 1   # 8192-token val sequences
+  # FROZEN — see logs/openr1/frozen.md. Recomputing this for a later arm would
+  # misalign the dose axes and make the arms incomparable.
+  # Measured: 45,391 train examples, 192,723,724 input tokens/epoch x 2 epochs
+  # = 385,447,448 tokens. /22 = 17,520,339 -> rounded. Gives ~22 checkpoints on an
+  # axis that is identical in token terms for every batch-size arm (at global batch
+  # 256, the coarsest arm, that is one checkpoint per ~16 optimizer steps).
+  token_interval: 17520000
+  max_samples_per_source: null
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-openr1
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs-openr1
+  run_name: null                  # per-arm

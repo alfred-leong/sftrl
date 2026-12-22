@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "sets": {
+    "gsm8k_test300": {
+      "n": 300,
+      "sha256": "8cb32228ad9d90bc8804baf472ad62f654e6a4a1ad0008c31f155f19d21e87fc"
+    },
+    "multiarith300": {
+      "n": 300,
+      "sha256": "c252b0b37d54cce7368e89685d9f544db7a34a3e9689714c84c1e39082c50e3e"
+    },
+    "svamp300": {
+      "n": 300,
+      "sha256": "e1112afb3220680e9d3eae95841bf2c80b966662ae7b145ea9efe33c4f0a7ed7"
+    }
+  }
+}

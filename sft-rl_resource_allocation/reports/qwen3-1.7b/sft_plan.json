@@ -1,0 +1,68 @@
+{
+ "open_r1_class@1.0": {
+  "scenario": "open_r1_class@1.0",
+  "c_gen": 2.0,
+  "kept_fraction": 1.0,
+  "effective_price": 2.0,
+  "budget_usd": 500.0,
+  "num_gpus": 8,
+  "e_max": 3,
+  "n": 45683,
+  "full_pool": true,
+  "planned_trace_usd": 367.42058,
+  "planned_gpu_usd": 39.561057252679255,
+  "planned_total_usd": 406.9816372526792,
+  "planned_unspent_usd": 93.0183627473208,
+  "trace_tokens": 183710290,
+  "train_tokens_per_epoch": 194717916,
+  "throughput": {
+   "tokens_per_s": 132182.56505845682,
+   "startup_s": 31.32394735701382,
+   "calibrated_on_gpus": 8
+  }
+ },
+ "frontier_mid@1.0": {
+  "scenario": "frontier_mid@1.0",
+  "c_gen": 12.0,
+  "kept_fraction": 1.0,
+  "effective_price": 12.0,
+  "budget_usd": 500.0,
+  "num_gpus": 8,
+  "e_max": 3,
+  "n": 10193,
+  "full_pool": false,
+  "planned_trace_usd": 490.918104,
+  "planned_gpu_usd": 9.029237178310593,
+  "planned_total_usd": 499.94734117831064,
+  "planned_unspent_usd": 0.05265882168936287,
+  "trace_tokens": 40909842,
+  "train_tokens_per_epoch": 43376380,
+  "throughput": {
+   "tokens_per_s": 132182.56505845682,
+   "startup_s": 31.32394735701382,
+   "calibrated_on_gpus": 8
+  }
+ },
+ "frontier_flagship@1.0": {
+  "scenario": "frontier_flagship@1.0",
+  "c_gen": 30.0,
+  "kept_fraction": 1.0,
+  "effective_price": 30.0,
+  "budget_usd": 500.0,
+  "num_gpus": 8,
+  "e_max": 3,
+  "n": 4118,
+  "full_pool": false,
+  "planned_trace_usd": 496.17399,
+  "planned_gpu_usd": 3.8151566902482315,
+  "planned_total_usd": 499.9891466902482,
+  "planned_unspent_usd": 0.010853309751780671,
+  "trace_tokens": 16539133,
+  "train_tokens_per_epoch": 17530985,
+  "throughput": {
+   "tokens_per_s": 132182.56505845682,
+   "startup_s": 31.32394735701382,
+   "calibrated_on_gpus": 8
+  }
+ }
+}

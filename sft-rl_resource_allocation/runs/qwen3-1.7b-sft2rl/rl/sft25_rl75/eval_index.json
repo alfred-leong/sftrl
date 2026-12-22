@@ -1,0 +1,66 @@
+[
+ {
+  "label": "step_11",
+  "tag": "rl_sft25_rl75_step_11",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_11/actor/huggingface",
+  "cum_usd": 150.37959432938948,
+  "kind": "milestone",
+  "step": 11
+ },
+ {
+  "label": "step_39",
+  "tag": "rl_sft25_rl75_step_39",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_39/actor/huggingface",
+  "cum_usd": 200.74688520768538,
+  "kind": "milestone",
+  "step": 39
+ },
+ {
+  "label": "step_71",
+  "tag": "rl_sft25_rl75_step_71",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_71/actor/huggingface",
+  "cum_usd": 250.14000191707666,
+  "kind": "milestone",
+  "step": 71
+ },
+ {
+  "label": "step_107",
+  "tag": "rl_sft25_rl75_step_107",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_107/actor/huggingface",
+  "cum_usd": 300.57721432493054,
+  "kind": "milestone",
+  "step": 107
+ },
+ {
+  "label": "step_141",
+  "tag": "rl_sft25_rl75_step_141",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_141/actor/huggingface",
+  "cum_usd": 351.31195381289643,
+  "kind": "milestone",
+  "step": 141
+ },
+ {
+  "label": "step_176",
+  "tag": "rl_sft25_rl75_step_176",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_176/actor/huggingface",
+  "cum_usd": 400.49996025846326,
+  "kind": "milestone",
+  "step": 176
+ },
+ {
+  "label": "step_208",
+  "tag": "rl_sft25_rl75_step_208",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_208/actor/huggingface",
+  "cum_usd": 450.0016447885095,
+  "kind": "milestone",
+  "step": 208
+ },
+ {
+  "label": "step_240",
+  "tag": "rl_sft25_rl75_step_240",
+  "path": "/nfs_public/alfred/sft2rl-transition-signal/sft-rl_resource_allocation/checkpoints/qwen3-1.7b-sft2rl/rl/sft25_rl75/global_step_240/actor/huggingface",
+  "cum_usd": 499.4531862737661,
+  "kind": "final",
+  "step": 240
+ }
+]

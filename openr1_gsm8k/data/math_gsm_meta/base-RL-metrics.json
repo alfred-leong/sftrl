@@ -1,0 +1,70 @@
+{
+  "arm": "gsm8k-qwen3-06b",
+  "base_model": "Qwen/Qwen3-0.6B-Base",
+  "description": "Raw-base p00 GRPO control, before and after 1,000 RL optimizer steps.",
+  "evaluation": {
+    "suite": "Held-out grade-school math",
+    "metric": "exact_match",
+    "average": "unweighted mean of GSM8K, SVAMP, and MultiArith",
+    "benchmarks": {
+      "grade_gsm8k": {
+        "display_name": "GSM8K",
+        "n_problems": 300
+      },
+      "grade_svamp": {
+        "display_name": "SVAMP",
+        "n_problems": 300
+      },
+      "grade_multiarith": {
+        "display_name": "MultiArith",
+        "n_problems": 300
+      }
+    }
+  },
+  "pre_rl": {
+    "benchmarks": {
+      "grade_gsm8k": {
+        "display_name": "GSM8K",
+        "value": 0.22333333333333333,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      },
+      "grade_svamp": {
+        "display_name": "SVAMP",
+        "value": 0.27,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      },
+      "grade_multiarith": {
+        "display_name": "MultiArith",
+        "value": 0.2966666666666667,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      }
+    },
+    "unweighted_average": 0.26333333333333336
+  },
+  "post_rl_step_1000": {
+    "benchmarks": {
+      "grade_gsm8k": {
+        "display_name": "GSM8K",
+        "value": 0.3433333333333333,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      },
+      "grade_svamp": {
+        "display_name": "SVAMP",
+        "value": 0.4066666666666667,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      },
+      "grade_multiarith": {
+        "display_name": "MultiArith",
+        "value": 0.5033333333333333,
+        "n_problems": 300,
+        "metric_key": "exact_match,none"
+      }
+    },
+    "unweighted_average": 0.4177777777777778
+  }
+}

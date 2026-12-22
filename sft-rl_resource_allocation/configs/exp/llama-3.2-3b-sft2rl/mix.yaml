@@ -1,0 +1,19 @@
+# Mixed allocation on Llama-3.2-3B (user request 2026-11-17; same design as qwen3-1.7b-sft2rl): SFT on open_r1_class traces, then GRPO
+# from the SFT min-val-loss checkpoint, inside one cost.yaml budget. Every other setting (SFT and RL
+# hyperparameters, seeds, eval) is inherited unchanged from configs/*.yaml.
+#   SFT budget  = sft_fraction * budget_usd; n = src.sft_plan rule (largest prefix of the purchase
+#                 order with traces + E_max epochs of SFT GPU <= SFT budget); val-loss early stop.
+#   GRPO        = starts from <sft run>/best, prompts = pool[n:] (disjoint from the SFT problems),
+#                 ledger carries the actual SFT spend, so unspent SFT $ goes to GRPO; stop at budget_usd.
+scenario: open_r1_class@1.0
+variants:                 # run name: SFT fraction of the budget (run in this order)
+  sft25_rl75: 0.25
+  sft50_rl50: 0.50
+  sft75_rl25: 0.75
+base_exp: llama-3.2-3b      # pure RL / pure SFT / base evals reused from this study (same start model)
+model_name: Llama-3.2-3B
+# Counterfactual switch points (user request 2026-11-19; scripts/run_switch_grpo.sh): GRPO from another checkpoint
+# of a variant's SFT run, ledger starting at the spend when that checkpoint existed. Report/plots only.
+switch_runs:
+  sft75_rl25_from_ep1.5: {sft: sft75_rl25, start: epoch_1.5}
+  sft75_rl25_from_ep2.5: {sft: sft75_rl25, start: epoch_2.5}

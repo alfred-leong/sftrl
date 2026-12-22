@@ -1,0 +1,68 @@
+# Shared SFT hyperparameters for the Qwen3-4B (dense) re-run. Mirrors
+# configs/sft/base.yaml (Qwen3.5-4B) with only the model-specific bits changed.
+# Per-seed configs (seed1.yaml, ...) declare `defaults: base.yaml` and override
+# only `train.seed` / `output.run_name`.
+
+model:
+  path: /external2/alfred/models/Qwen3-4B
+  # Qwen3-4B is dense (36 full-attention layers); no linear-attn/fla machinery.
+  # flash-attn is not built for torch2.11/cu130 -> sdpa (fused/flash kernels via PyTorch).
+  attn_implementation: sdpa
+  dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.01
+  # Dense arch: every one of the 36 layers exposes these 7 projections
+  # (attn q/k/v/o + mlp gate/up/down). Matches the all-projection coverage of the
+  # Qwen3.5 run. No hybrid linear-attn names (in_proj_*, out_proj) exist here.
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  parquet_dir: /external2/alfred/sft2rl-transition-signal/data/tulu-3-sft-mixture-filtered/data
+  # Reuse the EXISTING model-independent stratified split (same val set as Qwen3.5).
+  splits_dir: /external2/alfred/sft2rl-transition-signal/data/splits
+  # New tokenized cache (Qwen3-4B tokenizer differs -> re-tokenize). Keeps Qwen3.5 data intact.
+  tokenized_dir: /external2/alfred/sft2rl-transition-signal/data/tokenized-qwen3
+  source_column: source
+  messages_column: messages
+  max_seq_len: 8192
+  val_per_source: 1000    # equal-allocation stratified split: 1000 val/source, rest -> train
+  val_fraction: 0.10      # only used if val_per_source <= 0
+  split_seed: 42          # fixed across all training seeds -> one shared val set
+  num_proc: 64
+
+train:
+  seed: 1
+  # eff batch = per_device (2) * grad_accum (16) * 4 GPUs = 128
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 16
+  num_train_epochs: 1.0
+  learning_rate: 5.0e-6
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  optim: adamw_torch
+  logging_steps: 10
+  bf16: true
+  gradient_checkpointing: true
+  group_by_length: true
+  dataloader_num_workers: 8
+  max_steps: -1           # -1 = full epoch; set small (e.g. 20) for smoke tests
+
+eval:
+  per_device_eval_batch_size: 2
+  token_interval: 10000000        # checkpoint + validate every 10M training tokens
+  max_samples_per_source: null    # val is already 1000/source
+
+tracking:
+  enabled: true
+  backend: trackio
+  project: sft2rl-qwen3-4b
+
+output:
+  root: /external2/alfred/sft2rl-transition-signal/runs-qwen3
+  run_name: null          # defaults to "seed{seed}"

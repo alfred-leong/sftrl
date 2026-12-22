@@ -1,0 +1,27 @@
+# BISECT D: reach the approved 16 prompts/step WITHOUT gradient accumulation.
+#   per_device 32 x 4 GPUs x ga 1 = 128 completions / 8 gens = 16 prompts/step
+# ga>1 stalls under colocate vLLM (ga=4 never stepped, even with 57GB free), but
+# widening per_device stays on the healthy ga=1 path (pd8=10.9s, pd16=16.1s).
+#
+# Memory: pd16 @ vllm 0.55 used 132.9/143GB -- only ~10GB spare, so pd32 needs vLLM's
+# share cut. vLLM's 0.55 (78.6GB) was mostly idle slack: it only needs ~8GB weights +
+# ~11GB KV (32 concurrent seqs x 2304 tok, 36 layers GQA ~147KB/tok). 0.30 (~43GB)
+# leaves a wide margin for KV while freeing ~35GB for the 2x-wider training batch.
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+grpo:
+  gradient_accumulation_steps: 1
+  per_device_train_batch_size: 32
+  vllm_gpu_memory_utilization: 0.30
+  max_steps: 2
+  eval_strategy: "no"
+  save_steps: 1000000
+
+tracking:
+  enabled: false
+
+output:
+  run_name: rl-v2-smoke-pd32

@@ -1,0 +1,9 @@
+# v2 validation: 100% of the SFT epoch = seed1 checkpoint-final, already merged to a
+# standalone model dir (merged/qwen3-seed1-sft == runs-qwen3/seed1/checkpoint-final).
+defaults: ../qwen3-seed1-v2.yaml
+
+model:
+  path: /external2/alfred/sft2rl-transition-signal/merged/qwen3-seed1-sft
+
+output:
+  run_name: rl-v2-p100

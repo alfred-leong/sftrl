@@ -1,0 +1,45 @@
+{
+ "source": "models/Qwen3-4B-Base",
+ "tokens": {
+  "<think>": {
+   "id": 151667,
+   "pieces": [
+    "<th",
+    "ink",
+    ">"
+   ],
+   "old_norm": 0.3565717339515686,
+   "old_rel_diff_to_placeholder": 4.279304266674444e-05,
+   "new_norm": 0.6541551351547241
+  },
+  "</think>": {
+   "id": 151668,
+   "pieces": [
+    "</",
+    "think",
+    ">"
+   ],
+   "old_norm": 0.3565717339515686,
+   "old_rel_diff_to_placeholder": 4.279304266674444e-05,
+   "new_norm": 0.6404021382331848
+  }
+ },
+ "n_vocab_rows_equal_to_placeholder": 456,
+ "mean_row_norm": 1.1305710077285767,
+ "pairwise_cosine_after": {
+  "<think>|</think>": 0.3734,
+  "<think>|<|im_end|>": 0.0733,
+  "<think>|<|im_start|>": 0.0733,
+  "</think>|<|im_end|>": -0.065,
+  "</think>|<|im_start|>": -0.065,
+  "<|im_end|>|<|im_start|>": 1.0
+ },
+ "changed_tensors": [
+  "model.embed_tokens.weight"
+ ],
+ "changed_rows": [
+  151667,
+  151668
+ ],
+ "output": "models/Qwen3-4B-Base-init"
+}

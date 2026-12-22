@@ -1,0 +1,15 @@
+# Study E held-out eval: Minerva Math (Lewkowycz et al. 2022), 272 problems.
+# GREEDY (272 problems). Gold answers are free-form scientific values ("1.6", "4.5e33"),
+# scored by math_verify like every other task here -- see the smoke note in README.md.
+task: openr1_minerva
+dataset_path: math-ai/minervamath
+dataset_name: default
+output_type: generate_until
+test_split: test
+num_fewshot: 0
+doc_to_text: "{{question}}"
+doc_to_target: "{{answer}}"
+process_results: !function hardmath_utils.process_answer
+generation_kwargs: {until: [], do_sample: false}
+metric_list: [{metric: exact_match, aggregation: mean, higher_is_better: true}]
+metadata: {version: 1.0}

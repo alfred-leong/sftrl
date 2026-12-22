@@ -1,0 +1,2 @@
+# EXP=llama-3.2-3b: only the throughput calibration file differs; all SFT hyperparameters unchanged.
+throughput_file: reports/llama-3.2-3b/sft_throughput.json

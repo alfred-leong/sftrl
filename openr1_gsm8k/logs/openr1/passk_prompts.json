@@ -1,0 +1,608 @@
+{
+  "source": "/external2/alfred/sft2rl-transition-signal/rl_data-openr1/train",
+  "n_source_rows": 13809,
+  "n": 100,
+  "seed": 0,
+  "prompts": [
+    {
+      "train_idx": 206,
+      "sha256": "c5945cb038231c3b",
+      "answer": "100800",
+      "problem": "Farmer John has $5$ cows, $4$ pigs, and $7$ horses. How many ways can he pair up the animals so that every pair consists of animals of different species? Assume that all animals are distinguishable fr"
+    },
+    {
+      "train_idx": 358,
+      "sha256": "1441a085cd55524c",
+      "answer": "253",
+      "problem": "In $\\triangle ABC$, $AB=13$, $AC=5$, and $BC=12$. Points $M$ and $N$ lie on $AC$ and $BC$, respectively, with $CM=CN=4$. Points $J$ and $K$ are on $AB$ so that $MJ$ and $NK$ are perpendicular to $AB$."
+    },
+    {
+      "train_idx": 459,
+      "sha256": "f845e10508034bc0",
+      "answer": "875",
+      "problem": "Find the unique 3-digit number $N=\\underline{A}\\ \\underline{B}\\ \\underline{C}$, whose digits $(A, B, C)$ are all nonzero, with the property that the product $P=\\underline{A}\\ \\underline{B}\\ \\underline"
+    },
+    {
+      "train_idx": 746,
+      "sha256": "7b944d9438a0451e",
+      "answer": "6",
+      "problem": "The dartboard below has a radius of 6 inches. Each of the concentric circles has a radius two inches less than the next larger circle. If nine darts land randomly on the target, how many darts would w"
+    },
+    {
+      "train_idx": 807,
+      "sha256": "22769d78eb79b17b",
+      "answer": "45",
+      "problem": "Let $T = (a,b,c)$ be a triangle with sides $a$, $b$, and $c$, and area $\\triangle$. Denote by $T' = (a',b',c')$ the triangle whose sides are the altitudes of $T$ (i.e., $a' = h_a$, $b' = h_b$, $c' = h"
+    },
+    {
+      "train_idx": 875,
+      "sha256": "633ea6b4371d808a",
+      "answer": "24",
+      "problem": "A group of frogs (called an army) is living in a tree. A frog turns green when in the shade and turns yellow when in the sun. Initially, the ratio of green to yellow frogs was $3\u00a0: 1$. Then $3$ green "
+    },
+    {
+      "train_idx": 915,
+      "sha256": "b8aa5aefe200cb6a",
+      "answer": "10",
+      "problem": "Let \\( f(x) = x^4 - 6x^3 + 26x^2 - 46x + 65 \\).\nLet the roots of \\( f(x) \\) be \\( a_k + ib_k \\) for \\( k = 1, 2, 3, 4 \\).\nGiven that the \\( a_k \\), \\( b_k \\) are all integers, find \\( |b_1| + |b_2| + "
+    },
+    {
+      "train_idx": 965,
+      "sha256": "e3db4d6db079cabe",
+      "answer": "165",
+      "problem": "Let $a$, $b$, and $c$ be three distinct one-digit numbers. What is the maximum value of the sum of the roots of the equation $(x-a)(x-b)+(x-b)(x-c)=0$? If the answer is $y$, what is the value of $10y$"
+    },
+    {
+      "train_idx": 995,
+      "sha256": "76519c89bed2b351",
+      "answer": "10",
+      "problem": "A relatively prime date is a date for which the number of the month and the number of the day are relatively prime. For example, June 17 is a relatively prime date because the greatest common factor o"
+    },
+    {
+      "train_idx": 1156,
+      "sha256": "04ea32c2bec526c3",
+      "answer": "6",
+      "problem": "Three one-inch squares are placed with their bases on a line. The center square is lifted out and rotated 45 degrees, as shown. Then it is centered and lowered into its original location until it touc"
+    },
+    {
+      "train_idx": 1177,
+      "sha256": "59d118f646079bd0",
+      "answer": "120",
+      "problem": "How many positive integers less than $200$ are relatively prime to either $15$ or $24$?"
+    },
+    {
+      "train_idx": 1372,
+      "sha256": "2d5404bf88d373bc",
+      "answer": "9",
+      "problem": "How many ordered triples of positive integers $(x,y,z)$ satisfy $(x^y)^z=64?$"
+    },
+    {
+      "train_idx": 1449,
+      "sha256": "77d7c634fece2c4a",
+      "answer": "42",
+      "problem": "Viswam walks half a mile to get to school each day. His route consists of $10$ city blocks of equal length and he takes $1$ minute to walk each block. Today, after walking $5$ blocks, Viswam discovers"
+    },
+    {
+      "train_idx": 2016,
+      "sha256": "e6635467e72439d6",
+      "answer": "50",
+      "problem": "There are two different isosceles triangles whose side lengths are integers and whose areas are $120.$ One of these two triangles, $\\triangle XYZ,$ is shown. Determine the perimeter of the second tria"
+    },
+    {
+      "train_idx": 2024,
+      "sha256": "a133f052987e118c",
+      "answer": "28",
+      "problem": "On the $xy$-plane, the origin is labeled with an $M$. The points $(1,0)$, $(-1,0)$, $(0,1)$, and $(0,-1)$ are labeled with $A$'s. The points $(2,0)$, $(1,1)$, $(0,2)$, $(-1, 1)$, $(-2, 0)$, $(-1, -1)$"
+    },
+    {
+      "train_idx": 2121,
+      "sha256": "c1b5a7699a9fcf56",
+      "answer": "14",
+      "problem": "The sum of two numbers is $S$. Suppose $3$ is added to each number and then each of the resulting numbers is doubled. What is the sum of the final two numbers? Provide your answer in the form of $aS +"
+    },
+    {
+      "train_idx": 2361,
+      "sha256": "412513683e3fa6ce",
+      "answer": "1",
+      "problem": "Let $c = \\frac{2\\pi}{11}.$ What is the value of\n$\\frac{\\sin 3c \\cdot \\sin 6c \\cdot \\sin 9c \\cdot \\sin 12c \\cdot \\sin 15c}{\\sin c \\cdot \\sin 2c \\cdot \\sin 3c \\cdot \\sin 4c \\cdot \\sin 5c}?$"
+    },
+    {
+      "train_idx": 2455,
+      "sha256": "4070dfee9c6ef9f6",
+      "answer": "-2",
+      "problem": "Compute $\\sin^{-1} (\\sin 3) + \\sin^{-1} (\\sin 4) + \\sin^{-1} (\\sin 5).$  All functions are in radians."
+    },
+    {
+      "train_idx": 2987,
+      "sha256": "e5b3893f9c012ca1",
+      "answer": "54",
+      "problem": "Daphne is visited periodically by her three best friends: Alice, Beatrix, and Claire. Alice visits every third day, Beatrix visits every fourth day, and Claire visits every fifth day. All three friend"
+    },
+    {
+      "train_idx": 3023,
+      "sha256": "052bf7d008ec856a",
+      "answer": "40",
+      "problem": "Find $x$ so that $2^{2^{3^{2^{2}}}} = 4^{4^{x}}$."
+    },
+    {
+      "train_idx": 3057,
+      "sha256": "56d3cb6f762f51cd",
+      "answer": "64",
+      "problem": "Josh writes the numbers $1,2,3,\\dots,99,100$. He marks out $1$, skips the next number $(2)$, marks out $3$, and continues skipping and marking out the next number to the end of the list. Then he goes "
+    },
+    {
+      "train_idx": 3168,
+      "sha256": "2fcdf272f0be2d42",
+      "answer": "2",
+      "problem": "Determine all functions $f:\\mathbb{Z}\\to\\mathbb{Z}$ with the property that $$f\\big(x-f(y)\\big)=f\\big(f(x)\\big)-f(y)-1\\quad(1)$$ holds for all $x,y\\in\\mathbb{Z}.$ Please provide several such functions."
+    },
+    {
+      "train_idx": 3365,
+      "sha256": "3412dc33bb5fd6b0",
+      "answer": "12",
+      "problem": "Find the set of values of $m$ for which $x^2 + 3xy + x + my - m$ has two factors, with integer coefficients, which are linear in $x$ and $y$. The original answer is in the form of $\\{p, q\\}$, where $p"
+    },
+    {
+      "train_idx": 3544,
+      "sha256": "a3c112833fbc5508",
+      "answer": "849",
+      "problem": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ satisfy $f(x + f(y)) = 2x + 4y + 2547$ for all reals $x, y$. Compute $f(0)$."
+    },
+    {
+      "train_idx": 3634,
+      "sha256": "f311fcf463345e8c",
+      "answer": "1999",
+      "problem": "Let $a$, $b$, $c$, and $d$ be prime numbers such that $a > 3b > 6c > 12d$ and $a^2 - b^2 + c^2 - d^2 = 1749$. Determine all possible values of $a^2 + b^2 + c^2 + d^2$."
+    },
+    {
+      "train_idx": 3870,
+      "sha256": "3df5ef84bd73be19",
+      "answer": "328",
+      "problem": "A set of $n$ dominoes, each colored with one white square and one black square, is used to cover a $2 \\times n$ board of squares. For $n = 6$, how many different patterns of colors can the board have?"
+    },
+    {
+      "train_idx": 3958,
+      "sha256": "2da0de65a9d4d1c5",
+      "answer": "2",
+      "problem": "A few (at least $5$) integers are placed on a circle such that each integer is divisible by the sum of its neighboring integers. If the sum of all the integers is positive, what is the minimal value o"
+    },
+    {
+      "train_idx": 4174,
+      "sha256": "d6cc4d25294792a0",
+      "answer": "14",
+      "problem": "The sum of the two $5$-digit numbers $AMC10$ and $AMC12$ is $123422.$ What is $A + M + C?$"
+    },
+    {
+      "train_idx": 4245,
+      "sha256": "8213713a5c1c2d56",
+      "answer": "732",
+      "problem": "The figure below shows a ring made of six small sections which you are to paint on a wall. You have four paint colors available and you will paint each of the six sections a solid color. Find the numb"
+    },
+    {
+      "train_idx": 4391,
+      "sha256": "9195ea468c1cc3cc",
+      "answer": "8",
+      "problem": "All vertices of a convex polyhedron are endpoints of exactly four edges. Find the minimal possible number of triangular faces of the polyhedron."
+    },
+    {
+      "train_idx": 4556,
+      "sha256": "14e08d7e63096dc4",
+      "answer": "191",
+      "problem": "There exist constants $a_1,$ $a_2,$ $a_3,$ $a_4,$ $a_5$ such that\n\\[\\cos^5 \\theta = a_1 \\cos \\theta + a_2 \\cos 2 \\theta + a_3 \\cos 3 \\theta + a_4 \\cos 4 \\theta + a_5 \\cos 5 \\theta\\]for all angles $\\th"
+    },
+    {
+      "train_idx": 4584,
+      "sha256": "bf87208b901350f8",
+      "answer": "360",
+      "problem": "Determine the sum of all positive integers $n$ between $1$ and $100$ inclusive such that \\(\\gcd(n,2^n - 1) = 3.\\)"
+    },
+    {
+      "train_idx": 4606,
+      "sha256": "39213a35357b0512",
+      "answer": "36",
+      "problem": "For real numbers $x$ and $y$, let $M$ be the maximum value of the expression $x^4y + x^3y + x^2y + xy + xy^2 + xy^3 + xy^4$, subject to $x + y = 3$. Find $\\lfloor M \\rfloor$."
+    },
+    {
+      "train_idx": 4708,
+      "sha256": "68df17832024b7ad",
+      "answer": "517",
+      "problem": "Define\n\\[c_k = k + \\cfrac{1}{2k + \\cfrac{1}{2k + \\cfrac{1}{2k + \\dotsb}}}.\\]Calculate $\\sum_{k = 1}^{11} c_k^2.$"
+    },
+    {
+      "train_idx": 5164,
+      "sha256": "9358cde4a2aaf330",
+      "answer": "93",
+      "problem": "Bernardo randomly picks $3$ distinct numbers from the set $\\{1,2,3,4,5,6,7,8,9\\}$ and arranges them in descending order to form a $3$-digit number. Silvia randomly picks $3$ distinct numbers from the "
+    },
+    {
+      "train_idx": 5213,
+      "sha256": "265d9441638474a6",
+      "answer": "11",
+      "problem": "Given that $m \\angle A= 60^\\circ$, $BC=12$ units, $\\overline{BD} \\perp \\overline{AC}$, $\\overline{CE} \\perp \\overline{AB}$ and $m \\angle DBC = 3m \\angle ECB$, the length of segment $EC$ can be express"
+    },
+    {
+      "train_idx": 5244,
+      "sha256": "2142b68c2954b29a",
+      "answer": "199",
+      "problem": "Suppose real numbers $a, b, c, d$ satisfy the following conditions:\n\n1. $a + b + c + d = 17$\n2. $ab + bc + cd + da = 46$\n\nDetermine the minimum possible value of $a^2 + b^2 + c^2 + d^2$. If this value"
+    },
+    {
+      "train_idx": 5492,
+      "sha256": "b46a77fc9abdf62c",
+      "answer": "3",
+      "problem": "Elisa swims laps in the pool. When she first started, she completed $10$ laps in $25$ minutes. Now, she can finish $12$ laps in $24$ minutes. By how many minutes has she improved her lap time? Provide"
+    },
+    {
+      "train_idx": 5596,
+      "sha256": "3c2c90109bfcb8d7",
+      "answer": "10025",
+      "problem": "For any positive integer $n$, let $r_n$ denote the greatest odd divisor of $n$. Compute the sum:\n\\[ T = r_{100} + r_{101} + r_{102} + \\cdots + r_{200} \\]"
+    },
+    {
+      "train_idx": 5603,
+      "sha256": "674e10fb66b19011",
+      "answer": "8",
+      "problem": "Let $n$ be a positive integer such that no matter how $10^n$ is expressed as the product of two positive integers, at least one of these two integers contains the digit 0. Find the smallest possible v"
+    },
+    {
+      "train_idx": 5644,
+      "sha256": "3eb79e50bd348113",
+      "answer": "1",
+      "problem": "Consider the set of all fractions $\\frac{x}{y}$, where $x$ and $y$ are relatively prime positive integers. Find the number of these fractions such that if both numerator and denominator are increased "
+    },
+    {
+      "train_idx": 5672,
+      "sha256": "4cc669d576f9e5af",
+      "answer": "230",
+      "problem": "Given $f(z) = z^2-19z$, there are complex numbers $z$ with the property that $z$, $f(z)$, and $f(f(z))$ are the vertices of a right triangle in the complex plane with a right angle at $f(z)$. There ar"
+    },
+    {
+      "train_idx": 5943,
+      "sha256": "3f8c1688a29413a5",
+      "answer": "45",
+      "problem": "In preparation for the family's upcoming vacation, Tony puts together five bags of jelly beans, one bag for each day of the trip, with an equal number of jelly beans in each bag. Tony then pours all t"
+    },
+    {
+      "train_idx": 6178,
+      "sha256": "2c818e5c162c8223",
+      "answer": "36",
+      "problem": "In a cube with side length $6$, what is the volume of the tetrahedron formed by any vertex and the three vertices connected to that vertex by edges of the cube?"
+    },
+    {
+      "train_idx": 6204,
+      "sha256": "909db93b76ed7ec7",
+      "answer": "6",
+      "problem": "There exist positive integers $A$, $B$, and $C$, with no common factor greater than 1, such that:\n\\[A \\log_{200} 5 + B \\log_{200} 2 = C. \\]\nFind the value of $A + B + C$."
+    },
+    {
+      "train_idx": 6236,
+      "sha256": "ea5fba7661819e54",
+      "answer": "144",
+      "problem": "Find the area enclosed by the graph of $|x| + |2y| = 12$."
+    },
+    {
+      "train_idx": 6346,
+      "sha256": "2cbe00c33a009f7f",
+      "answer": "30",
+      "problem": "Let $ABCD$ be a rectangle and let $E$ and $F$ be points on $CD$ and $BC$ respectively such that \\(\\text{area} (\\triangle ADE) = 16\\), \\(\\text{area} (\\triangle CEF) = 9\\) and \\(\\text{area} (\\triangle A"
+    },
+    {
+      "train_idx": 6378,
+      "sha256": "de76338228985fab",
+      "answer": "16",
+      "problem": "Let $a$, $b$, and $c$ be digits with $a\\ne 0$. The three-digit integer $abc$ lies one third of the way from the square of a positive integer to the square of the next larger integer. The integer $acb$"
+    },
+    {
+      "train_idx": 7060,
+      "sha256": "a7721171f94ff5a6",
+      "answer": "13",
+      "problem": "Integers \\(a\\), \\(b\\), \\(c\\), and \\(d\\), not necessarily distinct, are chosen independently and at random from \\(0\\) to \\(2007\\), inclusive. Find the probability that \\(ad - bc\\) is even. The original"
+    },
+    {
+      "train_idx": 7136,
+      "sha256": "0e91e5810fb15b06",
+      "answer": "13",
+      "problem": "An ordinary $6$-sided die has a number on each face from $1$ to $6$ (each number appears on one face). How many ways can I paint two faces of a die blue, so that the product of the numbers on the pain"
+    },
+    {
+      "train_idx": 7358,
+      "sha256": "e37978b204df38b5",
+      "answer": "11431",
+      "problem": "For all positive integers $n$, let\n\\[ f(n) = \\sum_{k=1}^n \\varphi(k) \\left\\lfloor \\frac{n}{k} \\right\\rfloor^2. \\]\nCompute $f(2019) - f(2018)$. Here, $\\varphi(n)$ denotes the number of positive integer"
+    },
+    {
+      "train_idx": 7801,
+      "sha256": "011a0a35fc1e0768",
+      "answer": "9",
+      "problem": "The sum of the distances from one vertex of a square with sides of length two to the midpoints of each of the sides of the square is in the form k + m\\sqrt{n}. Please find the value of k + m + n."
+    },
+    {
+      "train_idx": 7822,
+      "sha256": "b9b1d5de05a36e87",
+      "answer": "15",
+      "problem": "Bekah has exactly three brass house number digits: 2, 3 and 5. How many distinct numbers can she form using one or more of the digits?"
+    },
+    {
+      "train_idx": 7929,
+      "sha256": "e7b728549fe0b7d0",
+      "answer": "4",
+      "problem": "How many integers are common solutions to these three inequalities? \\[\n\\begin{array}{cccc}\n(1) & -3y & \\geq & y+7 \\\\\n(2) & -2y & \\leq & 12 \\\\\n(3) & -4y & \\geq & 2y+17\n\\end{array}\n\\]"
+    },
+    {
+      "train_idx": 8134,
+      "sha256": "70d6cd29fea6fc46",
+      "answer": "67",
+      "problem": "You know that the Jones family has five children, and the Smith family has three children.  Of the eight children you know that there are five girls and three boys.  Let $\\dfrac{m}{n}$  be the probabi"
+    },
+    {
+      "train_idx": 8306,
+      "sha256": "402da9d5fe462b73",
+      "answer": "90",
+      "problem": "In $\\triangle ABC$, what is the value of $x + y$? [asy]\nimport olympiad;\nsize(7cm);\n\npair a = dir(76);\npair b = (-1, 0);\npair c = (1, 0);\npair o = (0, 0);\n\ndraw(a--b--c--cycle);\ndraw(a--o);\n\nlabel(\"$A"
+    },
+    {
+      "train_idx": 8336,
+      "sha256": "6551c4de68d23e5a",
+      "answer": "214",
+      "problem": "The numbers $a_1,$ $a_2,$ $a_3,$ $b_1,$ $b_2,$ $b_3,$ $c_1,$ $c_2,$ $c_3$ are equal to the numbers $1,$ $2,$ $3,$ $\\dots,$ $9$ in some order.  Find the smallest possible value of\n\\[a_1 a_2 a_3 + b_1 b"
+    },
+    {
+      "train_idx": 8346,
+      "sha256": "86ffc2ffda5cca48",
+      "answer": "19683",
+      "problem": "Let $a = 3^{\\frac{1}{223}} + 1$ and for all $n \\geq 3$, let:\n\\[\nf(n) = \\binom{n}{0} a^{n-1} - \\binom{n}{1} a^{n-2} + \\binom{n}{2} a^{n-3} - \\ldots + (-1)^{n-1} \\binom{n}{n-1} a^0.\n\\]\nFind $f(2007) + f"
+    },
+    {
+      "train_idx": 8434,
+      "sha256": "5a51def1060dd009",
+      "answer": "756",
+      "problem": "Three spheres with radii $11$, $13$, and $19$ are mutually externally tangent. A plane intersects the spheres in three congruent circles centered at $A$, $B$, and $C$, respectively, and the centers of"
+    },
+    {
+      "train_idx": 8652,
+      "sha256": "de6f9eaf9eb5ad40",
+      "answer": "4",
+      "problem": "The sum of four two-digit numbers is 221. None of the eight digits is $0$ and no two of them are the same. Which of the digits $1$ through $9$ does not appear in one of the four two-digit numbers?"
+    },
+    {
+      "train_idx": 8694,
+      "sha256": "34b179003c9f6fad",
+      "answer": "1136",
+      "problem": "Three fair six-sided dice are labeled with the numbers $\\{1, 2, 3, 4, 5, 6\\},$ $\\{1, 2, 3, 4, 5, 6\\},$ and $\\{1, 2, 3, 7, 8, 9\\},$ respectively. All three dice are rolled. The probability that at leas"
+    },
+    {
+      "train_idx": 8795,
+      "sha256": "a42231dd1f70cf71",
+      "answer": "1247",
+      "problem": "Let $P$ be the parabola in the plane determined by the equation $y = x^2$. Suppose a circle $C$ in the plane intersects $P$ at four distinct points. If three of these points are $(-28, 784)$, $(-2, 4)"
+    },
+    {
+      "train_idx": 8869,
+      "sha256": "711fb63095881373",
+      "answer": "808",
+      "problem": "A divisor of a number is a proper divisor if it is not equal to the number. What is the sum of the proper divisors of $432$?"
+    },
+    {
+      "train_idx": 9066,
+      "sha256": "fc9f54e1b7dcd389",
+      "answer": "576",
+      "problem": "If $p, q,$ and $r$ are three non-zero integers such that $p + q + r = 26$ and\\[\\frac{1}{p} + \\frac{1}{q} + \\frac{1}{r} + \\frac{360}{pqr} = 1,\\] compute $pqr$."
+    },
+    {
+      "train_idx": 9121,
+      "sha256": "18b25c5b29babea7",
+      "answer": "310",
+      "problem": "There are two distinguishable flagpoles, and there are $19$ flags, of which $10$ are identical blue flags, and $9$ are identical green flags. Let $N$ be the number of distinguishable arrangements usin"
+    },
+    {
+      "train_idx": 9187,
+      "sha256": "8ce4ca18697b79d5",
+      "answer": "865",
+      "problem": "Equilateral $\\triangle ABC$ is inscribed in a circle of radius $2$. Extend $\\overline{AB}$ through $B$ to point $D$ so that $AD=13,$ and extend $\\overline{AC}$ through $C$ to point $E$ so that $AE = 1"
+    },
+    {
+      "train_idx": 9284,
+      "sha256": "b96e0b7fc5dddc1f",
+      "answer": "61",
+      "problem": "What is the greatest prime factor of $12! + 14!$?  (Reminder: If $n$ is a positive integer, then $n!$ stands for the product $1\\cdot 2\\cdot 3\\cdot \\cdots \\cdot (n-1)\\cdot n$.)"
+    },
+    {
+      "train_idx": 9318,
+      "sha256": "23f0785d7655d96a",
+      "answer": "1250",
+      "problem": "Given that \\(x, y,\\) and \\(z\\) are real numbers satisfying \\(x + y + z = 10\\) and \\(x^2 + y^2 + z^2 = 50\\), find the maximum possible value of \\((x + 2y + 3z)^2 + (y + 2z + 3x)^2 + (z + 2x + 3y)^2\\)."
+    },
+    {
+      "train_idx": 9323,
+      "sha256": "9cec6d8e89f3c65f",
+      "answer": "3",
+      "problem": "Skipper\u2019s doghouse has a regular hexagonal base that measures one metre on each side. Skipper is tethered to a $2$-metre rope which is fixed to a vertex. What is the area of the region outside the dog"
+    },
+    {
+      "train_idx": 9344,
+      "sha256": "ceeaf67293c36291",
+      "answer": "10",
+      "problem": "Let $\\triangle ABC$ be a triangle with $AB = 3$, $BC = 4$, and $AC = 5$. Let $I$ be the center of the circle inscribed in $\\triangle ABC$. What is the product of $AI$, $BI$, and $CI$?"
+    },
+    {
+      "train_idx": 9639,
+      "sha256": "778f0049808b4d46",
+      "answer": "8",
+      "problem": "In a geometric progression whose terms are positive, any term is equal to the sum of the next two following terms. What is the common ratio? Provide your answer in the form of \\(\\frac{\\sqrt{k} - m}{n}"
+    },
+    {
+      "train_idx": 9668,
+      "sha256": "50b2654a770dd6c4",
+      "answer": "210",
+      "problem": "We want to paint some identically-sized cubes so that each face of each cube is painted a solid color, and each cube is painted with six different colors. If we have seven different colors to choose f"
+    },
+    {
+      "train_idx": 10265,
+      "sha256": "04c82aef043e2e0f",
+      "answer": "72",
+      "problem": "Let $a_1$, $a_2$, $a_3$, $a_4$, $a_5$ be real numbers whose sum is $20$. Determine with proof the smallest possible value of \\[ \\displaystyle\\sum_{1\\le i \\le j \\le 5} \\lfloor a_i + a_j \\rfloor. \\]"
+    },
+    {
+      "train_idx": 10411,
+      "sha256": "c446c0fba6fe646c",
+      "answer": "54",
+      "problem": "12 people took part in a chess tournament. After the end of the tournament every participant made 12 lists. The first list consisted of the author; the second list \u2013 of the author and of those (s)he h"
+    },
+    {
+      "train_idx": 10754,
+      "sha256": "786c4090dbb3d511",
+      "answer": "3",
+      "problem": "Cai and Lai are eating cookies. Their cookies are in the shape of $2$ regular hexagons glued to each other, and the cookies have an area of $18$ units. They each make a cut along the $2$ long diagonal"
+    },
+    {
+      "train_idx": 10837,
+      "sha256": "bb164b567381e44a",
+      "answer": "1",
+      "problem": "Suppose that $\\{a_n\\}$ is an arithmetic sequence with  \n$$a_1+a_2+\\cdots+a_{100}=100 ~\\text{and}~ a_{101}+a_{102}+\\cdots+a_{200}=200.$$ \nIf the answer is $x$, what is the value of $100x$?"
+    },
+    {
+      "train_idx": 10851,
+      "sha256": "f24e801b40fead9b",
+      "answer": "51",
+      "problem": "A good approximation of $\\pi$ is $3.14.$ Find the least positive integer $d$ such that if the area of a circle with diameter $d$ is calculated using the approximation $3.14,$ the error will exceed $1."
+    },
+    {
+      "train_idx": 10984,
+      "sha256": "849c612b9af8fc9a",
+      "answer": "60",
+      "problem": "Given in the figure:\n- The line through $E$ and $F$ is parallel to the line passing through $A$ and $B$.\n- The area of the triangle $\\triangle FEC$ is $40$ cm$^2$.\n- The sum of the areas of the triang"
+    },
+    {
+      "train_idx": 11047,
+      "sha256": "a7ef590b9ff2b5cd",
+      "answer": "2",
+      "problem": "For how many positive integer values of $x$ is the sum $x^2+4x+4$ less than 20?"
+    },
+    {
+      "train_idx": 11370,
+      "sha256": "bcf2d6685643ce33",
+      "answer": "330",
+      "problem": "A cube with side length $10$ is suspended above a plane. The vertex closest to the plane is labeled $A$ . The three vertices adjacent to vertex $A$ are at heights $10, 11$, and $12$ above the plane. T"
+    },
+    {
+      "train_idx": 11545,
+      "sha256": "3ec39a594b21237e",
+      "answer": "6",
+      "problem": "Find the sum of all positive integers $n$ for which $|2^n + 5^n - 65|$ is a perfect square."
+    },
+    {
+      "train_idx": 11587,
+      "sha256": "352ea8727d8338a4",
+      "answer": "8",
+      "problem": "In the United States, coins have the following thicknesses: penny, $1.55 \\, \\text{mm}$; nickel, $1.95 \\, \\text{mm}$; dime, $1.35 \\, \\text{mm}$; quarter, $1.75 \\, \\text{mm}$. If a stack of these coins "
+    },
+    {
+      "train_idx": 11595,
+      "sha256": "7eeaa0dd25606487",
+      "answer": "258",
+      "problem": "Let $f(n)$ and $g(n)$ be functions satisfying  \n$$f(n) = \\begin{cases}\\sqrt{n} & \\text{ if } \\sqrt{n} \\text{ is an integer}\\\\ 1 + f(n+1) & \\text{ otherwise} \\end{cases}$$\nand  \n$$g(n) = \\begin{cases}\\"
+    },
+    {
+      "train_idx": 11665,
+      "sha256": "a85cea8364a66681",
+      "answer": "72",
+      "problem": "Let $f(x)$ be a polynomial of degree 3 with real coefficients, satisfying $|f(x)| = 12$ for $x = 1, 2, 3, 5, 6, 7$. Find $|f(0)|$."
+    },
+    {
+      "train_idx": 11737,
+      "sha256": "95dfd324de3703e4",
+      "answer": "7",
+      "problem": "What is the volume of the region in three-dimensional space defined by the inequalities $|x|+|y|+|z|\\le1$ and $|x|+|y|+|z-1|\\le1$?The answer is in the form \frac{m}{n}, where gcd(m, n) = 1. Please prov"
+    },
+    {
+      "train_idx": 11779,
+      "sha256": "402de7c7729902e1",
+      "answer": "5",
+      "problem": "We select a real number $\\alpha$ uniformly and at random from the interval $(0,500)$. Define \n\\[ S = \\frac{1}{\\alpha} \\sum_{m=1}^{1000} \\sum_{n=m}^{1000} \\left\\lfloor \\frac{m+\\alpha}{n} \\right\\rfloor."
+    },
+    {
+      "train_idx": 11828,
+      "sha256": "cd7f3b0cb0b3f82d",
+      "answer": "646",
+      "problem": "For nonnegative integer $n$, the following are true:\n- $f(0) = 0$\n- $f(1) = 1$\n- $f(n) = f\\left(n - \\frac{m(m-1)}{2}\\right) - f\\left(\\frac{m(m+1)}{2} - n\\right)$ for integer $m$ satisfying $m \\geq 2$ "
+    },
+    {
+      "train_idx": 11940,
+      "sha256": "0be16b8f1da81303",
+      "answer": "1440",
+      "problem": "Let $\\triangle PQR$ be a triangle in the plane, and let $S$ be a point outside the plane of $\\triangle PQR$, so that $SPQR$ is a pyramid whose faces are all triangles.\n\nSuppose that every edge of $SPQ"
+    },
+    {
+      "train_idx": 11965,
+      "sha256": "5b2eef5574e4e877",
+      "answer": "-49",
+      "problem": "The remainder when $x^{100} - x^{99} + \\ldots - x + 1$ is divided by $x^2 - 1$ can be written in the form $ax + b$. Find $2a + b$."
+    },
+    {
+      "train_idx": 12098,
+      "sha256": "6624708d52f4b5cc",
+      "answer": "8",
+      "problem": "Let $A$ and $B$ be sets such that there are exactly $144$ sets which are subsets of either $A$ or $B$. Determine the number of elements $A \\cup B$ has."
+    },
+    {
+      "train_idx": 12443,
+      "sha256": "a47d6bb8602c3f41",
+      "answer": "245",
+      "problem": "For any finite set $X$, let $| X |$ denote the number of elements in $X$. Define\n\\[S_n = \\sum | A \\cap B | ,\\]\nwhere the sum is taken over all ordered pairs $(A, B)$ such that $A$ and $B$ are subsets "
+    },
+    {
+      "train_idx": 12497,
+      "sha256": "001a315a0b52e9cb",
+      "answer": "667",
+      "problem": "In the expansion of $(ax + b)^{2000},$ where $a$ and $b$ are relatively prime positive integers, the coefficients of $x^{2}$ and $x^{3}$ are equal. Find $a + b$."
+    },
+    {
+      "train_idx": 12508,
+      "sha256": "a1673bc7c5dcd9db",
+      "answer": "3",
+      "problem": "A function $f$ is defined by $f(z) = (4 + i) z^2 + \\alpha z + \\gamma$ for all complex numbers $z$, where $\\alpha$ and $\\gamma$ are complex numbers and $i^2 = - 1$. Suppose that $f(1)$ and $f(i)$ are b"
+    },
+    {
+      "train_idx": 12874,
+      "sha256": "41222167bd387fba",
+      "answer": "5",
+      "problem": "$AL$, $BM$, and $CN$ are the medians of $\\triangle ABC$. $K$ is the intersection of the medians. If $C, K, L, M$ are concyclic and $AB = \\sqrt{3}$, find the length of the median $CN$. The original ans"
+    },
+    {
+      "train_idx": 12908,
+      "sha256": "de94d0df2f1be274",
+      "answer": "7",
+      "problem": "If two numbers are randomly chosen without replacement from $\\{1, 2, 3, 4, 5\\}$, what is the probability their sum is greater than their product? Express your answer as a common fraction.The answer is"
+    },
+    {
+      "train_idx": 12977,
+      "sha256": "163e7f35ce1626fb",
+      "answer": "5",
+      "problem": "Let $n$ be a positive integer. Consider an $n \\times n$ matrix with entries $1,2, \\ldots, n^{2}$ written in order starting top left and moving along each row in turn left-to-right. We choose $n$ entri"
+    },
+    {
+      "train_idx": 13012,
+      "sha256": "1ca71629d58ca535",
+      "answer": "31",
+      "problem": "Let $x$, $y$, $z$ be positive real numbers satisfying the simultaneous equations\n\\begin{align*}x(y^2+yz+z^2)&=3y+10z\\\\y(z^2+zx+x^2)&=21z+24x\\\\z(x^2+xy+y^2)&=7x+28y.\\end{align*}\nFind $xy+yz+zx$."
+    },
+    {
+      "train_idx": 13028,
+      "sha256": "4e64c1d7a5920d8e",
+      "answer": "56",
+      "problem": "A triangle has side lengths of $x$, $75$, and $100$, where $x < 75$, and altitudes of lengths $y$, $28$, and $60$, where $y < 28$. What is the value of $x + y$?"
+    },
+    {
+      "train_idx": 13360,
+      "sha256": "ab42fa4b6c2e54f7",
+      "answer": "25",
+      "problem": "Let $n = (10^{2020} + 2020)^2$. Find the sum of all the digits of $n$."
+    },
+    {
+      "train_idx": 13413,
+      "sha256": "a9845b34741bcf74",
+      "answer": "2188",
+      "problem": "Mary has a sequence $m_2, m_3, m_4, \\ldots$, such that for each $b \\ge 2$, $m_b$ is the least positive integer $m$ for which none of the base-$b$ logarithms $\\log_b(m), \\log_b(m+1), \\ldots, \\log_b(m+2"
+    }
+  ]
+}
